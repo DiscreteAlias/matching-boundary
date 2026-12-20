@@ -1,0 +1,12 @@
+Upper certificates, n mod 4 = 0 positive Newton coefficients 25 61
+Upper certificates, n mod 4 = 2 positive Newton coefficients 25 61
+Lower certificate, c = -6 from 8 positive Newton coefficients 15
+Lower certificate, c = -4 from 8 positive Newton coefficients 15
+Lower certificate, c = -2 from 8 positive Newton coefficients 15
+Lower certificate, c = 0 from 8 positive Newton coefficients 15
+Lower certificate, c = 2 from 8 positive Newton coefficients 15
+Lower certificate, c = 4 from 8 positive Newton coefficients 15
+Lower certificate, c = 6 from 14 positive Newton coefficients 15
+Lower certificate, c = 8 from 40 positive Newton coefficients 15
+Local exclusions [(6, 14), (7, 18), (8, 22), (10, 34), (11, 38), (11, 40), (12, 46), (21, 126), (21, 128), (24, 162), (24, 164), (37, 370), (37, 372)]
+PASS. Newton signs, finite upper bounds, strict witnesses and last exception.

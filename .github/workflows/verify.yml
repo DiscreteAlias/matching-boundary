@@ -22,10 +22,15 @@ jobs:
           git ls-files | grep -vx SHA256SUMS | LC_ALL=C sort > "$RUNNER_TEMP/tracked"
           cut -c67- SHA256SUMS | LC_ALL=C sort | diff -u "$RUNNER_TEMP/tracked" -
           cmp lean-toolchain linear/lean-toolchain
+          cmp lean-toolchain degree-two/lean-toolchain
+          for f in proof/*.lean; do
+            cmp "$f" "linear/$f"
+            cmp "$f" "degree-two/$f"
+          done
           make check
 
   replay:
-    name: Replay both Lean exports and test four damaged proofs
+    name: Replay three Lean exports and test eight damaged proofs
     needs: evidence
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -48,14 +53,15 @@ jobs:
           mkdir lean
           tar --zstd --strip-components=1 -xf lean.tar.zst -C lean
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
-      - name: Verify six checker hashes and replay both valid exports
+      - name: Verify six checker hashes and replay three valid exports
         run: |
           set -euo pipefail
           diff -u <(jq -S '.binaries' audit/instruments.json) <(jq -S '.binaries' linear/audit/instruments.json)
+          diff -u <(jq -S '.binaries' audit/instruments.json) <(jq -S '.binaries' degree-two/audit/instruments.json)
           jq -er '.binaries | to_entries[] | .value + "  " + .key' audit/instruments.json \
             | (cd "$(lean --print-prefix)/bin" && sha256sum --strict -c -)
           make replay OUT="$RUNNER_TEMP" CLEAN_SCRATCH=1
-      - name: Require four named type errors for each of four damaged theorems
+      - name: Require four named type errors for each of eight damaged theorems
         run: make diagnostic
       - name: Summarize the proof checks
         run: |
@@ -63,10 +69,10 @@ jobs:
           {
             echo '## The matching boundary'
             printf 'Commit `%s`\n\n' "$GITHUB_SHA"
-            echo 'The finite tests passed. Six pinned binaries accepted each of the two stored Lean exports.'
-            echo 'Four binaries identified the intended type error in each of four damaged proofs.'
+            echo 'The finite tests passed. Six pinned binaries accepted each of the three stored Lean exports.'
+            echo 'Four binaries identified the intended type error in each of eight damaged proofs.'
             echo
-            for record in audit/export.json linear/audit/export.json; do
+            for record in audit/export.json linear/audit/export.json degree-two/audit/export.json; do
               printf 'Record `%s` with %s roots  \n' "$record" "$(jq '.roots | length' "$record")"
               printf 'Uncompressed SHA-256 `%s`\n\n' "$(jq -r .sha256 "$record")"
             done

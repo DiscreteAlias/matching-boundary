@@ -1,0 +1,4 @@
+PASS. leanchecker reported a type mismatch in Two.graph_formula.
+PASS. leanchecker-paranoid reported a type mismatch in Two.graph_formula.
+PASS. con-leche reported a type mismatch in Two.graph_formula.
+PASS. con-ron reported a type mismatch in Two.graph_formula.

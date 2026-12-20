@@ -4,6 +4,25 @@ For a simple bipartite graph $H$, let $m_k(H)$ count unordered sets of $k$ pairw
 
 Define $N_d(k)$ as the largest edge count admitting a pair with $m_k(G)\le m_k(R)$, including ties. Set it to zero when there is no such pair.
 
+## The exact degree-two boundary
+
+For $k\ge2$, round $k(k+3)/4$ to the nearest multiple of four, rounding midpoints upward. The result is the last edge count at which a 2-regular graph can tie or beat a capped graph with a leaf, with exactly seven exceptions.
+
+$$
+N_2(k)=4\left\lfloor\frac{k(k+3)+8}{16}\right\rfloor
+\qquad\text{outside the table below.}
+$$
+
+| $k$ | 2 | 5 | 8 | 11 | 21 | 24 | 37 |
+|---|---|---|---|---|---|---|---|
+| $N_2(k)$ | 0 | 10 | 20 | 36 | 124 | 160 | 368 |
+
+The error $N_2(k)-k(k+3)/4$ has **least eventual period 16** and **earliest starting index 38**. For every $k\ge6$, requiring a strict win gives exactly the same boundary. For $2\le k\le5$ the regular graph can never win strictly.
+
+- [Exact result and verification instructions](degree-two/README.md) · [Six-page proof](degree-two/docs/Degree-Two-Clock.pdf)
+- [Graph formula and periodicity in Lean](degree-two/proof/Clock.lean) · [Strict wins](degree-two/proof/Strict.lean)
+- [27 exported statements](degree-two/audit/statements.txt) · [Verification record](degree-two/docs/verification.md) · [Prior art and the 2008 extremal constructions](degree-two/docs/prior-art.md)
+
 ## The second term and boundary rigidity
 
 For each fixed $d\ge2$, as $k$ grows,
@@ -50,7 +69,7 @@ The main results are in the namespace `Boundary.Board`. The theorem `all_k` in [
 
 [GitHub Actions history](https://github.com/DiscreteAlias/matching-boundary/actions/workflows/verify.yml) · [Manual workflow](.github/workflows/verify.yml)
 
-The root project contains the original proof. The [second-order project](linear/) includes the same 17 baseline modules and 18 additional modules. Run these commands from the repository root with Bash, GNU Make, gzip, sha256sum, cmp and Python 3.11 or later.
+The root project contains the original proof. The [second-order project](linear/) and the [degree-two project](degree-two/) each include the same 17 baseline modules. They add 18 and 20 modules respectively. Run these commands from the repository root with Bash, GNU Make, gzip, sha256sum, cmp and Python 3.11 or later.
 
 ```bash
 make check
@@ -58,14 +77,14 @@ CLEAN_SCRATCH=1 make replay
 make diagnostic
 ```
 
-The first command verifies the manifests and saved evidence and reruns the finite suites. The second replays each stored proof with six binaries from Lean 4.37.0-rc2. The third requires four checkers to identify the precise type mismatch in each of four intentionally damaged proofs. The manual GitHub workflow performs these checks. It also verifies file coverage and the pinned checker hashes.
+The first command verifies the manifests and saved evidence and reruns the finite suites. The second replays each stored proof with six binaries from Lean 4.37.0-rc2. The third requires four checkers to identify the precise type mismatch in each of eight intentionally damaged proofs. The manual GitHub workflow performs these checks. It also verifies file coverage and the pinned checker hashes.
 
-To compile **both** proofs locally from source, use an existing dependency cache that matches the toolchain and nine package pins. For example, with a prepared sibling checkout, run
+To compile **all three** projects locally from source, use an existing dependency cache that matches the toolchain and nine package pins. For example, with a prepared sibling checkout, run
 
 ```bash
 CLEAN_SCRATCH=1 make cached REPO=../one-switch-rigidity
 ```
 
-The cached build compiles the original 17 modules and then the complete 35-module extension. It compares each set of statements, axiom reports and proof export byte for byte, then runs the six binaries on each rebuilt export. For a check of only the extension, use `make -C linear` with the desired target and an absolute cache path.
+The cached build compiles the 17-module original, the 35-module linear correction and the 37-module degree-two project in sequence. It compares each set of statements, axiom reports and proof export byte for byte, then runs the six binaries on each rebuilt export. To check a single extension, use `make -C linear` or `make -C degree-two` with the desired target and an absolute cache path.
 
-Optional checks include `make repo REPO=../one-switch-rigidity` for the earlier counting routines and `make -C linear degree5` for a more memory-intensive finite computation. The separate `make negative` target deliberately supplies invalid proofs to all six binaries. Two may abort or panic. The diagnostic target requires explicit theorem-specific type errors.
+Optional checks include `make repo REPO=../one-switch-rigidity` for the earlier counting routines and `make -C linear degree5` for a more memory-intensive finite computation. The optional `make negative` target covers the original and linear projects only. It supplies damaged proofs to all six binaries. Two may abort or panic. Use `make diagnostic` for all three projects and explicit theorem-specific type errors.

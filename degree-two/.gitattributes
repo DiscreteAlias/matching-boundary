@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.gz binary
+*.patch whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+third_party/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+
+*.pdf binary

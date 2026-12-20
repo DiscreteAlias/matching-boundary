@@ -1,0 +1,12 @@
+Labelled 4 x 4, 65536 scanned. Direct subsets, column sieve, decomposition agree. {'valid': 7343, 'multipath': 4368, 'isolates': 4757}
+All nonempty component multisets through 32 edges 133380
+Tie at 3 4 counts 0 0
+Tie at 4 8 counts 4 4
+Tie at 5 10 counts 4 4
+Nonmonotone G_min - R_max at k=9 and n=26,28,30. 218 -824 20148
+At rounded value k 37 n 372 R - G -26410497391768427976330581698713522553317528 floor of relative gap in parts per billion -955
+At rounded value k 40 n 432 R - G 1888527366054780020606673344888681151672445633856 floor of relative gap in parts per billion 201
+Specified pairs only, k=4..1024, at last + {0,2,4,6}. 4084 signs checked.
+Failed rounding at k>=4 in these tests [5, 8, 11, 21, 24, 37]
+4 times the residual, starting at 38 -6 -6 8 4 -2 6 -4 0 2 2 0 -4 6 -2 4 8
+PASS. The finite controls are separate from the universal proof.

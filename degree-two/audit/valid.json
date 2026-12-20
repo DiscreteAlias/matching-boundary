@@ -1,0 +1,90 @@
+{
+  "export": "degree-two.ndjson",
+  "sha256": "83c7fec24fa7cf20c8bdbdc444dde22c3fc8ab4565d6386b35f02665f679df24",
+  "runs": [
+    {
+      "command": [
+        "leanchecker",
+        "--silent",
+        "--from-export",
+        "degree-two.ndjson"
+      ],
+      "binary_sha256": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "seconds": 20.62,
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker-paranoid",
+        "--silent",
+        "--from-export",
+        "degree-two.ndjson"
+      ],
+      "binary_sha256": "806b137ac3377df48ddbe204d556fb140f7c5eb12a828422def7ea5b8b87a8e6",
+      "seconds": 24.47,
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean4lean",
+        "--import",
+        "degree-two.ndjson"
+      ],
+      "binary_sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97",
+      "seconds": 31.53,
+      "status": 0,
+      "stdout": "checked 13095 declarations\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "nanoda_bin",
+        "nanoda.json"
+      ],
+      "binary_sha256": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe",
+      "seconds": 7.95,
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "con-leche",
+        "degree-two.ndjson"
+      ],
+      "binary_sha256": "4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06",
+      "seconds": 3.45,
+      "status": 0,
+      "stdout": "con-leche: accepted 13098 declarations (--verified)\n",
+      "stderr": "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 0.6s (index 0.0s), check 2.7s\ncon-leche: stats: check pool: 2.770s wall, 9 workers, 13098 records, busy 23.564s (94.5%); tail 0.171s after the last start, 9 busy then, 0.223s worker-time in it (14.4%)\ncon-leche: stats: peak RSS 0.25 GiB\n"
+    },
+    {
+      "command": [
+        "con-ron",
+        "degree-two.ndjson"
+      ],
+      "binary_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "seconds": 3.06,
+      "status": 0,
+      "stdout": "con-ron: accepted 13098 declarations (--verified)\n",
+      "stderr": "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\n"
+    }
+  ],
+  "nanoda_config": {
+    "use_stdin": false,
+    "export_file_path": "degree-two.ndjson",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "num_threads": 3,
+    "nat_extension": true,
+    "string_extension": true
+  }
+}

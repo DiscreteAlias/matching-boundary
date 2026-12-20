@@ -1,0 +1,250 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,graphicx,tikz,fancyhdr,microtype}
+\usepackage[left=.88in,right=.88in,top=1.01in,bottom=.99in,headheight=16pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The degree-two matching boundary},pdfauthor={Matching Boundary},pdfsubject={Exact separation for k-matchings and the least period of the error}}
+\definecolor{ink}{HTML}{191F27}
+\definecolor{accent}{HTML}{845814}
+\definecolor{gold}{HTML}{B98936}
+\definecolor{line}{HTML}{CBB482}
+\definecolor{wash}{HTML}{F8F4EA}
+\definecolor{dim}{HTML}{445469}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .65pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .65pt\hfill}}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{ink} THE MATCHING BOUNDARY\quad / \quad DEGREE TWO}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}20 DEC 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{dim}EXTREMAL GRAPH THEORY \quad / \quad LEAN 4}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{accent}\thepage\enspace / \enspace 6}
+\setlength{\parskip}{5.5pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.035}
+\newcommand{\head}[3]{\pdfbookmark[0]{#3}{p#1}{\sffamily\bfseries\color{accent}#1\quad / \quad #2}\par\vspace{1pt}{\fontsize{23}{26}\selectfont #3}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\boxit}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\signpost}[1]{\vfill{\small\sffamily\color{dim}#1}}
+\newcommand{\link}[2]{\href{#1}{\textcolor{accent}{\underline{#2}}}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\NN}{N_2}
+\newcommand{\gggk}{g(k)}
+\newcommand{\km}{k(k+3)}
+\newcommand{\rmd}{\operatorname{rem}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sqnum}[1]{\binom{#1}{2}}
+\begin{document}
+\color{ink}
+\head{01}{THE RESULT}{The degree-two matching boundary}
+When can a regular graph still win a matching count against a graph with an underfilled vertex? For maximum degree two the last such edge count has an exact formula. The bounded error in the earlier two-term estimate becomes a periodic sequence with a sharp starting point.
+
+\sub{The comparison}
+Let $m_k(J)$ count unordered sets of $k$ pairwise vertex-disjoint edges in $J$. Take finite simple bipartite graphs $R,G$ with the same number $n$ of \textbf{edges}. The part sizes may differ. Discard isolates. Every vertex of $R$ has degree two. Every vertex of $G$ has degree at most two, and at least one has degree one. Write
+\[
+ \NN(k)=\max\big(\{0\}\cup\{n:\text{some such pair satisfies }m_k(R)\ge m_k(G)\}\big).
+\]
+A tie counts. The upper bound proved below ensures that this maximum exists for $k\ge2$.
+
+\boxit{\textbf{Theorem 1.}\enspace For every integer $k\ge2$ the boundary is
+\[
+ \NN(k)=g(k):=4\left\lfloor\frac{\km+8}{16}\right\rfloor
+\]
+except at precisely the seven indices below. The rule rounds $\km/4$ to the nearest multiple of four, rounding a midpoint upward.
+\[
+\begin{array}{c|rrrrrrr}
+ k & 2&5&8&11&21&24&37\\ \hline
+ g(k)&4&12&24&40&128&164&372\\
+ \NN(k)&0&10&20&36&124&160&368
+\end{array}
+\]}
+\textbf{Strict version.}\enspace If $m_k(R)>m_k(G)$ is required, the answer is zero through $k=5$ and exactly $\NN(k)$ for every $k\ge6$. From that point a union of squares wins strictly at the boundary against one two-edge path and a cycle of length $\NN(k)-2$.
+
+\sub{Why the last edge count matters}
+At $k=9$, take the least possible count in $G$ and subtract the greatest possible count in $R$. Exact enumeration gives
+\[
+\begin{array}{r|rrr}
+ n & 26 & 28 & 30\\ \hline
+ \min_G m_9(G)-\max_R m_9(R) & +218 & -824 & +20\,148
+\end{array}
+\]
+The first positive sign misses a later reversal. Our proof excludes \emph{all} larger edge counts without assuming a single crossing.
+
+\sub{A close call at the midpoint}
+At $k=37$ rounding $370$ upward predicts $372$. Compare 93 squares with a two-edge path and a 370-cycle. The squares lose by less than one part per million. At $k=40$ the analogous pair at $432$ edges goes the other way, again by less than one part per million. The signs here come from integer counts.
+\signpost{Main Lean statements\quad \code{Two.graph\_formula}\quad \code{Two.strictHit}\quad \code{Two.strictThreshold}}
+\newpage
+\head{02}{PERIODICITY}{The last exception fixes the starting point}
+Write $E(k)=\NN(k)-\km/4$. Theorem 1 gives the exact residue formula
+\[
+ 4E(k)=8-\big((\km+8)\bmod 16\big)\qquad(k\ge38),
+\]
+where residues lie in $\{0,\ldots,15\}$. Thus the error takes eight values, in half-steps from $-3/2$ to $2$. Both extremes recur infinitely often.
+
+\begin{center}
+\begin{tikzpicture}[x=.385in,y=.203in,font=\sffamily\footnotesize]
+\foreach \y in {-2,-1,0,1,2}{
+ \draw[black!14] (-.44,\y)--(15.44,\y);
+ \node[left,text=dim] at (-.5,\y){$\y$};
+}
+\foreach \x/\e in {0/-1.5,1/-1.5,2/2,3/1,4/-0.5,5/1.5,6/-1,7/0,8/0.5,9/0.5,10/0,11/-1,12/1.5,13/-0.5,14/1,15/2}{
+ \pgfmathtruncatemacro{\idx}{38+\x}
+ \node[below,text=ink] at (\x,-2.12){\idx};
+ \ifdim\e pt<0pt
+ \fill[ink] (\x-.31,0) rectangle (\x+.31,\e);
+ \else
+ \fill[gold] (\x-.31,0) rectangle (\x+.31,\e);
+ \fi
+}
+\draw[dim](-.44,0)--(15.44,0);
+\fill[dim](7,0) circle (1.6pt);\fill[dim](10,0) circle (1.6pt);
+\end{tikzpicture}
+
+{\small\sffamily\color{dim}One complete period of $E(k)$, in edges. The two dots mark zero error.}
+\end{center}
+\boxit{\textbf{Theorem 2.}\enspace For integers $p>0$ and $t\ge2$,
+\[
+ \big(\forall k\ge t,\ E(k+p)=E(k)\big)
+ \quad\Longleftrightarrow\quad 16\mid p\ \text{ and }\ t\ge38 .
+\]
+The least eventual period is 16. No positive period can start earlier than 38.}
+
+\sub{Proof given the exact boundary}
+The substitution $k\mapsto k+16$ increases $\km$ by $16(2k+19)$. This proves sufficiency. Conversely an eventual period $p$ would give
+\[
+ 16\mid 2kp+p^2+3p
+\]
+for every sufficiently large $k$. Subtract two consecutive instances to obtain $16\mid 2p$, so $8\mid p$. Now $2kp$ and $p^2$ vanish modulo 16. Hence $16\mid 3p$, and $16\mid p$.
+
+At $k=37$ the rounded prediction is 372 edges and the true boundary is 368. Thus $E(37)=-2$, outside the entire later range. Repetition from any earlier index would have to reproduce this value after 37, which is impossible. \hfill$\square$
+
+\sub{Where the modulus comes from}
+The quadratic estimate carries a denominator of four. A square in the regular construction uses four edges. The hard part is proving that this four-edge spacing governs the last comparison even when a regular graph can use a six-cycle. The next three pages prove that fact.
+\signpost{Lean uses $4E(k)$ in the integers.\quad \code{Two.graphClock}\quad \code{Two.periods}\quad \code{Two.extremes}}
+\newpage
+\head{03}{PROOF OF THEOREM 1}{Making the path contribution visible}
+Every nontrivial component is a path or an even cycle of length at least four. A leaf starts a path, since an interior vertex has no spare edge for a branch. With no leaves, following edges until the first return gives a cycle. Bipartiteness makes its length even. Conversely any list of these components has a disjoint realization. Thus $n$ is even and $n\ge4$ for any admissible pair.
+
+Write $Z_J(x)=\sum_i m_i(J)x^i$. Use $P_s$ for the polynomial of a path with $s$ \emph{edges} and $C_s$ for that of an $s$-cycle. Disjoint union multiplies polynomials. Including or excluding a terminal path edge or a chosen cycle edge gives
+\[
+ P_0=1,\qquad P_1=1+x,\qquad P_{s+2}=P_{s+1}+xP_s,\qquad
+ C_s=P_{s-1}+xP_{s-3}.
+\]
+For $n<2k$, a regular graph on $n$ edges has $n$ vertices, so cannot win strictly. A path of $n$ edges also has no $k$-matching when $n$ is even and $n<2k$. Hence every even $4\le n<2k$ admits a tie. Assume $n\ge2k$ below.
+
+\sub{A change of variable}
+For a polynomial $Z$ set $x=t/(1-t)^2$. Then
+\[
+ [x^k]Z(x)=[t^k](1+t)(1-t)^{2k-1} Z\!\left(\frac{t}{(1-t)^2}\right).
+\]
+Indeed a monomial $x^j$ with $j>k$ gives zero, and $x^k$ gives one. For $h=k-j>0$ the coefficient is $(-1)^h\big(\binom{2h-1}{h}-\binom{2h-1}{h-1}\big)=0$. This is a special case of formal change of variables.
+
+Multiply each component polynomial by $(1-t)^s$ after substitution. The recurrences give
+\[
+ (1-t)^s C_s(x)=1+t^s\quad(s\text{ even}),\qquad
+ Q_s(t):=(1-t)^sP_s(x)=\frac{1-(-t)^{s+2}}{1-t^2}.
+\]
+For every $s\ge1$, $Q_s$ dominates $1+t^2$ coefficient by coefficient. Even lengths give a finite geometric sum. Odd lengths give two nonnegative series. In particular $Q_2=1+t^2$.
+
+\boxit{Let $H_j=[t^{k-j}](1+t)/(1-t)^{n-2k+1}$, with $H_j=0$ for $j>k$. All $H_j$ are nonnegative and $H_2>0$. Since $G$ contains a path,
+\[
+ m_k(G)\ge H_0+H_2.
+\]
+For $k\ge3$ equality holds for $P_2 C_{n-2}$, since $n-2>k$.}
+For $R$ with cycle lengths $\ell_1,\ldots,\ell_r$, write $W_j=H_j/H_2$ for $j\ge2$. Set
+\[
+ S(R)=\sum_{\varnothing\ne I\subseteq\{1,\ldots,r\}}
+ W_{\sum_{i\in I}\ell_i}.
+ \qquad m_k(R)=H_0+H_2 S(R).
+\]
+The target is now $S(R)\ge1$. For $k\ge3$ this condition is both necessary and sufficient.
+\signpost{Graph bridge\quad \code{Two.decompose}\quad \code{Two.interpretation}\quad \code{Two.transfer}\quad \code{Two.best}}
+\newpage
+\head{04}{PROOF OF THEOREM 1}{Controlling all regular graphs at once}
+For $n>2k$, binomial expansion gives $H_j=\frac{n-2j}{n-k-j}\binom{n-k-j}{k-j}$ for $j\le k$. In particular
+\[
+ \frac{H_{j+1}}{H_j}
+ =\frac{n-2j-2}{n-2j}\,\frac{k-j}{n-k-j-1}\qquad(0\le j< k).
+\]
+For $n=2k$ the values are $H_j=2$ for $j<k$ and $H_k=1$. Hence $W_j$ decreases weakly. If $k\ge8$ and $n>2k$, define
+\[
+ U=\prod_{i=4}^7(k-i),\qquad V=(n-k-8)^4,\qquad z=U/V.
+\]
+For $j\ge4$, $W_{j+4}\le zW_j$. In the four ratios discard each first factor. The second decreases with its index, so bound the four numerators and denominators together by using indices $4,5,6,7$, then lower each denominator to $n-k-8$. Indices beyond $k$ give zero. For $k<8$ we can use $z=0$.
+
+\sub{Bounding the nonempty subsets}
+Take any real $T\ge r$ with $T\ge1$ and $Tz<1$. Each subset of size $u\ge2$ contributes at most $W_8z^{u-2}$. For $u\le r$ there are at most $\binom{T}{2}T^{u-2}$ such subsets, where $\binom{T}{2}=T(T-1)/2$. Summing the geometric series gives
+\[
+ S(R)\le \sum_i W_{\ell_i}+\binom{T}{2}\frac{W_8}{1-Tz}.
+ \tag{1}
+\]
+For $n=4a$ the union of $a$ squares has $S(R)\ge a W_4+\binom a2 W_8$, just from singletons and pairs. This lower bound retains the exact two-square term.
+
+\sub{Two polynomial tests}
+Put $Q=(n-8)(k-2)(k-3)$ and $D=(n-4)(n-k-3)(n-k-4)$. For $n>2k$ and $k\ge4$, $W_4=Q/D$. For $k\ge8$ and $n>2k$ also put
+\[
+ A=(n-8)\prod_{i=5}^8(n-k-i),\qquad B=(n-16)U,\qquad W_8=W_4 B/A.
+\]
+These denominators are positive. In (1) bound the singleton sum by $TW_4$ and $W_8$ by $zW_4$. Clearing denominators gives two sufficient tests.
+
+\boxit{\textbf{Exclude every $R$.}\enspace If $T\ge \lfloor n/4\rfloor$, $V-TU>0$ and
+\[
+ (D-TQ)(V-TU)-\binom{T}{2}QU>0,
+\]
+then $S(R)<1$. \textbf{Win with squares.}\enspace For $a=n/4$ integral, $S(R)>1$ follows from
+\[
+ Q\big(a A+\tbinom{a}{2}B\big)-DA>0.
+\]}
+\signpost{Bounds\quad \code{Two.Major.early}\quad \code{Two.shrink}\quad \code{Two.exclude}\quad \code{Two.strictSq}}
+\newpage
+\head{05}{PROOF OF THEOREM 1}{The sign certificates and the exceptions}
+Set $c=4n-\km$. At $n=g(k)$ we have $c\in\{-6,-4,-2,0,2,4,6,8\}$. For $k\ge16$ we have $g(k)-4>2k$. We first exclude every even $n>g(k)$.
+
+\sub{The two upper regions}
+If $4\mid n$, then $n\ge g(k)+4$, so $c\ge10$. Otherwise $n\ge g(k)+2$, so $c\ge2$. In the exclusion test on page 4 substitute the following expressions for nonnegative $x,y$.
+
+\begin{center}
+\begin{tabular}{ccccrr}
+\toprule
+$n\bmod 4$ & $k$ & $4n$ & $T$ & \multicolumn{2}{c}{positive terms}\\
+\midrule
+0 & $8+x$ & $\km+10+y$ & $n/4$ & 25 & 61\\
+2 & $16+x$ & $\km+2+y$ & $(n-2)/4$ & 25 & 61\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both polynomials have positive constant term and no negative coefficients. The table counts nonzero monomials in $V-TU$ and in the second exclusion polynomial. These identities can be checked by straight expansion. The files \code{Top0.lean} and \code{Top1.lean} give the expansions.
+
+\sub{Reaching the grid}
+Substitute $n=(\km+c)/4$ into the square test. For each even $c$ from $-6$ to $8$, substitute $k=k_0+x$, with $k_0=8$ for $c\le4$, $14$ for $c=6$, and $40$ for $c=8$. Each polynomial has 15 positive coefficients, degrees zero through 14. For $16\le k<40$ the case $c=8$ occurs only at $21,24,37$. This proves the strict lower bound at $g(k)$ outside those indices in the range $k\ge16$.
+
+\sub{Finite checks that close the proof}
+For $4\le k\le15$ the table gives the claimed boundary $b$ and a threshold $L$ for exclusion. When $n\ge L$, substitute $n=L+x$ and $T=n/4$. For $k<8$ use $D-TQ>0$ alone. For $k\ge8$ use both exclusion polynomials. In each case all coefficients are nonnegative with positive constant term.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ k&4&5&6&7&8&9&10&11&12&13&14&15\\ \hline
+ b&8&10&12&16&20&28&32&36&44&52&60&68\\
+ L&10&12&16&20&24&30&36&42&48&54&62&70
+\end{array}
+\]
+For $k=21,24,37$ use $b=g(k)-4$ and $L=g(k)+2$. The 13 remaining even $b<n<L$ satisfy (1) with right side strictly below 1 after setting $T=\lfloor n/4\rfloor$ and replacing the singleton sum by $(T-\epsilon)W_4+\epsilon W_6$, $\epsilon=(n\bmod4)/2$. If $\epsilon=1$ at least one cycle has length $\ge6$.
+
+At each listed $b$ with $k\ge6$, direct substitution gives $(b/4)W_4+\binom{b/4}{2}W_8>1$. For $k=4,5$ the maximizing regular lists at $n=2k$ are $(4,4)$ and $(4,6)$, with $S=1$ in each case. For $k=2,3$ every cycle shift exceeds $k$. The range below $2k$ contributes only the tie at $(3,4)$ for these two indices. This proves both versions. \hfill$\square$
+\signpost{Certificates\quad \code{Touch.lean}\quad \code{Low.lean}\quad \code{Finite.lean}\quad \code{tests/certificates.py}}
+\newpage
+\head{06}{EVIDENCE AND ATTRIBUTION}{What the proof establishes}
+\sub{Where earlier work ends}
+Friedland, Krop and Markstr\"om \link{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v15i1r110}{(2008)} proved coefficientwise results for the component graphs. Their \link{https://arxiv.org/pdf/0801.2256\#page=6}{Theorem 2.2} gives the upper regular construction for even $n$, namely squares with one six-cycle when $n\equiv2\pmod4$. Their \link{https://arxiv.org/pdf/0801.2256\#page=13}{Theorem 3.8(2b)} gives the lower construction for a fixed degree sequence with two leaves. Their $P_3$ has three vertices, hence two edges in our convention.
+
+There is a short extension to unrestricted leaf counts. Join distinct path components at one endpoint each, flipping one bipartition if necessary. This preserves edge count and leaves a path. Any matching after identification was a matching before it, so no coefficient increases. Iterate until two leaves remain, then apply Theorem 3.8. The elementary reduction makes the overlap with that paper substantial.
+
+The question here is \emph{how far the regular graph can still tie or win}. The proof gives the exact rounding rule, all exceptions, the least period and the earliest start. The change of variable is a special case of \link{https://arxiv.org/pdf/1609.05988\#page=3}{Gessel's account of Lagrange inversion}. We found no prior statement of the boundary formula in the sources reviewed. Priority remains open to correction.
+
+\sub{What was checked}
+\textbf{Formal proof.} Lean starts with finite sets of unordered vertex pairs. The argument covers every graph allowed by \code{Boundary.Board.Fails}, including any number of path components and isolated vertices. It also constructs graphs from lists. The export includes both directions of this interpretation. No external extremal theorem is assumed.
+
+\textbf{Replay.} A second build compiled 37 local modules against cached dependencies. All 27 statements, their axiom lists and the export matched byte for byte. Six checker binaries accepted both exports. The only axioms found were \code{propext}, \code{Classical.choice} and \code{Quot.sound}. Four checkers each identified the intended type mismatch on four separately corrupted copies.
+
+\textbf{Different calculations.} Direct subsets, inclusion--exclusion and component counts agreed on all 7,343 admissible degree-capped $4\times4$ boards. A separate census covered 133,380 nonempty multisets of components through 32 edges. Ordinary polynomial counts tested 4,084 specific pairs through $k=1024$. A second arithmetic check used Newton differences to establish the certificate signs on integer inputs.
+
+\boxit{\textbf{Scope.}\enspace The period theorem concerns degree two. Higher degrees require new control of the bounded remainder. Neither proof replay nor a literature search provides independent human refereeing. See the accompanying source archive for the full search record, executable tests and checker receipts.}
+\signpost{Research note prepared with AI assistance.\quad \link{https://github.com/DiscreteAlias/matching-boundary}{Matching Boundary project}}
+\end{document}

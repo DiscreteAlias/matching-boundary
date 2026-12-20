@@ -1,0 +1,9 @@
+Nine-matchings. Positive difference means strict separation.
+24 types 4146 regular max 12160 leaf min 10648 difference -1512
+26 types 6883 regular max 46400 leaf min 46618 difference 218
+28 types 11263 regular max 164416 leaf min 163592 difference -824
+30 types 18170 regular max 468704 leaf min 488852 difference 20148
+32 types 28947 regular max 1254912 leaf min 1292000 difference 37088
+k 7 witness at 16 R 128 G 100 strict above it up to Lean tail at 325
+k 8 witness at 20 R 1360 G 1161 strict above it up to Lean tail at 392
+k 9 witness at 28 R 164416 G 163592 strict above it up to Lean tail at 459

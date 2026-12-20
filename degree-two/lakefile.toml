@@ -1,0 +1,14 @@
+name = "matching_boundary"
+version = "0.1.0"
+srcDir = "proof"
+defaultTargets = ["Boundary"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "065b579eb34c2ff551de6ae0177932a0667ef550"
+
+[[lean_lib]]
+name = "Boundary"
+roots = ["Graph", "Degree", "Series", "Message", "Tree", "Flow", "Path", "Curve", "Eval", "Ratio", "Error", "Compare", "Separation", "Split", "Family", "Threshold", "Boundary", "Dial", "Fan", "Weights", "Cut", "Top0", "Top1", "Low", "Touch", "Round", "Finite", "Period", "Transfer", "Kernel", "Match", "Peel", "Breakdown", "Glue", "Pieces", "Clock", "Strict"]
+globs = ["Graph", "Degree", "Series", "Message", "Tree", "Flow", "Path", "Curve", "Eval", "Ratio", "Error", "Compare", "Separation", "Split", "Family", "Threshold", "Boundary", "Dial", "Fan", "Weights", "Cut", "Top0", "Top1", "Low", "Touch", "Round", "Finite", "Period", "Transfer", "Kernel", "Match", "Peel", "Breakdown", "Glue", "Pieces", "Clock", "Strict"]

@@ -1,0 +1,37 @@
+Two.graph_formula {k : ℕ} (hk : 2 ≤ k) : Boundary.Board.lastFailure 2 k = Two.boundary k
+Two.graphClock (p t : ℕ) (hp : 0 < p) : (∀ (k : ℕ), t ≤ k → Two.error4 (k + p) = Two.error4 k) ↔ 38 ≤ t ∧ 16 ∣ p
+Two.tail {k : ℕ} (hk : 38 ≤ k) : Boundary.Board.lastFailure 2 k = 4 * ((k * (k + 3) + 8) / 16)
+Two.strictHit {k : ℕ} (h : 6 ≤ k) : Boundary.Board.StrictPair 2 k (Boundary.Board.lastFailure 2 k)
+Two.strictThreshold {k : ℕ} (h : 2 ≤ k) : (∃ n, Boundary.Board.StrictPair 2 k n) ↔ 6 ≤ k
+Two.board_last {k : ℕ} (hk : 2 ≤ k) :
+  (Two.boundary k = 0 ∨ Boundary.Board.Fails 2 k (Two.boundary k)) ∧
+    ∀ (n : ℕ), Boundary.Board.Fails 2 k n → n ≤ Two.boundary k
+Two.interpretation {k n : ℕ} : Boundary.Board.Fails 2 k n ↔ Two.HasPair k n
+Two.decompose {α : Type} [Fintype α] {G : Boundary.Board α} (cap : G.Cap 2) (s : Finset α) :
+  ∃ c l, Two.valid c ∧ (∀ j ∈ l, 0 < j) ∧ (Two.Leaf G s ↔ l ≠ []) ∧ Two.gen G s = Two.poly c l PowerSeries.X
+Two.buildC {c : List ℕ} (v : Two.valid c) : ∃ α x G, G.Full 2 ∧ Two.gen G ∅ = Two.many Two.cycleZ c PowerSeries.X
+Two.buildP {c l : List ℕ} (v : Two.valid c) (t : ∀ j ∈ l, 0 < j) :
+  ∃ α x G, G.Cap 2 ∧ (l ≠ [] → G.Under 2) ∧ Two.gen G ∅ = Two.poly c l PowerSeries.X
+Two.transfer {f : Boundary.S → Boundary.S} (a : Two.Word f) : Two.pulls f
+Two.bridge {k n i : ℕ} (hk : 2 ≤ k) (hn : 2 * k ≤ n) (h : 2 ≤ i) :
+  Two.weight (n - 2 * k) k i = Two.weight (n - 2 * k) k 2 * Two.W k n i
+Two.regular {k n : ℕ} {c : List ℕ} (hk : 2 ≤ k) (hn : 2 * k ≤ n) (v : Two.valid c) (h : c.sum = n) :
+  Two.count k c [] = Two.weight (n - 2 * k) k 0 + Two.weight (n - 2 * k) k 2 * Two.cycles (Two.W k n) c 0
+Two.challenger {k n : ℕ} {c l : List ℕ} (h : c.sum + l.sum = n) (hn : 2 * k ≤ n) (v : Two.valid c) (e : l ≠ [])
+  (t : ∀ i ∈ l, 0 < i) : Two.weight (n - 2 * k) k 0 + Two.weight (n - 2 * k) k 2 ≤ Two.count k c l
+Two.best {k n : ℕ} (hk : 3 ≤ k) (hn : 2 * k ≤ n) (e : n % 2 = 0) :
+  Two.count k [n - 2] [2] = Two.weight (n - 2 * k) k 0 + Two.weight (n - 2 * k) k 2
+Two.last_match {k : ℕ} (hk : 4 ≤ k) : Two.HasPair k (Two.boundary k) ∧ ∀ (n : ℕ), Two.HasPair k n → n ≤ Two.boundary k
+Two.exact_boundary {k : ℕ} (hk : 2 ≤ k) : Two.Last k (Two.boundary k)
+Two.periods (p : ℕ) : (∃ t, Two.repeats p t) ↔ 16 ∣ p
+Two.startOptimal {p t : ℕ} (hp : 0 < p) (h : Two.repeats p t) : 38 ≤ t
+Two.extremes (v : ℕ) : Two.rem4 (40 + 16 * v) = 8 ∧ Two.rem4 (38 + 16 * v) = -6
+Two.sharp {k : ℕ} (h : 38 ≤ k) : -6 ≤ Two.rem4 k ∧ Two.rem4 k ≤ 8
+Two.above {k n : ℕ} (hk : 16 ≤ k) (u : Two.grid k < n) : ¬Two.Race k n
+Two.touch {k : ℕ} (hk : 16 ≤ k) (a : k ≠ 21) (b : k ≠ 24) (c : k ≠ 37) : Two.Race k (Two.grid k)
+Two.exclude {k n : ℕ} (hk : 8 ≤ k) (hn : 2 * k < n) {a : ℝ} (ha : ↑(n / 4) ≤ a) (v : 0 < Two.V ↑k ↑n - a * Two.U ↑k)
+  (p : 0 < Two.cut (↑k) (↑n) a) : ¬Two.Race k n
+Two.includeSq {k n : ℕ} (hk : 8 ≤ k) (hn : 2 * k < n) (he : n % 4 = 0) (p : 0 < Two.lowerMargin ↑k ↑n) : Two.Race k n
+Two.shrink {k n : ℕ} (hk : 8 ≤ k) (hn : 2 * k < n) (j : ℕ) (hj : 4 ≤ j) : Two.W k n (j + 4) ≤ Two.W k n j * Two.Z k n
+Two.Major.early {k n : ℕ} {T z : ℝ} {l : List ℕ} (m : Two.Major k n T z) (v : Two.valid l) (c : ↑l.length ≤ T) :
+  Two.cycles (Two.W k n) l 0 * (1 - T * z) ≤ Two.cost (Two.W k n) l * (1 - T * z) + Two.pair ↑l.length * Two.W k n 8

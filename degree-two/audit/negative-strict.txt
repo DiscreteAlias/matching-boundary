@@ -1,0 +1,4 @@
+PASS. leanchecker reported a type mismatch in Two.strictThreshold.
+PASS. leanchecker-paranoid reported a type mismatch in Two.strictThreshold.
+PASS. con-leche reported a type mismatch in Two.strictThreshold.
+PASS. con-ron reported a type mismatch in Two.strictThreshold.

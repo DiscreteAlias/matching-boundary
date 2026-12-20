@@ -1,0 +1,46 @@
+Lean (version 4.37.0-rc2, x86_64-unknown-linux-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+PASS. Six binary hashes match.
+Compiling Graph
+Compiling Degree
+Compiling Series
+Compiling Message
+Compiling Tree
+Compiling Flow
+Compiling Path
+Compiling Curve
+Compiling Eval
+Compiling Ratio
+Compiling Error
+Compiling Compare
+Compiling Separation
+Compiling Split
+proof/Split.lean:22:0: warning: automatically included section variable(s) unused in theorem `Boundary.Board.splitnone`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiling Family
+Compiling Threshold
+Compiling Boundary
+Compiling Dial
+Compiling Fan
+Compiling Weights
+Compiling Cut
+Compiling Top0
+Compiling Top1
+Compiling Low
+Compiling Touch
+Compiling Round
+Compiling Finite
+Compiling Period
+Compiling Transfer
+Compiling Kernel
+Compiling Match
+Compiling Peel
+Compiling Breakdown
+Compiling Glue
+Compiling Pieces
+Compiling Clock
+Compiling Strict
+PASS. All 37 modules compiled. Statements, axiom lists and source export match.

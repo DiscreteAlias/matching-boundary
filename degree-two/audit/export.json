@@ -1,0 +1,51 @@
+{
+  "sha256": "83c7fec24fa7cf20c8bdbdc444dde22c3fc8ab4565d6386b35f02665f679df24",
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "97c12b4b3a30da846df0acb6ea9bedffa21428ea",
+      "version": "4.37.0-rc2"
+    }
+  },
+  "records": 2180872,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "roots": [
+    "Two.Major.early",
+    "Two.shrink",
+    "Two.exclude",
+    "Two.above",
+    "Two.touch",
+    "Two.exact_boundary",
+    "Two.transfer",
+    "Two.best",
+    "Two.bridge",
+    "Two.regular",
+    "Two.challenger",
+    "Two.last_match",
+    "Two.decompose",
+    "Two.buildC",
+    "Two.buildP",
+    "Two.interpretation",
+    "Two.board_last",
+    "Two.graph_formula",
+    "Two.startOptimal",
+    "Two.graphClock",
+    "Two.tail",
+    "Two.strictHit",
+    "Two.strictThreshold",
+    "Two.periods",
+    "Two.extremes",
+    "Two.sharp",
+    "Two.includeSq"
+  ]
+}
