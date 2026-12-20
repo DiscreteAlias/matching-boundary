@@ -1,0 +1,70 @@
+name: Verify the matching boundary
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    name: Check release files and finite examples
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check manifest coverage and run the finite tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files | grep -vx SHA256SUMS | LC_ALL=C sort > "$RUNNER_TEMP/tracked"
+          cut -c67- SHA256SUMS | LC_ALL=C sort | diff -u "$RUNNER_TEMP/tracked" -
+          make check
+
+  replay:
+    name: Replay the Lean export and test a damaged proof
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.37.0-rc2'
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/leanprover/lean4/releases/download/v4.37.0-rc2/lean-4.37.0-rc2-linux.tar.zst \
+            --output lean.tar.zst
+          echo '21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6  lean.tar.zst' | sha256sum -c -
+          mkdir lean
+          tar --zstd --strip-components=1 -xf lean.tar.zst -C lean
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Verify six checker hashes and replay the valid export
+        run: |
+          set -euo pipefail
+          jq -er '.binaries | to_entries[] | .value + "  " + .key' audit/instruments.json \
+            | (cd "$(lean --print-prefix)/bin" && sha256sum --strict -c -)
+          make replay OUT="$RUNNER_TEMP" CLEAN_SCRATCH=1
+      - name: Require four type errors on the altered theorem
+        run: python3 -B check/diagnostic.py
+      - name: Summarize the proof checks
+        run: |
+          set -euo pipefail
+          {
+            echo '## The matching boundary'
+            printf 'Commit `%s`\n\n' "$GITHUB_SHA"
+            echo 'The finite tests passed. Six checker binaries accepted the stored Lean export.'
+            echo 'Four diagnostic runs reported a type mismatch in the deliberately altered `Boundary.Board.sharp_constant`.'
+            echo
+            printf 'Exported roots: %s  \n' "$(jq '.roots | length' audit/export.json)"
+            printf 'Uncompressed SHA-256: `%s`\n\n' "$(jq -r .sha256 audit/export.json)"
+            echo 'This run checks the stored proof. Source recompilation is a separate test.'
+          } >> "$GITHUB_STEP_SUMMARY"

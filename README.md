@@ -34,6 +34,12 @@ The main results are in the namespace `Boundary.Board`. The theorem `all_k` in [
 | Uniform comparison and reversal | [Error](proof/Error.lean), [Compare](proof/Compare.lean), [Separation](proof/Separation.lean) |
 | Splitting, witnesses and the limit | [Split](proof/Split.lean), [Family](proof/Family.lean), [Threshold](proof/Threshold.lean) |
 
+## Public verification
+
+[Run history](https://github.com/DiscreteAlias/matching-boundary/actions/workflows/verify.yml) · [Manual workflow](.github/workflows/verify.yml)
+
+The workflow runs the finite checks and replays the stored proof with six pinned checker binaries. It then runs `python3 -B check/diagnostic.py`. Four binaries must report a type mismatch in a deliberately damaged copy of `Boundary.Board.sharp_constant`. The two binaries that panic on this input are excluded from this diagnostic step. The [verification record](docs/verification.md) covers all six outcomes and the separate source rebuild.
+
 ## Local commands
 
 Use a trusted local environment with Bash, GNU Make, gzip, sha256sum, cmp and Python 3.11+. The proof targets Lean 4.37.0-rc2. Run commands from the unpacked project root.
