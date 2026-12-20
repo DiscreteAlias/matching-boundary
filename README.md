@@ -1,6 +1,26 @@
 # The matching boundary
 
-For a simple bipartite graph $H$, let $m_k(H)$ count unordered sets of $k$ pairwise vertex-disjoint edges. Fix the number $n$ of **edges** and an integer degree cap $d\ge2$ on both sides. The numbers of vertices on either side can vary. Compare any $d$-regular $R$ with any capped $G$ having an active vertex of degree less than $d$. Isolated vertices in $G$ are harmless. Discard any isolates before representing a regular graph.
+For a simple bipartite graph $H$, let $m_k(H)$ count unordered sets of $k$ pairwise vertex-disjoint edges. Fix the number $n$ of **edges** and an integer degree cap $d\ge2$ on both sides. The part sizes can vary. Compare any $d$-regular $R$ with any capped $G$ having an active vertex of degree less than $d$. Isolated vertices in $G$ are harmless. Discard any isolates before representing a regular graph.
+
+Define $N_d(k)$ as the largest edge count admitting a pair with $m_k(G)\le m_k(R)$, including ties. Set it to zero when there is no such pair.
+
+## The second term and boundary rigidity
+
+For each fixed $d\ge2$, as $k$ grows,
+
+$$
+N_d(k)=\frac{d-1}{4}k^2+\frac{21-9d}{4}k+O_d(1).
+$$
+
+For every sufficiently large $k$, a strict reversal occurs within a bounded distance of $N_d(k)$. Every failing pair within any fixed distance of that boundary has exactly two underfilled active vertices in $G$, on the same side, with degrees $1$ and $d-1$. The number of four-cycles in $G$ and the number of edges of $R$ outside $K_{d,d}$ components stay bounded.
+
+Throughout a fixed linear window around the quadratic term, each additional four-cycle in $G$ and each missing four-cycle in $R$ carries the same leading weight of $4/(d-1)^2$ edges in the comparison. The error in the combined correction stays bounded. The exact last failure can still depend on the available graph sizes.
+
+- [Second-order theorem and proof](linear/README.md) · [Eight-page research note](linear/docs/Boundary-Second-Order.pdf)
+- [Linear correction and rigidity in Lean](linear/proof/Correction.lean) · [Converse](linear/proof/Converse.lean) · [Square comparison](linear/proof/Price.lean)
+- [44 exported statements](linear/audit/statements.txt) · [Verification record](linear/docs/verification.md) · [Prior art](linear/docs/prior-art.md)
+
+## Original finite bound and leading term
 
 For every $k\ge2$ put $h=k-2$. Then
 
@@ -8,15 +28,7 @@ $$
 n\ge \frac{(d-1)h(h-1)}4+32dh\quad\Longrightarrow\quad m_k(R)<m_k(G).
 $$
 
-Define $N_d(k)$ as the largest edge count admitting a pair with $m_k(G)\le m_k(R)$, including ties. Set it to zero when there is no such pair. For each fixed $d$,
-
-$$
-N_d(k)=\frac{d-1}{4}k^2+O_d(k).
-$$
-
-In particular the coefficient $(d-1)/4$ is sharp. The exact finite threshold and the order within the regular class remain open here. The two classes can reverse even above the bare quadratic term. With $d=2$, $k=8$, a 20-edge path gives 1,287 and five squares give 1,360.
-
-## Read the proof
+The original proof establishes the sharp leading coefficient with a linear remainder. The extension above reduces that remainder to a bounded term after the linear correction.
 
 - [Seven-page research note](docs/Matching-Boundary.pdf) and [LaTeX body](docs/Matching-Boundary.tex)
 - [Prior work and a quantitative comparison with the irregular entropy bound](docs/prior-art.md)
@@ -34,30 +46,26 @@ The main results are in the namespace `Boundary.Board`. The theorem `all_k` in [
 | Uniform comparison and reversal | [Error](proof/Error.lean), [Compare](proof/Compare.lean), [Separation](proof/Separation.lean) |
 | Splitting, witnesses and the limit | [Split](proof/Split.lean), [Family](proof/Family.lean), [Threshold](proof/Threshold.lean) |
 
-## Public verification
+## Verification
 
-[Run history](https://github.com/DiscreteAlias/matching-boundary/actions/workflows/verify.yml) · [Manual workflow](.github/workflows/verify.yml)
+[GitHub Actions history](https://github.com/DiscreteAlias/matching-boundary/actions/workflows/verify.yml) · [Manual workflow](.github/workflows/verify.yml)
 
-The workflow runs the finite checks and replays the stored proof with six pinned checker binaries. It then runs `python3 -B check/diagnostic.py`. Four binaries must report a type mismatch in a deliberately damaged copy of `Boundary.Board.sharp_constant`. The two binaries that panic on this input are excluded from this diagnostic step. The [verification record](docs/verification.md) covers all six outcomes and the separate source rebuild.
-
-## Local commands
-
-Use a trusted local environment with Bash, GNU Make, gzip, sha256sum, cmp and Python 3.11+. The proof targets Lean 4.37.0-rc2. Run commands from the unpacked project root.
+The root project contains the original proof. The [second-order project](linear/) includes the same 17 baseline modules and 18 additional modules. Run these commands from the repository root with Bash, GNU Make, gzip, sha256sum, cmp and Python 3.11 or later.
 
 ```bash
 make check
-make replay
+CLEAN_SCRATCH=1 make replay
+make diagnostic
 ```
 
-The first command inspects receipts and runs the exact finite controls. The second rechecks the compressed export using six binaries from the pinned Lean release. Neither requires a Mathlib download. An optional `make negative` damages one proof in a temporary file. This can cause checker panics. The normal replay leaves the proof intact.
+The first command verifies the manifests and saved evidence and reruns the finite suites. The second replays each stored proof with six binaries from Lean 4.37.0-rc2. The third requires four checkers to identify the precise type mismatch in each of four intentionally damaged proofs. The manual GitHub workflow performs these checks. It also verifies file coverage and the pinned checker hashes.
 
-With an existing checkout of the six-matching project beside this directory, use its dependency cache and counting programs locally.
+To compile **both** proofs locally from source, use an existing dependency cache that matches the toolchain and nine package pins. For example, with a prepared sibling checkout, run
 
 ```bash
-make repo REPO=../one-switch-rigidity
-make cached REPO=../one-switch-rigidity CLEAN_SCRATCH=1
+CLEAN_SCRATCH=1 make cached REPO=../one-switch-rigidity
 ```
 
-The cached build requires compiled objects for the additional Mathlib imports. It checks the nine package pins, rebuilds all 17 project modules, compares the statements, axioms and export byte for byte, then runs the six checkers. See [verification](docs/verification.md) for the standard Lake alternative and disk use.
+The cached build compiles the original 17 modules and then the complete 35-module extension. It compares each set of statements, axiom reports and proof export byte for byte, then runs the six binaries on each rebuilt export. For a check of only the extension, use `make -C linear` with the desired target and an absolute cache path.
 
-This standalone project does not alter the earlier repository. No remote workflow is needed.
+Optional checks include `make repo REPO=../one-switch-rigidity` for the earlier counting routines and `make -C linear degree5` for a more memory-intensive finite computation. The separate `make negative` target deliberately supplies invalid proofs to all six binaries. Two may abort or panic. The diagnostic target requires explicit theorem-specific type errors.

@@ -1,0 +1,249 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[letterpaper,left=.88in,right=.88in,top=.93in,bottom=.90in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{18202A}
+\definecolor{accent}{HTML}{855A10}
+\definecolor{wash}{HTML}{F8F3E8}
+\definecolor{dim}{HTML}{445568}
+\pagestyle{empty}
+\setlength{\parskip}{6.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.07}
+\newcommand{\head}[2]{{\sffamily\bfseries\large\color{accent}#1}\par\vspace{2pt}{\fontsize{24}{27}\selectfont #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\refline}[1]{\vfill{\small\sffamily\color{dim}#1}}
+\newcommand{\link}[2]{\href{#1}{\textcolor{accent}{\underline{#2}}}}
+\newcommand{\mbrepo}[2]{\link{https://github.com/DiscreteAlias/matching-boundary/blob/main/#1}{#2}}
+\newcommand{\dd}{\delta}
+\newcommand{\bigO}{O_d}
+\newcommand{\cf}[1]{[z^{#1}]}
+\begin{document}
+\color{ink}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\FO}{\mathcal{E}}
+\newcommand{\sk}{\mathcal{P}}
+\newcommand{\ud}{O_{d,B}}
+\head{01  /  THE RESULT}{The second term in the matching boundary}
+Take two finite simple bipartite graphs with $n$ \textbf{edges}. The parts may have different sizes in the two graphs. Ignore isolated vertices. Fix $d\ge 2$. The reference $R$ is $d$-regular. The competitor $G$ has maximum degree at most $d$ and at least one active vertex below the cap. Write $m_k$ for the number of unordered sets of $k$ disjoint edges.
+
+When $m_k(G)\le m_k(R)$, call the pair a \emph{failure}. A tie counts. Write $N_d(k)$ for the largest edge count admitting a failure, with zero adjoined. We previously proved the leading term with error $O_d(k)$. The next term leaves a bounded error.
+
+\callout{\textbf{Theorem 1.} For fixed $d$, as $k\to\infty$,
+\[
+ \boxed{\displaystyle N_d(k)=\frac{d-1}{4}k^2+\frac{21-9d}{4}k+O_d(1).}
+\]
+For every sufficiently large $k$ a strict failure occurs within $O_d(1)$ edges of $N_d(k)$.}
+
+\sub{A comparison for the individual graphs}
+Put $\delta=d-1$, $h=k-2$, $S=\delta h(h-1)/4$ and $L=S+(4-d)h$. Let $b(J)$ count unlabelled four-cycles, called squares below. Define
+\[
+ \FO=b(G)+\underbrace{n\delta^2/4-b(R)}_{\text{square deficit in }R},
+ \qquad T=n-L+\frac4{\delta^2}\FO.
+\]
+Write $\sk$ for the condition that exactly two active vertices of $G$ are below the cap, on the same side, with degrees $1$ and $d-1$.
+
+\textbf{Theorem 2.} For each fixed $B\ge0$, in the window $|n-\delta k^2/4|\le Bk$ there is a constant $C=C(d,B)>0$ such that, for every sufficiently large $k$,
+\[
+ \begin{aligned}
+ m_k(G)\le m_k(R)&\ \Longrightarrow\ \sk\ \text{and}\ T\le C,\\
+ \sk\ \text{and}\ T<-C&\ \Longrightarrow\ m_k(G)<m_k(R).
+ \end{aligned}
+\]
+Thus one excess square in $G$ and one missing square in $R$ carry the same leading weight. The uncertainty is bounded \emph{in total}, even when the number of defects grows linearly in $k$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Degree cap & $2$ & $3$ & $4$ & $5$\\
+\midrule
+Linear coefficient in $N_d(k)$ & $+3/4$ & $-3/2$ & $-15/4$ & $-6$\\
+Edge displacement per square & $4$ & $1$ & $4/9$ & $1/4$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\refline{Lean 4.37.0-rc2 \quad \code{linear\_correction} \quad \code{near\_strict} \quad \code{square\_price}}
+\newpage
+\head{02  /  RIGIDITY}{Which failures can approach the boundary?}
+\textbf{Corollary.} Fix $A\ge0$. For large $k$, every failure with $0\le N_d(k)-n\le A$ has the degree pattern $\sk$, only $O_{d,A}(1)$ squares in $G$, and only $O_{d,A}(1)$ edges of $R$ outside components isomorphic to $K_{d,d}$.
+
+Indeed $N_d(k)=L+O_d(1)$, so Theorem 2 applies with a fixed window. If $s=N_d(k)-n$, then throughout $0\le s\le B'k$ it gives
+\[
+ b(G)+n\delta^2/4-b(R)\ \le\ \frac{\delta^2}{4}s+O_{d,B'}(1).
+\]
+Both summands are nonnegative. For an edge $uv$ of $R$, write $c_{uv}$ for the number of squares through it. There are $\delta^2$ possible edges between $N(u)\setminus\{v\}$ and $N(v)\setminus\{u\}$. Each one present closes a square. At equality the two neighborhoods span a $K_{d,d}$, which exhausts the degrees there. If $e$ edges are outside such components, then
+\[
+ e\le\sum_{uv\in E(R)}(\delta^2-c_{uv})=n\delta^2-4b(R)\le\delta^2 e.
+\]
+This gives the asserted edge bound. Conversely, under $\sk$, the inequality $s>C_d(1+b(G)+e)$ suffices for a strict failure when $s\le h/2$ and $k$ is large.
+
+\sub{Why the degree pattern is forced}
+Let $s_v=\deg_G(v)$ and $V=\sum_v s_v(d-s_v)$. The shared edge count is divisible by $d$. A side with an underfilled active vertex therefore has at least two. Each contributes at least $\delta$ to $V$. Put $y=dh/n$. In the fixed linear window $y=O_{d,B}(1/k)$, and $n\ge32dh$ eventually. The earlier uniform comparison, equations (6) and (7) of \mbrepo{docs/Matching-Boundary.pdf}{The matching boundary}, gives for a failure
+\[
+ 2\delta\le V\le 2\delta\frac Sn\,
+       \frac{1+14y}{(1-6y)(1-3y)^2}=2\delta+O_{d,B}(1/k).
+\]
+The upper bound uses the two consecutive coefficient ratios in (6). Integrality forces $V=2\delta$. The two degrees must sum to $d$ and each must be $1$ or $d-1$. This proves $\sk$, including the two leaves at $d=2$. The neighborhoods may overlap.
+
+\refline{Lean counts both orientations of each exceptional edge. Its local neighborhood test is exactly the saturation test above. See \code{Pins}, \code{Blocks}, \code{Correction} and \code{Converse}.}
+\newpage
+\head{03  /  SECOND DERIVATION}{Compare the logarithms directly}
+Here and on page 4 assume $\sk$ in the fixed window. We give a separate calculation of the coefficient and its sign, using the preceding degree reduction. The Lean proof on page 6 instead keeps a single interpolated series throughout.
+
+Write $Z_J(z)=\sum_jm_j(J)z^j$, $D=\log Z_G-\log Z_R$ and $p=b(R)-b(G)$. Set $D_j=\cf{j}D$. We claim
+\[
+ D_1=0,\quad D_2=\delta,\quad D_3=-\delta(3d-2),\qquad
+ D_4=-p+O_d(1),\quad D_5=8\delta p+O_d(1).
+\]
+
+\sub{Two and three edges}
+The difference of two-matching counts is $V/2=\delta$. For any simple bipartite $J$ with $n$ edges, inclusion-exclusion on conflicting pairs gives
+\[
+ m_3(J)=\binom n3-(n-2)\sum_v\binom{s_v}{2}
+  +\sum_{uv\in E(J)}(s_u-1)(s_v-1)+2\sum_v\binom{s_v}{3}.
+\]
+The last two terms correct overcounting by paths and stars. From $R$ to $G$ the three sums change by $-\delta$, $-2\delta^2$ and $-\binom{\delta}{2}$ respectively. For the middle sum use the side that stays full. The difference is $\delta(n-3d+2)$. The logarithm subtracts $n\delta$.
+
+\sub{Four and five edges}
+Repair $G$ to a regular graph $H$. Let $xu$ be the leaf edge and let $v$ be the other deficient vertex. If $vu$ is absent, move $xu$ to $vu$. Otherwise take an active $q$ on the side of $u$ outside $N(v)$. Such a $q$ exists since $n/d\ge d$. As $x\in N(u)\setminus N(q)$ and both degrees are $d$, choose $w\in N(q)\setminus N(u)$. Replace $xu,wq$ by $vq,wu$. Delete the isolate $x$.
+
+Each edit changes the square count by $O_d(1)$. It also changes each fixed log coefficient by $O_d(1)$. Adding $uv$ multiplies $Z_J$ by $1+zZ_{J-u-v}/Z_J$. The quotient factors into two vertex deletion ratios. Their coefficients in absolute value are bounded by those of $U=1+dzU^2$ by the deletion recursion. Reverse the calculation for deletion.
+
+For regular $H,R$ the first three counts agree. At four and five the differences are $b(H)-b(R)$ and $(n-8\delta)(b(H)-b(R))$. Taking logs leaves factors $1$ and $-8\delta$. Apply the edit bound \emph{after} taking logs. This proves the claim.
+
+\refline{The regular identities have precedent. See page 8 and the earlier \link{https://github.com/DiscreteAlias/one-switch-rigidity/blob/main/proof/MRegularFive.lean}{regular five-matching formalization}.}
+\newpage
+\head{04  /  SECOND DERIVATION}{Recover the linear term and the square weight}
+Put $a_j=m_j(R)$, $r_i=a_{h-i}/a_h$, $A=2d-1$, $t=2k/n$. All error terms here are uniform for fixed $d,B$. An edge excludes $A$ edges including itself. Restoring double subtractions for edges between endpoints of distinct matching edges gives, for $3\le j\le k$,
+\[
+ ja_j=(n-A(j-1))a_{j-1}+E_j,\qquad 0\le E_j\le n\delta^2a_{j-3}.
+\]
+Choose the connecting edge, one incident matching edge at each endpoint, and then the remaining $j-3$ edges. The lower bound also holds for $j=1,2$. Thus $a_{j-1}/a_j\le t$ for $j\le k$ eventually, and $E_j/(na_{j-1})=O(k^{-2})$. Inverting gives
+\[
+ r_1=h/n+O(k^{-2}),\quad
+ r_2=\frac{h(h-1)}{n^2}\big(1+2Ah/n+O(k^{-2})\big),\quad
+ r_3=r_2\big(h/n+O(k^{-2})\big).
+\]
+
+\sub{Uniform remainder}
+Use $\|F\|_t=\sum_j|\cf j F|t^j$. Marking an edge bounds the absolute coefficients of $Z'_J/Z_J$ by those of $nU^2$. Thus $|D_j|\le2n(4d)^j$ for $j\ge1$. Since $p=O(n)$, page 3 gives $\|D\|_t=O(k^{-2})$. The tail from degree six has norm $O(nt^6)=O(k^{-4})$, as does $\exp D-1-D$ by submultiplicativity.
+
+In $Z_G-Z_R=Z_R(\exp D-1)$, a degree $i\ge2$ term at index $k$, divided by $a_h$, has weight $r_{i-2}\le t^{i-2}$. The norm errors therefore cost $O(k^{-4}/t^2)=O(k^{-2})$. After multiplying by $n/\delta$, we obtain
+\[
+ \frac{n(m_k(G)-m_k(R))}{\delta a_h}
+ = n-(3d-2)h-\frac{np}{\delta}(r_2-8\delta r_3)+O(1).
+\]
+Substitute $p=n\delta^2/4-\FO$. The part independent of $\FO$ is
+\[
+ n-(3d-2)h-S\big(1+(2A-8\delta)h/n\big)+O(1)=n-L+O(1).
+\]
+Here $S/n=1+O(1/k)$. The cancellation is $(3d-2)+2(2d-1)-8(d-1)=4-d$. The coefficient of $\FO$ is $4/\delta^2+O(1/k)$, positive eventually. Failure forces $\FO=O(k)$ since $n-L=O(k)$. The condition $T<0$ also forces this. In either case the coefficient error costs $O(1)$, giving both implications of Theorem 2.
+
+\callout{\textbf{Sign check at $d=3$.} Here $L=k(k-3)/2+1$ and $4/\delta^2=1$. If the reference falls short by 100 squares and the competitor has 35, compare $n+135$ to $L$. A conclusion needs distance from $L$ greater than the bounded error.}
+\refline{This route uses ordinary coefficients of $R$ and the repair argument. It shares the graph definitions and the initial degree estimate with the formal proof.}
+
+\newpage
+\head{05  /  SHARPNESS}{Witnesses and the limit of rigidity}
+For the global upper bound, the earlier all-index theorem excludes failures at $n\ge S+32dh$. For $n>L$ below that cutoff, Theorem 2 applies in a fixed linear window. Since $\FO\ge0$, every failure has $n\le L+O_d(1)$.
+
+\sub{A strict reversal for every large index}
+Let $M=d^2 3^d$. A dense block consists of $3^d$ copies of $K_{d,d}$. A sparse block consists of $d$ copies of the following graph. On two copies of $(\mathbf Z/3\mathbf Z)^d$, join each left $x$ to $e_i-x$ on the right, for each coordinate vector $e_i$. The ordered differences $e_i-e_j$ for $i\ne j$ are distinct, so the graph has no squares. Both blocks are regular and have $M$ edges.
+
+Use dense blocks for $R$ and sparse blocks for $G$, splitting one vertex of $G$ into degrees $1,d-1$. Then $\FO=0$. Round $L-C-1$ down to a multiple of $M$, using Theorem 2 in a fixed window large enough to contain $L+O_d(1)$. The result is eventually positive and gives a strict failure. Rounding costs less than $M$, proving
+\[
+ N_d(k)=L+O_d(1),\qquad
+ L=\frac{\delta}{4}k^2+\frac{21-9d}{4}k+\frac{7d-19}{2}.
+\]
+The displayed constant is an algebraic offset. The remainder may still fluctuate.
+
+\sub{Why the weight cannot change}
+Fix $0<\epsilon<\alpha$. Round $L-\alpha k$ down to a multiple of $M$. Replace $q$ sparse blocks in $G$ by dense ones, keeping the split in a remaining sparse block. Equivalently for the square count, replace $q$ dense blocks of $R$ by sparse ones. Then $4\FO/\delta^2=qM$. Choosing $q=\lfloor(\alpha\pm\epsilon)k/M\rfloor$ gives opposite strict signs for large $k$. Taking $\epsilon$ arbitrarily small forces the stated weight in any two-sided rule with bounded error. This argument is a paper corollary of the checked comparison.
+
+\sub{Why bounded defects really can persist}
+At $d=3$ use the five rows $\{0\},\{0,1\},\{0,2,3\},\{1,2,3\},\{1,2,3\}$ for $G$ and $K_{4,4}$ minus a perfect matching for $R$. Both have 12 edges. They have five and six squares. Append groups of 63 edges, three Heawood graphs on the left and seven $K_{3,3}$ on the right. Now $T=n-L+11$. Take the largest $n\equiv12\pmod{63}$ below $L-C-11$. The shared neighbor and both types of defects persist in a strict failure within bounded distance of $N_3(k)$.
+
+\refline{The last example concerns a bounded window. It does not determine the pair at the very last edge count.}
+\newpage
+\head{06  /  LEAN PROOF}{A direct calculation on the original graphs}
+The formalization uses finite sums and formal power series. It avoids a graph repair. Let $P_J(t)=Z'_J(-t)/Z_J(-t)$, with the derivative taken before substitution. With $B_0=1+\delta tB_0^2$ and $Q=1+dtB_0Q$ define
+\[
+ t\ell_J=2(nQB_0-P_J),\qquad \ell_{J,i}=[t^i]\ell_J .
+\]
+The existing vertex-deletion recursion gives nonnegative coefficients and $\ell_{G,0}=2V$. The extension proves the following local identities and estimates under $\sk$.
+\[
+ \begin{array}{ll}
+ \ell_{G,1}=6\delta(3d-2), & \ell_{R,0}=\ell_{R,1}=0,\\
+ 0\le\ell_{G,2}-8b(G)\le C_d V, & \ell_{R,2}=8b(R),\\
+ \ell_{G,3}\le C'_d(V+8b(G)), & \ell_{R,3}=10\delta\,\ell_{R,2}.
+ \end{array}
+\]
+The degree-two loss coefficient counts oriented three-edge paths that close. Each square contributes eight. The other terms are bounded by summing degree deficits along paths of length at most three. At the next order, reversing a four-edge path allows the closing edge to be counted from either end. This gives the exact factor $10\delta$ for regular graphs.
+
+\sub{Interpolation and truncation}
+Take $p=(1-s)P_R+sP_G$ and let $a_0=1$, $ja_j=\sum_{i<j}(-1)^i p_i a_{j-1-i}$. The two endpoints give actual matching counts. The coefficient mean value argument from the first proof gives one $s\in(0,1)$ with
+\[
+ \Delta=2(m_k(G)-m_k(R))
+ =\sum_{i=0}^h\frac{(-1)^i}{i+2}(\ell_{G,i}-\ell_{R,i})a_{h-i}.
+\]
+Here $a_j>0$ through $h$ by the earlier ratio bounds. For $u_j=na_{j-1}/a_j$, the recurrence, $p_1=(2d-1)n-sV$ and a finite evaluation at $1/(29d)$ give $u_j=j+(2d-1)h^2/n+O_{d,B}(1/h)$ for $j=h,h-1$. Only a coarser $u_{h-2}=h+O_{d,B}(1)$ is needed. In $n\Delta/a_h$ the entire tail from $i=4$ costs $O_{d,B}(n^2(h/n)^4)=O_{d,B}(1)$.
+
+Set $w=u_hu_{h-1}/n$, $P=2\delta^2 T$. In \code{Price.lean} the final estimate is
+\[
+ \left|4n\Delta/a_h-wP\right|\le C_{d,B}+\tfrac12w|P|,\qquad 1/(4d)\le w\le32.
+\]
+Either sign now forces the corresponding one-sided bound on $P$. This proves Theorem 2.
+
+\refline{Key checks \quad \code{Cap.squareCost} \quad \code{Track.signal} \quad \code{adjust\_score} \quad \code{square\_price}}
+\newpage
+\head{07  /  ADVERSARIAL CHECKS}{Move the squares, then change the degrees}
+All signs below are for $m_k(G)-m_k(R)$. The computations use exact integer arithmetic. They check the interpretation of the theorem and examples outside its effective range.
+
+\sub{Same total defect in three different places}
+Each row gives three separate comparisons. Put all the defect in $R$, split the defective blocks between $G$ and $R$, then put all the defect in $G$. The base component on the sparse side is the incidence graph from cyclic shifts $0,1,3$ modulo seven. At $d=3$, each square moves the corrected edge count by one. The table uses $F(k)=k(k-3)/2$, the first two terms, so $L=F(k)+1$.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrrc@{}}
+\toprule
+$k$ & Edges & $\FO$ & $n+\FO-F(k)$ & Three signs\\
+\midrule
+512 & 129,780 & 441 & $-83$ & $-,\;-,\;-$\\
+512 & 129,780 & 630 & $+106$ & $+,\;+,\;+$\\
+4,096 & 8,378,307 & 4,032 & $-125$ & $-,\;-,\;-$\\
+4,096 & 8,378,307 & 4,221 & $+64$ & $+,\;+,\;+$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+All 60 sign checks at $d=2,3,4$ passed. The exact count differences can differ across placements. At $d=3$, $k=4096$, $n=8{,}382{,}276$, one split gives a negative difference. A second split on a separate component gives a positive difference at the same $n,k$.
+
+\sub{Other attempts to break the statement}
+\textbf{Shared neighborhoods.} The example on page 5 has a negative sign at 8,382,288 edges and a positive sign at 8,382,540 for $k=4096$. A model assuming disjoint neighborhoods would miss it.
+
+\textbf{Small boards.} Inclusion-exclusion and occupied-column counts agreed on all 65,536 labelled $4\times4$ boards. Direct subset enumeration also agreed on 4,096. There were 1,344 minimum-deficit cases with divisible edge count, including 192 with overlap.
+
+\textbf{First success.} At $d=2,k=9$ the minimum irregular count minus the maximum regular count is $+218,-824,+20{,}148$ at $26,28,30$ edges respectively. We must take the last failure. At $d=5,k=8192$, one pair family changes sign across 67,059,300 and 67,059,825 edges. This last test concerns that family alone.
+
+\refline{Exact outputs \quad \code{audit/stress.txt} \quad \code{audit/price.txt} \quad \code{audit/endpoints.txt}}
+\newpage
+\head{08  /  SCOPE AND SOURCES}{What the evidence establishes}
+\sub{Formal evidence}
+The extension adds 18 modules to the 17-module baseline. All 35 were compiled in a fresh project build directory with an existing Mathlib cache. The two builds gave the same export. All 44 statements and their axiom reports matched byte for byte. Each root reports only \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+The six local binaries accepted both copies of the export. Replacing the proof by its type in \code{linear\_correction}, \code{boundary\_rigidity} or \code{square\_price} created three separate invalid exports. For each, \code{leanchecker}, \code{leanchecker-paranoid}, \code{con-leche} and \code{con-ron} named the intended theorem in a type error. \code{lean4lean} aborted and \code{nanoda\_bin} panicked. Those two outcomes are inconclusive as diagnostics.
+
+The checkers share the exported input. Some share implementation ancestry. The alternate derivation on pages 3--4 is a mathematical cross-check. There has been no blind or external peer review. The proof fixes $d$ before letting $k$ grow. It leaves an additive band of uncertainty and gives no exact formula for every finite $k$.
+
+\sub{Closest prior work}
+\textbf{Regular stability.} Davies, Jenssen and Perkins, \link{https://arxiv.org/pdf/2004.06695v2\#page=5}{Lemma 6 and Theorem 7}, use square saturation at $K_{d,d}$ and prove small-density coefficient extremality within a regular family. Their \link{https://arxiv.org/pdf/1704.07784v2\#page=3}{work} with Roberts gives stability in sampling distance for regular partition functions.
+
+\textbf{Local counts.} Friedland, Krop and Markstr\"om, \link{https://arxiv.org/pdf/0801.2256\#page=22}{Theorem 8.1}, include the four-matching square term. The regular corrections already appear in the Wanless--Pernici literature. See Federbush, \link{https://arxiv.org/pdf/1607.00885v8\#page=7}{equation (46)}, and the \link{https://web.ma.utexas.edu/mp_arc/c/22/22-2.pdf\#page=9}{normalization in (3.2)--(3.3)}. The local identities and the saturation argument have substantial precedent.
+
+\textbf{Irregular graphs.} Lelarge, \link{https://arxiv.org/pdf/1507.04739v2\#page=4}{Theorem 3}, gives a fixed-size lower bound through entropy. The included rational examples show why applying that bound directly can leave the sign undecided.
+
+\callout{The candidate contribution is the bounded-error linear correction together with the two-sided square comparison across degree classes. The literature search found no equivalent statement. Priority remains open to review.}
+
+\refline{Source package \quad \code{docs/prior-art.md} \quad \code{docs/verification.md} \quad \code{audit/statements.txt}}
+\end{document}

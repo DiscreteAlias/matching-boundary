@@ -2,3 +2,5 @@
 *.gz binary
 *.patch whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
 third_party/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+# Retain the exact output from the Lean replay driver.
+linear/audit/build.txt whitespace=-blank-at-eol

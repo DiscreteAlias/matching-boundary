@@ -1,0 +1,4 @@
+PASS. leanchecker reported a type mismatch in Boundary.Board.square_price.
+PASS. leanchecker-paranoid reported a type mismatch in Boundary.Board.square_price.
+PASS. con-leche reported a type mismatch in Boundary.Board.square_price.
+PASS. con-ron reported a type mismatch in Boundary.Board.square_price.

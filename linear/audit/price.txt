@@ -1,0 +1,26 @@
+d 2 block size 12 squares per dense block 3
+k 512 n 65400 defect 126 corrected minus center -16 signs -1 -1 -1
+k 512 n 65400 defect 135 corrected minus center 20 signs 1 1 1
+k 1024 n 261888 defect 252 corrected minus center -16 signs -1 -1 -1
+k 1024 n 261888 defect 261 corrected minus center 20 signs 1 1 1
+k 2048 n 1048056 defect 510 corrected minus center -16 signs -1 -1 -1
+k 2048 n 1048056 defect 519 corrected minus center 20 signs 1 1 1
+PASS. Missing on R, mixed, extra on G. Exact differences need not coincide.
+d 3 block size 63 squares per dense block 63
+k 512 n 129780 defect 441 corrected minus center -83 signs -1 -1 -1
+k 512 n 129780 defect 630 corrected minus center 106 signs 1 1 1
+k 1024 n 521703 defect 945 corrected minus center -104 signs -1 -1 -1
+k 1024 n 521703 defect 1134 corrected minus center 85 signs 1 1 1
+k 2048 n 2091978 defect 2016 corrected minus center -86 signs -1 -1 -1
+k 2048 n 2091978 defect 2205 corrected minus center 103 signs 1 1 1
+k 4096 n 8378307 defect 4032 corrected minus center -125 signs -1 -1 -1
+k 4096 n 8378307 defect 4221 corrected minus center 64 signs 1 1 1
+PASS. Missing on R, mixed, extra on G. Exact differences need not coincide.
+d 4 block size 208 squares per dense block 468
+k 1024 n 781456 defect 1872 corrected minus center -304 signs -1 -1 -1
+k 1024 n 781456 defect 3276 corrected minus center 320 signs 1 1 1
+k 2048 n 3135808 defect 4212 corrected minus center -368 signs -1 -1 -1
+k 2048 n 3135808 defect 5616 corrected minus center 256 signs 1 1 1
+k 4096 n 12563408 defect 8424 corrected minus center -400 signs -1 -1 -1
+k 4096 n 12563408 defect 9828 corrected minus center 224 signs 1 1 1
+PASS. Missing on R, mixed, extra on G. Exact differences need not coincide.

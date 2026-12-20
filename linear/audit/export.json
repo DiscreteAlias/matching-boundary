@@ -1,0 +1,68 @@
+{
+  "sha256": "a22e9a03fbb19af9edfb3334d6a4525dfa5e3357bfadaf3939423f266c0d9a2e",
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "97c12b4b3a30da846df0acb6ea9bedffa21428ea",
+      "version": "4.37.0-rc2"
+    }
+  },
+  "records": 2552529,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "roots": [
+    "Boundary.Board.force_pins",
+    "Boundary.interpolate2",
+    "Boundary.Track.fine",
+    "Boundary.Zone.rest",
+    "Boundary.Terms.center",
+    "Boundary.Track.signal",
+    "Boundary.Board.Pins.values",
+    "Boundary.Board.Pins.first",
+    "Boundary.Board.Full.faults",
+    "Boundary.Board.Full.second",
+    "Boundary.Board.trips_flip",
+    "Boundary.Board.Full.cubic",
+    "Boundary.Board.slackAbove",
+    "Boundary.Board.band_reverse",
+    "Boundary.Board.witness2",
+    "Boundary.Board.Large.lower",
+    "Boundary.Board.maximum",
+    "Boundary.Zone.pin",
+    "Boundary.Board.Cap.localCost",
+    "Boundary.Board.Cap.through",
+    "Boundary.Board.Cap.local3",
+    "Boundary.Board.loops_le",
+    "Boundary.Board.slackBelow",
+    "Boundary.Board.band_cost",
+    "Boundary.Board.Large.bounds",
+    "Boundary.Board.linear_correction",
+    "Boundary.Board.linear_limit",
+    "Boundary.Board.near_strict",
+    "Boundary.Board.quantitative",
+    "Boundary.Board.edge_count",
+    "Boundary.Board.boundary_rigidity",
+    "Boundary.Board.degree_window",
+    "Boundary.Board.all_k",
+    "Boundary.Board.sharp_constant",
+    "Boundary.Board.Full.missUpper",
+    "Boundary.Board.slackAny",
+    "Boundary.Board.band_sufficient",
+    "Boundary.Board.converse",
+    "Boundary.Board.Cap.squareCost",
+    "Boundary.Board.weighted",
+    "Boundary.Board.localPrice",
+    "Boundary.Board.adjust_score",
+    "Boundary.Board.band_price",
+    "Boundary.Board.square_price"
+  ]
+}

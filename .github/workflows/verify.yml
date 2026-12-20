@@ -10,7 +10,7 @@ jobs:
   evidence:
     name: Check release files and finite examples
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -21,10 +21,11 @@ jobs:
           set -euo pipefail
           git ls-files | grep -vx SHA256SUMS | LC_ALL=C sort > "$RUNNER_TEMP/tracked"
           cut -c67- SHA256SUMS | LC_ALL=C sort | diff -u "$RUNNER_TEMP/tracked" -
+          cmp lean-toolchain linear/lean-toolchain
           make check
 
   replay:
-    name: Replay the Lean export and test a damaged proof
+    name: Replay both Lean exports and test four damaged proofs
     needs: evidence
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -47,24 +48,27 @@ jobs:
           mkdir lean
           tar --zstd --strip-components=1 -xf lean.tar.zst -C lean
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
-      - name: Verify six checker hashes and replay the valid export
+      - name: Verify six checker hashes and replay both valid exports
         run: |
           set -euo pipefail
+          diff -u <(jq -S '.binaries' audit/instruments.json) <(jq -S '.binaries' linear/audit/instruments.json)
           jq -er '.binaries | to_entries[] | .value + "  " + .key' audit/instruments.json \
             | (cd "$(lean --print-prefix)/bin" && sha256sum --strict -c -)
           make replay OUT="$RUNNER_TEMP" CLEAN_SCRATCH=1
-      - name: Require four type errors on the altered theorem
-        run: python3 -B check/diagnostic.py
+      - name: Require four named type errors for each of four damaged theorems
+        run: make diagnostic
       - name: Summarize the proof checks
         run: |
           set -euo pipefail
           {
             echo '## The matching boundary'
             printf 'Commit `%s`\n\n' "$GITHUB_SHA"
-            echo 'The finite tests passed. Six checker binaries accepted the stored Lean export.'
-            echo 'Four diagnostic runs reported a type mismatch in the deliberately altered `Boundary.Board.sharp_constant`.'
+            echo 'The finite tests passed. Six pinned binaries accepted each of the two stored Lean exports.'
+            echo 'Four binaries identified the intended type error in each of four damaged proofs.'
             echo
-            printf 'Exported roots: %s  \n' "$(jq '.roots | length' audit/export.json)"
-            printf 'Uncompressed SHA-256: `%s`\n\n' "$(jq -r .sha256 audit/export.json)"
-            echo 'This run checks the stored proof. Source recompilation is a separate test.'
+            for record in audit/export.json linear/audit/export.json; do
+              printf 'Record `%s` with %s roots  \n' "$record" "$(jq '.roots | length' "$record")"
+              printf 'Uncompressed SHA-256 `%s`\n\n' "$(jq -r .sha256 "$record")"
+            done
+            echo 'This workflow checks stored proofs. See the README for the separate source rebuild.'
           } >> "$GITHUB_STEP_SUMMARY"

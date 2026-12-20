@@ -1,0 +1,25 @@
+PASS. 65536 labelled 4 by 4 boards, inclusion-exclusion vs occupied columns.
+Direct subsets for 4096 of them. Counts exclude empty boards in cap statistics.
+{'caps': 114379, 'opposite sides without divisibility': 2480, 'pins': 1344, 'overlap': 192, 'full': 263, 'imperfect': 192}
+d=2 k=512 G-R at 65892 negative, at 65952 positive, rounded bare 65544 sign -1
+d=2 k=1024 G-R at 262884 negative, at 262944 positive, rounded bare 262152 sign -1
+d=2 k=2048 G-R at 1050084 negative, at 1050144 positive, rounded bare 1048584 sign -1
+d=2 k=4096 G-R at 4197348 negative, at 4197408 positive, rounded bare 4194312 sign -1
+d=3 k=512 G-R at 130158 negative, at 130473 positive, rounded bare 131103 sign 1
+d=3 k=1024 G-R at 522585 negative, at 522900 positive, rounded bare 524349 sign 1
+d=3 k=2048 G-R at 2093931 negative, at 2094246 positive, rounded bare 2097207 sign 1
+d=3 k=4096 G-R at 8382276 negative, at 8382591 positive, rounded bare 8388639 sign 1
+Mixed pair. 5 squares on G, a shared neighbor and 12 edges outside complete blocks on R.
+k=512 center 130304 n=130170 negative, n=130422 positive
+k=1024 center 522752 n=522597 negative, n=522849 positive
+k=2048 center 2094080 n=2093943 negative, n=2094195 positive
+k=4096 center 8382464 n=8382288 negative, n=8382540 positive
+k=512 d=3 n=130158 one split negative, two splits positive
+k=1024 d=3 n=522585 one split negative, two splits positive
+k=2048 d=3 n=2093931 one split negative, two splits positive
+k=4096 d=3 n=8382276 one split negative, two splits positive
+d=4 k=512 G-R at 194272 negative, at 195312 positive, rounded bare 196768 sign 1
+d=4 k=1024 G-R at 782080 negative, at 783120 positive, rounded bare 786448 sign 1
+d=4 k=2048 G-R at 3137472 negative, at 3138512 positive, rounded bare 3145792 sign 1
+d=4 k=4096 G-R at 12566944 negative, at 12567984 positive, rounded bare 12582960 sign 1
+PASS. Pair signs only. No global conclusion follows from these examples.

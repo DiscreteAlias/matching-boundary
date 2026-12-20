@@ -1,0 +1,197 @@
+Boundary.Board.linear_correction {d : ℕ} (hd : 2 ≤ d) :
+  ∃ C,
+    0 < C ∧
+      ∀ (k : ℕ), 2 ≤ k → |↑(Boundary.Board.lastFailure d k) - ((↑d - 1) / 4 * ↑k ^ 2 + (21 - 9 * ↑d) / 4 * ↑k)| ≤ C
+Boundary.Board.linear_limit {d : ℕ} (hd : 2 ≤ d) :
+  Filter.Tendsto (fun k => (↑(Boundary.Board.lastFailure d k) - (↑d - 1) / 4 * ↑k ^ 2) / ↑k) Filter.atTop
+    (nhds ((21 - 9 * ↑d) / 4))
+Boundary.Board.near_strict {d : ℕ} (hd : 2 ≤ d) :
+  ∃ C,
+    0 < C ∧
+      ∃ k₀,
+        ∀ k ≥ k₀,
+          ∃ n,
+            Boundary.Board.StrictPair d k n ∧
+              ↑n ≤ ↑(Boundary.Board.lastFailure d k) ∧ ↑(Boundary.Board.lastFailure d k) < ↑n + C
+Boundary.Board.boundary_rigidity {d : ℕ} (hd : 2 ≤ d) (A : ℝ) (hA : 0 ≤ A) :
+  ∃ C,
+    0 < C ∧
+      ∃ k₀,
+        ∀ k ≥ k₀,
+          Boundary.Board.Fails d k (Boundary.Board.lastFailure d k) ∧
+            ∀ (α β : Type) (x : Fintype α) (x_1 : Fintype β) (G : Boundary.Board α) (R : Boundary.Board β),
+              G.Cap d →
+                G.Under d →
+                  R.Full d →
+                    G.count 1 = R.count 1 →
+                      G.count k ≤ R.count k →
+                        ↑(Boundary.Board.lastFailure d k) ≤ ↑(G.count 1) + A → G.Pins d ∧ G.loops + ↑R.exceptions ≤ C
+Boundary.Board.quantitative {d : ℕ} (hd : 2 ≤ d) :
+  ∃ k₀,
+    ∀ k ≥ k₀,
+      Boundary.Board.Fails d k (Boundary.Board.lastFailure d k) ∧
+        ∀ (α β : Type) (x : Fintype α) (x_1 : Fintype β) (G : Boundary.Board α) (R : Boundary.Board β),
+          G.Cap d →
+            G.Under d →
+              R.Full d →
+                G.size = R.size →
+                  G.count k ≤ R.count k →
+                    ↑(Boundary.Board.lastFailure d k) ≤ G.size + (↑k - 2) / 2 →
+                      G.Pins d ∧
+                        G.loops + ↑R.exceptions ≤
+                          32 * ↑d *
+                            (Boundary.Board.toll d (Boundary.Board.width d) +
+                              2 * (↑d - 1) * (Boundary.Board.room d + (↑(Boundary.Board.lastFailure d k) - G.size)))
+Boundary.Board.degree_window {d : ℕ} (hd : 2 ≤ d) (B : ℝ) (hb : 0 ≤ B) :
+  ∃ k₀,
+    ∀ k ≥ k₀,
+      ∀ (α β : Type) (x : Fintype α) (x_1 : Fintype β) (G : Boundary.Board α) (R : Boundary.Board β),
+        G.Cap d →
+          G.Under d →
+            R.Full d →
+              G.count 1 = R.count 1 → G.count k ≤ R.count k → |↑(G.count 1) - (↑d - 1) / 4 * ↑k ^ 2| ≤ B * ↑k → G.Pins d
+Boundary.Board.Large.bounds {d h : ℕ} (l : Boundary.Board.Large d h) :
+  Boundary.Board.Fails d (h + 2) (Boundary.Board.lastFailure d (h + 2)) ∧
+    |↑(Boundary.Board.lastFailure d (h + 2)) - Boundary.line d h| ≤ Boundary.Board.room d
+Boundary.Board.Large.lower {d h : ℕ} (l : Boundary.Board.Large d h) :
+  ∃ n,
+    Boundary.Board.StrictPair d (h + 2) n ∧
+      Boundary.line d h - Boundary.Board.room d < ↑n ∧
+        ↑n + Boundary.Board.toll d (Boundary.Board.width d) ≤ Boundary.line d h
+Boundary.Board.band_cost {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β} {d h : ℕ}
+  {n W x : ℝ} (z : Boundary.Zone h d n W x) (g : G.Cap d) (u : G.Under d) (r : R.Full d) (e : G.size = n)
+  (f : R.size = n) (fail : G.count (h + 2) ≤ R.count (h + 2)) :
+  G.Pins d ∧ G.loops + ↑R.exceptions ≤ 32 * ↑d * (Boundary.Board.toll d W - 2 * (↑d - 1) * (n - Boundary.line d h))
+Boundary.Board.band_reverse {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β} {d h : ℕ}
+  {n W x : ℝ} (z : Boundary.Zone h d n W x) (g : G.Cap d) (u : G.Under d) (r : R.Full d) (e : G.size = n)
+  (f : R.size = n) (v : G.V d = 2 * (↑d - 1)) (o : G.Sparse) (cl : R.Dense)
+  (lo : n + Boundary.Board.toll d W ≤ Boundary.line d h) : G.count (h + 2) < R.count (h + 2)
+Boundary.Board.witness2 {d h : ℕ} {W x : ℝ} {p : ℕ} (pp : 0 < p)
+  (z : Boundary.Zone h d (↑(Boundary.Board.block d * p)) W x)
+  (lo : ↑(Boundary.Board.block d * p) + Boundary.Board.toll d W ≤ Boundary.line d h) :
+  Boundary.Board.StrictPair d (h + 2) (Boundary.Board.block d * p)
+Boundary.Board.force_pins {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β} {d : ℕ}
+  (hd : 2 ≤ d) (cap : G.Cap d) (r : R.Full d) (eq : G.size = R.size) (bad : G.Under d)
+  (low : G.V d < 2 * (↑d - 1) + 1) : G.Pins d
+Boundary.Board.Pins.values {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} (h : G.Pins d) :
+  G.V d = 2 * (↑d - 1) ∧ ∑ v, G.tax d v * ↑(G.deg v) = (↑d - 1) * ↑d
+Boundary.Board.Pins.first {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} (g : G.Pins d) :
+  (PowerSeries.coeff 1) (G.loss d) = 6 * (↑d - 1) * (3 * ↑d - 2)
+Boundary.Board.trips_flip {α : Type} [Fintype α] (G : Boundary.Board α) (F : α → α → α → α → α → ℝ) :
+  (G.trips fun a b c e => ∑ f ∈ G.free {c, b, a} e, F a b c e f) =
+    G.trips fun b c e f => ∑ a ∈ G.N b \ {c, f}, F a b c e f
+Boundary.Board.loops_le {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} (cap : G.Cap d) (hd : 2 ≤ d) :
+  G.loops ≤ (PowerSeries.coeff 2) (G.loss d)
+Boundary.Board.Full.second {β : Type} [Fintype β] {R : Boundary.Board β} {d : ℕ} (r : R.Full d) :
+  (PowerSeries.coeff 2) (R.loss d) = R.loops
+Boundary.Board.Full.cubic {β : Type} [Fintype β] {R : Boundary.Board β} {d : ℕ} (r : R.Full d) :
+  (PowerSeries.coeff 3) (R.loss d) = 10 * (↑d - 1) * R.loops
+Boundary.Board.Full.faults {β : Type} [Fintype β] {R : Boundary.Board β} {d : ℕ} (r : R.Full d) :
+  ↑R.exceptions + R.loops ≤ 2 * R.size * (↑d - 1) ^ 2
+Boundary.Board.Cap.local3 {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} (g : G.Cap d) (hd : 2 ≤ d) :
+  (PowerSeries.coeff 3) (G.loss d) ≤ Boundary.Board.fee d * (G.V d + G.loops)
+Boundary.Board.slackBelow {h d : ℕ} {n x W a b c : ℝ} {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α}
+  {R : Boundary.Board β} (s : Boundary.Terms h d n W x a b c) (g : G.Cap d) (r : R.Full d) (e : R.size = n) :
+  G.loops + ↑R.exceptions ≤ 32 * ↑d * (a * b / n * Boundary.slack d n c (G.loss d) (R.loss d) + 32 * G.V d)
+Boundary.Board.slackAbove {h d : ℕ} {n x W a b c : ℝ} {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α}
+  {R : Boundary.Board β} (s : Boundary.Terms h d n W x a b c) (g : G.Cap d) (r : R.Full d) (e : R.size = n)
+  (o : G.Sparse) (cl : R.Dense) :
+  a * b / n * Boundary.slack d n c (G.loss d) (R.loss d) ≤ 16 * G.V d * (PowerSeries.coeff 2) (Boundary.H d)
+Boundary.Zone.pin {h d : ℕ} {n x W y t : ℝ} {p u v : Boundary.S} (z : Boundary.Zone h d n W x)
+  (a : Boundary.Scale h d n y t) (b : Boundary.Good p n y h) {V : ℝ} (c : Boundary.Cost d V (2 * n * (↑d - 1) ^ 2) u v)
+  (f : Boundary.delta h p u v ≤ 0) : V < 2 * (↑d - 1) + 1
+Boundary.interpolate2 {d : ℕ} {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β}
+  (cap : G.Cap d) (r : R.Full d) (eq : G.size = R.size) (h : ℕ) :
+  ∃ p,
+    Boundary.Limits d G.size p ∧
+      |(PowerSeries.coeff 1) p - (2 * ↑d - 1) * G.size| ≤ G.V d ∧
+        2 * (G.m ∅ (h + 2) - R.m ∅ (h + 2)) = ∑ i ∈ Finset.range (h + 1), Boundary.term h (G.loss d) (R.loss d) p i
+Boundary.Zone.rest {h d : ℕ} {n x W y t : ℝ} {p u v : Boundary.S} (z : Boundary.Zone h d n W x)
+  (a : Boundary.Scale h d n y t) (b : Boundary.Good p n y h) {V M : ℝ} (c : Boundary.Cost d V M u v) :
+  |Boundary.delta h p u v - Boundary.lead h p u v| ≤ (W * x) ^ 4 * (4 * V + 4 * M) * Boundary.ac p h
+Boundary.Track.fine {h d : ℕ} {n x W y t : ℝ} {p : Boundary.S} (tr : Boundary.Track h d n W x y t p) {j : ℕ} (l : j < h)
+  (r : h ≤ j + 3) : |Boundary.stepQ p n j - (↑j + 1) - (2 * ↑d - 1) * ↑h * x| ≤ Boundary.scaleFee d W * x
+Boundary.Terms.center {h d : ℕ} {n x W a b c : ℝ} (s : Boundary.Terms h d n W x a b c) :
+  |Boundary.bulk d n a b c - 2 * (↑d - 1) * (n - Boundary.line d h)| ≤ Boundary.centerFee d W
+Boundary.Track.signal {h d : ℕ} {n x W y t : ℝ} {p u v : Boundary.S} (tr : Boundary.Track h d n W x y t p)
+  (q : Boundary.Cost d (2 * (↑d - 1)) (2 * n * (↑d - 1) ^ 2) u v)
+  (f : (PowerSeries.coeff 1) u = 6 * (↑d - 1) * (3 * ↑d - 2)) (g : (PowerSeries.coeff 1) v = 0) :
+  ∃ a b c,
+    Boundary.Terms h d n W x a b c ∧
+      |n * Boundary.delta h p u v / Boundary.ac p h -
+            (2 * (↑d - 1) * (n - Boundary.line d h) + a * b / n * Boundary.slack d n c u v)| ≤
+        Boundary.tailFee d W + Boundary.centerFee d W
+Boundary.Board.maximum {d h : ℕ} (hd : 2 ≤ d) (hh : 1 ≤ h) :
+  (Boundary.Board.lastFailure d (h + 2) = 0 ∨ Boundary.Board.Fails d (h + 2) (Boundary.Board.lastFailure d (h + 2))) ∧
+    ∀ (n : ℕ), Boundary.Board.Fails d (h + 2) n → n ≤ Boundary.Board.lastFailure d (h + 2)
+Boundary.Board.edge_count {α : Type} [Fintype α] (G : Boundary.Board α) : G.size = ↑(G.count 1)
+Boundary.Board.all_k {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β} {k d : ℕ}
+  (hd : 2 ≤ d) (hk : 2 ≤ k) (cap : G.Cap d) (r : R.Full d) (eq : G.count 1 = R.count 1) (bad : G.Under d)
+  (enough : (↑d - 1) * (↑k - 2) * (↑k - 3) / 4 + 32 * ↑d * (↑k - 2) ≤ ↑(G.count 1)) : R.count k < G.count k
+Boundary.Board.sharp_constant {d : ℕ} (hd : 2 ≤ d) :
+  Filter.Tendsto (fun k => ↑(Boundary.Board.lastFailure d k) / ↑k ^ 2) Filter.atTop (nhds ((↑d - 1) / 4))
+Boundary.Board.Cap.localCost {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} (g : G.Cap d) (hd : 2 ≤ d) :
+  Boundary.ev 3 1 (G.loss d) ≤ Boundary.Board.fee d * (G.V d + G.loops)
+Boundary.Board.Cap.through {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} (g : G.Cap d) (hd : 2 ≤ d) {i : ℕ}
+  (hi : i ≤ 3) : (PowerSeries.coeff i) (G.loss d) ≤ Boundary.Board.fee d * (G.V d + G.loops)
+Boundary.Board.Full.missUpper {β : Type} [Fintype β] {R : Boundary.Board β} {d : ℕ} (r : R.Full d) :
+  2 * R.size * (↑d - 1) ^ 2 - R.loops ≤ (↑d - 1) ^ 2 * ↑R.exceptions
+Boundary.Board.slackAny {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β} {d h : ℕ}
+  {n W x a b c : ℝ} (s : Boundary.Terms h d n W x a b c) (g : G.Cap d) (r : R.Full d) (e : R.size = n) :
+  a * b / n * Boundary.slack d n c (G.loss d) (R.loss d) ≤
+    8 * (Boundary.Board.fee d * (G.V d + G.loops) + (↑d - 1) ^ 2 * ↑R.exceptions)
+Boundary.Board.band_sufficient {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β}
+  {d h : ℕ} {n W x : ℝ} (z : Boundary.Zone h d n W x) (g : G.Cap d) (k : G.Pins d) (r : R.Full d) (e : G.size = n)
+  (f : R.size = n) (lo : n + Boundary.Board.charge d W G.loops ↑R.exceptions ≤ Boundary.line d h) :
+  G.count (h + 2) < R.count (h + 2)
+Boundary.Board.converse {d : ℕ} (hd : 2 ≤ d) :
+  ∃ C,
+    0 < C ∧
+      ∃ k₀,
+        ∀ k ≥ k₀,
+          ∀ (α β : Type) (x : Fintype α) (x_1 : Fintype β) (G : Boundary.Board α) (R : Boundary.Board β),
+            G.Cap d →
+              G.Pins d →
+                R.Full d →
+                  G.count 1 = R.count 1 →
+                    ↑(Boundary.Board.lastFailure d k) ≤ ↑(G.count 1) + (↑k - 2) / 2 →
+                      ↑(G.count 1) + C * (1 + G.loops + ↑R.exceptions) ≤ ↑(Boundary.Board.lastFailure d k) →
+                        G.count k < R.count k
+Boundary.Board.Cap.squareCost {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} (g : G.Cap d) (hd : 2 ≤ d) :
+  (PowerSeries.coeff 2) (G.loss d) ≤ G.loops + Boundary.Board.squareFee d * G.V d
+Boundary.Board.weighted {d h : ℕ} {n W x a b c : ℝ} (s : Boundary.Terms h d n W x a b c) :
+  |(4 - (↑d - 1) * (a * b / n)) * (n - Boundary.line d h)| ≤ Boundary.Board.adjustFee d W
+Boundary.Board.localPrice {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β} {d h : ℕ}
+  {n W x a b c : ℝ} (s : Boundary.Terms h d n W x a b c) (g : G.Cap d) (pins : G.Pins d) (r : R.Full d)
+  (e : R.size = n) :
+  |4 * Boundary.slack d n c (G.loss d) (R.loss d) - (G.loops + (2 * n * (↑d - 1) ^ 2 - R.loops))| ≤
+    Boundary.Board.localFee d W + |Boundary.Board.score d h n G.loops R.loops| / 2
+Boundary.Board.adjust_score {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β} {d h : ℕ}
+  {n W x a b c : ℝ} (s : Boundary.Terms h d n W x a b c) (g : G.Cap d) (pins : G.Pins d) (r : R.Full d) (e : R.size = n)
+  {z : ℝ}
+  (i :
+    |z - (2 * (↑d - 1) * (n - Boundary.line d h) + a * b / n * Boundary.slack d n c (G.loss d) (R.loss d))| ≤
+      Boundary.tailFee d W + Boundary.centerFee d W) :
+  |4 * z - a * b / n * Boundary.Board.score d h n G.loops R.loops| ≤
+    Boundary.Board.priceFee d W + a * b / n * |Boundary.Board.score d h n G.loops R.loops| / 2
+Boundary.Board.band_price {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β} {d h : ℕ}
+  {n W x : ℝ} (z : Boundary.Zone h d n W x) (g : G.Cap d) (u : G.Under d) (r : R.Full d) (e : G.size = n)
+  (f : R.size = n) :
+  (G.count (h + 2) ≤ R.count (h + 2) →
+      G.Pins d ∧ Boundary.Board.score d h n G.loops R.loops ≤ 8 * ↑d * Boundary.Board.priceFee d W) ∧
+    (G.Pins d →
+      Boundary.Board.score d h n G.loops R.loops < -(8 * ↑d * Boundary.Board.priceFee d W) →
+        G.count (h + 2) < R.count (h + 2))
+Boundary.Board.square_price {d : ℕ} (hd : 2 ≤ d) (B : ℝ) (hb : 0 ≤ B) :
+  ∃ C,
+    0 < C ∧
+      ∃ k₀,
+        ∀ k ≥ k₀,
+          ∀ (α β : Type) (x : Fintype α) (x_1 : Fintype β) (G : Boundary.Board α) (R : Boundary.Board β),
+            G.Cap d →
+              G.Under d →
+                R.Full d →
+                  G.count 1 = R.count 1 →
+                    |↑(G.count 1) - (↑d - 1) / 4 * ↑k ^ 2| ≤ B * ↑k →
+                      (G.count k ≤ R.count k → G.Pins d ∧ Boundary.Board.score d (k - 2) G.size G.loops R.loops ≤ C) ∧
+                        (G.Pins d → Boundary.Board.score d (k - 2) G.size G.loops R.loops < -C → G.count k < R.count k)
