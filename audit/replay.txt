@@ -1,0 +1,37 @@
+Scalar checks passed. Seventh normalized margin at the lower-ratio vector: 571859/315
+Cap two at seven. Direct component enumeration agrees with dominance pruning through 32 edges.
+Even n, regular max, minimum with a leaf
+14 8 4
+16 128 100
+18 696 736
+20 3200 3312
+22 10288 11220
+24 29568 31460
+26 71696 76960
+28 160640 169728
+30 326520 344964
+32 627456 656260
+34 1132296 1182016
+36 1960704 2033200
+38 3249376 3362580
+40 5218560 5375556
+42 8113824 8342720
+44 12308736 12614272
+46 18212712 18636420
+48 26421120 26969892
+50 37578200 38310688
+52 52587392 53513200
+54 72416784 73615828
+56 98384000 99869220
+58 131890096 133767264
+60 174794880 177080960
+62 229063640 231895300
+64 297250304 300649284
+Path identity through degree 6 after multiplying by 2Z: 4096 boards (3 by 4), 120 seeded boards, square mutation rejected.
+Two specified graphs only. k = 20 reversal at 112 separation at 116
+Two specified graphs only. k = 40 reversal at 428 separation at 432
+Two specified graphs only. k = 80 reversal at 1656 separation at 1660
+Two specified graphs only. k = 160 reversal at 6516 separation at 6520
+Two specified graphs only. k = 320 reversal at 25836 separation at 25840
+Two specified graphs only. k = 640 reversal at 102876 separation at 102880
+Two specified graphs only. k = 1024 reversal at 262908 separation at 262912

@@ -1,0 +1,93 @@
+Boundary.Board.separation {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β} {h d : ℕ}
+  (hd : 2 ≤ d) (hh : 1 ≤ h) (cap : G.Cap d) (r : R.Full d) (eq : G.size = R.size) (bad : G.Under d)
+  (enough : Boundary.critical d h + 32 * ↑d * ↑h ≤ G.size) : R.count (h + 2) < G.count (h + 2)
+Boundary.Board.reverse_pair {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β} {h d : ℕ}
+  (hd : 2 ≤ d) (hh : 2 ≤ h) (cap : G.Cap d) (r : R.Full d) (eq : G.size = R.size) (v : G.V d = 2 * (↑d - 1))
+  (o : G.Sparse) (cl : R.Dense) (lo : 32 * ↑d * ↑h ≤ G.size) (hi : G.size + 64 * ↑d * ↑h ≤ Boundary.critical d h) :
+  G.count (h + 2) < R.count (h + 2)
+Boundary.Board.construction {d h : ℕ} (hd : 2 ≤ d) (hh : 2 ≤ h) {p : ℕ} (pp : 0 < p)
+  (lo : 32 * ↑d * ↑h ≤ ↑(Boundary.Board.block d * p))
+  (hi : ↑(Boundary.Board.block d * p) + 64 * ↑d * ↑h ≤ Boundary.critical d h) :
+  Boundary.Board.StrictPair d (h + 2) (Boundary.Board.block d * p)
+Boundary.Board.rounded {d h : ℕ} (hd : 2 ≤ d) (hh : 2 ≤ h)
+  (large : 96 * ↑d * ↑h + ↑(Boundary.Board.block d) ≤ Boundary.critical d h) :
+  ∃ n, Boundary.Board.StrictPair d (h + 2) n ∧ Boundary.critical d h < ↑n + 64 * ↑d * ↑h + ↑(Boundary.Board.block d)
+Boundary.Board.maximum {d h : ℕ} (hd : 2 ≤ d) (hh : 1 ≤ h) :
+  (Boundary.Board.lastFailure d (h + 2) = 0 ∨ Boundary.Board.Fails d (h + 2) (Boundary.Board.lastFailure d (h + 2))) ∧
+    ∀ (n : ℕ), Boundary.Board.Fails d (h + 2) n → n ≤ Boundary.Board.lastFailure d (h + 2)
+Boundary.Board.window {d h : ℕ} (hd : 2 ≤ d) (hh : 1 ≤ h) :
+  Boundary.critical d h - 96 * ↑d * ↑h - ↑(Boundary.Board.block d) ≤ ↑(Boundary.Board.lastFailure d (h + 2)) ∧
+    ↑(Boundary.Board.lastFailure d (h + 2)) < Boundary.critical d h + 32 * ↑d * ↑h
+Boundary.Board.linear_error {d k : ℕ} (hd : 2 ≤ d) (hk : 3 ≤ k) :
+  |↑(Boundary.Board.lastFailure d k) - (↑d - 1) / 4 * ↑k ^ 2| ≤ (98 * ↑d + ↑(Boundary.Board.block d)) * ↑k
+Boundary.Board.sharp_constant {d : ℕ} (hd : 2 ≤ d) :
+  Filter.Tendsto (fun k => ↑(Boundary.Board.lastFailure d k) / ↑k ^ 2) Filter.atTop (nhds ((↑d - 1) / 4))
+Boundary.Board.del {α : Type} [Fintype α] (G : Boundary.Board α) {S : Finset α} {v : α} (hv : v ∉ S) (j : ℕ) :
+  G.m S (j + 1) = G.m (insert v S) (j + 1) + ∑ w ∈ G.free S v, G.m (insert v (insert w S)) j
+Boundary.Board.derivative {α : Type} [Fintype α] (G : Boundary.Board α) (j : ℕ) :
+  ∑ v, ∑ w ∈ G.N v, G.m {v, w} j = 2 * (↑j + 1) * G.m ∅ (j + 1)
+Boundary.Board.half_count {α : Type} [Fintype α] (G : Boundary.Board α) (b : Bool) : ∑ a ∈ G.half b, ↑(G.deg a) = G.size
+Boundary.Board.gap {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} {β : Type} [Fintype β] {R : Boundary.Board β}
+  (r : R.Full d) (cap : G.Cap d) (eq : G.size = R.size) (bad : ∃ v, 0 < G.deg v ∧ G.deg v < d) : 2 * (↑d - 1) ≤ G.V d
+Boundary.Board.pressZ {α : Type} [Fintype α] (G : Boundary.Board α) (j : ℕ) :
+  (PowerSeries.coeff j) (G.press * G.Z ∅) = 2 * (↑j + 1) * (-1) ^ j * G.m ∅ (j + 1)
+Boundary.Board.center {α : Type} [Fintype α] (G : Boundary.Board α) (d : ℕ) :
+  PowerSeries.C (2 * G.size) * (Boundary.Q d * Boundary.B d) - G.press = PowerSeries.X * G.loss d
+Boundary.Board.Cap.pressBounds {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} (cap : G.Cap d) :
+  Boundary.Pos G.press ∧ G.press ≪ₚ PowerSeries.C (2 * G.size) * (Boundary.U ↑d * Boundary.U ↑d)
+Boundary.Board.Cap.envelope {d : ℕ} {α : Type} [Fintype α] {G : Boundary.Board α} (cap : G.Cap d) (hd : 2 ≤ d) :
+  G.loss d ≪ₚ
+    PowerSeries.C (2 * G.V d) * Boundary.H d +
+      PowerSeries.C (2 * G.size * (↑d - 1) ^ 2) * (PowerSeries.X ^ 2 * Boundary.Y d)
+Boundary.Board.Cap.openBound {d : ℕ} {α : Type} [Fintype α] {G : Boundary.Board α} (cap : G.Cap d) (hd : 2 ≤ d)
+  (o : G.Sparse) : (PowerSeries.coeff 2) (G.loss d) ≤ 2 * G.V d * (PowerSeries.coeff 2) (Boundary.H d)
+Boundary.Board.Full.closedBound {d : ℕ} {α : Type} [Fintype α] {G : Boundary.Board α} (r : G.Full d) (hd : 2 ≤ d)
+  (cl : G.Dense) : 2 * G.size * (↑d - 1) ^ 2 ≤ (PowerSeries.coeff 2) (G.loss d)
+Boundary.Board.loss0 {α : Type} [Fintype α] (G : Boundary.Board α) (d : ℕ) :
+  PowerSeries.constantCoeff (G.loss d) = 2 * G.V d
+Boundary.curve (p q r : Boundary.S) (z : PowerSeries.constantCoeff r = 0) (dr : PowerSeries.derivative r = p - q)
+  (j : ℕ) (s : ℝ) :
+  HasDerivAt (fun t => (PowerSeries.coeff j) (Boundary.sol (Boundary.blend p q t)))
+    ((PowerSeries.coeff j) (r * Boundary.sol (Boundary.blend p q s))) s
+Boundary.interpolate {α β : Type} [Fintype α] [Fintype β] {d : ℕ} {G : Boundary.Board α} {R : Boundary.Board β}
+  (cap : G.Cap d) (r : R.Full d) (eq : G.size = R.size) (h : ℕ) :
+  ∃ p,
+    Boundary.Limits d G.size p ∧
+      2 * (G.m ∅ (h + 2) - R.m ∅ (h + 2)) = ∑ i ∈ Finset.range (h + 1), Boundary.term h (G.loss d) (R.loss d) p i
+Boundary.Scale.tails {t : ℝ} {h d : ℕ} {n y : ℝ} (s : Boundary.Scale h d n y t) (m : ℕ) :
+  Boundary.ev m t (Boundary.H d) ≤ 1 + 35 * y / 4 ∧ Boundary.ev m t (Boundary.Y d) ≤ 1 + 35 * y / 2
+Boundary.Scale.good {p : Boundary.S} {h d : ℕ} {n y t : ℝ} (s : Boundary.Scale h d n y t) (q : Boundary.Limits d n p) :
+  Boundary.Good p n y h
+Boundary.Cost.interval {p u v : Boundary.S} {h d : ℕ} {n y t V M : ℝ} (c : Boundary.Cost d V M u v)
+  (s : Boundary.Scale h d n y t) (b : Boundary.Good p n y h) (hh : 2 ≤ h) :
+  V * Boundary.ac p h * (1 - 6 * y) - M / 4 * Boundary.ac p (h - 2) * (1 + 14 * y) ≤ Boundary.delta h p u v ∧
+    (Boundary.Extremes d V M u v →
+      Boundary.delta h p u v ≤ V * Boundary.ac p h * (1 + 6 * y) - M / 4 * Boundary.ac p (h - 2) * (1 - 14 * y))
+Boundary.sandwich {p : Boundary.S} {h d : ℕ} {n y t : ℝ} (s : Boundary.Scale h d n y t) (b : Boundary.Good p n y h)
+  (hh : 2 ≤ h) :
+  (n * (1 - 3 * y)) ^ 2 * Boundary.ac p (h - 2) ≤ ↑h * (↑h - 1) * Boundary.ac p h ∧
+    ↑h * (↑h - 1) * Boundary.ac p h ≤ (n * (1 + 3 * y)) ^ 2 * Boundary.ac p (h - 2)
+Boundary.positive {p u v : Boundary.S} {h d : ℕ} {n y t V : ℝ} (s : Boundary.Scale h d n y t)
+  (b : Boundary.Good p n y h) (c : Boundary.Cost d V (2 * n * (↑d - 1) ^ 2) u v) (gap : 2 * (↑d - 1) ≤ V)
+  (f : Boundary.critical d h + 32 * ↑d * ↑h ≤ n) : 0 < Boundary.delta h p u v
+Boundary.negative {p u v : Boundary.S} {h d : ℕ} {n y t : ℝ} (s : Boundary.Scale h d n y t) (b : Boundary.Good p n y h)
+  (hh : 2 ≤ h) (c : Boundary.Cost d (2 * (↑d - 1)) (2 * n * (↑d - 1) ^ 2) u v)
+  (o : Boundary.Extremes d (2 * (↑d - 1)) (2 * n * (↑d - 1) ^ 2) u v) (f : n + 64 * ↑d * ↑h ≤ Boundary.critical d h) :
+  Boundary.delta h p u v < 0
+Boundary.Board.Full.splitInfo {α : Type} [Fintype α] {G : Boundary.Board α} {a b : α} {d : ℕ} (r : G.Full d)
+  (hd : 2 ≤ d) (hb : b ∈ G.N a) :
+  (Boundary.Board.split hb).Cap d ∧
+    (Boundary.Board.split hb).Under d ∧
+      (Boundary.Board.split hb).size = G.size ∧ (Boundary.Board.split hb).V d = 2 * (↑d - 1)
+Boundary.Board.Sparse.lift {α : Type} [Fintype α] {G : Boundary.Board α} {a b : α} (o : G.Sparse) (hb : b ∈ G.N a) :
+  (Boundary.Board.split hb).Sparse
+Boundary.Board.forest (m d : ℕ) : (Boundary.Board.groupBoard m Boundary.Board.axis).Sparse
+Boundary.Board.complete {A : Type} [AddCommGroup A] [Fintype A] (m : ℕ) : (Boundary.Board.groupBoard m id).Dense
+Boundary.Board.edge_count {α : Type} [Fintype α] (G : Boundary.Board α) : G.size = ↑(G.count 1)
+Boundary.Board.two_exact {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β} {d : ℕ}
+  (hd : 2 ≤ d) (cap : G.Cap d) (r : R.Full d) (eq : G.size = R.size) : 2 * (↑(G.count 2) - ↑(R.count 2)) = G.V d
+Boundary.Board.two_strict {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β} {d : ℕ}
+  (hd : 2 ≤ d) (cap : G.Cap d) (r : R.Full d) (eq : G.size = R.size) (bad : G.Under d) : R.count 2 < G.count 2
+Boundary.Board.all_k {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β} {k d : ℕ}
+  (hd : 2 ≤ d) (hk : 2 ≤ k) (cap : G.Cap d) (r : R.Full d) (eq : G.count 1 = R.count 1) (bad : G.Under d)
+  (enough : (↑d - 1) * (↑k - 2) * (↑k - 3) / 4 + 32 * ↑d * (↑k - 2) ≤ ↑(G.count 1)) : R.count k < G.count k

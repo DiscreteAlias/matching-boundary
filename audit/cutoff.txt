@@ -1,0 +1,1 @@
+k=8 cap=2 edges=20 > 16. Five squares 1360, path 1287. Bare quadratic cutoff fails.

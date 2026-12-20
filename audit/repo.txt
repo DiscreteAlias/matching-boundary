@@ -1,0 +1,17 @@
+14 243 8 4
+16 451 128 100
+18 811 696 736
+20 1426 3200 3312
+22 2453 10288 11220
+24 4146 29568 31460
+26 6883 71696 76960
+28 11263 160640 169728
+30 18170 326520 344964
+32 28947 627456 656260
+k=7 cap 2 edges 64 regular 297250304 split 300674504 passed at 5 interpolation points
+k=7 cap 3 edges 96 regular 4502847780 split 4551749998 passed at 5 interpolation points
+k=7 cap 4 edges 128 regular 31787350016 split 32078345426 passed at 5 interpolation points
+k=7 cap 5 edges 160 regular 146258925204 split 147429973276 passed at 5 interpolation points
+k=7 cap 6 edges 192 regular 511825866560 split 515389682628 passed at 5 interpolation points
+k=7 cap 7 edges 224 regular 1480476004456 split 1489840561178 passed at 5 interpolation points
+k=7 cap 8 edges 256 regular 3723220250624 split 3743449989104 passed at 5 interpolation points

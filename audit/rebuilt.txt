@@ -1,0 +1,43 @@
+Matched 9 package pins. Checking the cached objects by rebuilding the project.
+Lean (version 4.37.0-rc2, x86_64-unknown-linux-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+Compiling Graph
+Compiling Degree
+Compiling Series
+Compiling Message
+Compiling Tree
+Compiling Flow
+Compiling Path
+Compiling Curve
+Compiling Eval
+Compiling Ratio
+Compiling Error
+Compiling Compare
+Compiling Separation
+Compiling Split
+proof/Split.lean:22:0: warning: automatically included section variable(s) unused in theorem `Boundary.Board.splitnone`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiling Family
+Compiling Threshold
+Compiling Boundary
+All statements, axiom lists and the source export match byte for byte.
+start leanchecker
+leanchecker 0 17.43
+start leanchecker-paranoid
+leanchecker-paranoid 0 20.23
+start lean4lean
+lean4lean 0 24.95 checked 21075 declarations
+
+start nanoda_bin
+nanoda_bin 0 5.68
+start con-leche
+con-leche 0 2.19 669s wall, 9 workers, 21079 records, busy 14.768s (98.2%); tail 0.035s after the last start, 9 busy then, 0.098s worker-time in it (30.4%)
+con-leche: stats: peak RSS 0.28 GiB
+
+start con-ron
+con-ron 0 2.18 con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+
+PASS. Six valid replays.

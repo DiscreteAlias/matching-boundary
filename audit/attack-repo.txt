@@ -1,0 +1,11 @@
+4096 labelled 3 x 4 boards. Sieve equals edge subsets. Loss through index 12 passed.
+Controls reject half the closing budget, counting isolates and dropping the column cap.
+Reflections in ternary coordinates and one-edge splits at d = 2 through 6 passed.
+d=2 k=1280  theorem endpoints 244416 - / 489804 +   rounded leading term 409608 -   adjacent blocks 410544 - / 410556 +
+d=2 k=2048  theorem endpoints 784128 - / 1176972 +   rounded leading term 1048584 -   adjacent blocks 1050096 - / 1050108 +
+d=3 k=1280  theorem endpoints 570591 - / 938700 +   rounded leading term 819252 +   adjacent blocks 817236 - / 817299 +
+d=3 k=2048  theorem endpoints 1699173 - / 2288475 +   rounded leading term 2097207 +   adjacent blocks 2094057 - / 2094120 +
+d=4 k=1280  theorem endpoints 896688 - / 1387776 +   rounded leading term 1228864 +   adjacent blocks 1223872 - / 1224080 +
+d=4 k=2048  theorem endpoints 2614144 - / 3399968 +   rounded leading term 3145792 +   adjacent blocks 3137888 - / 3138096 +
+Signs are G minus R for the specified pair. No global crossover inferred.
+All component and tiny-board polynomials agree with the repository rook routine.

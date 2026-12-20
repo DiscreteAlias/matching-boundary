@@ -1,0 +1,24 @@
+✔ [4853/4887] Built Graph (1.6s)
+✔ [4855/4887] Built Degree (1.2s)
+✔ [4857/4887] Built Series (1.6s)
+✔ [4859/4887] Built Message (1.0s)
+✔ [4861/4887] Built Tree (1.3s)
+✔ [4863/4887] Built Flow (1.3s)
+✔ [4865/4887] Built Path (1.8s)
+✔ [4867/4887] Built Curve (2.0s)
+✔ [4869/4887] Built Eval (5.3s)
+✔ [4871/4887] Built Ratio (1.8s)
+✔ [4873/4887] Built Error (1.9s)
+✔ [4875/4887] Built Compare (1.5s)
+✔ [4877/4887] Built Separation (1.3s)
+⚠ [4879/4887] Built Split (1.4s)
+warning: proof/Split.lean:22:0: automatically included section variable(s) unused in theorem `Boundary.Board.splitnone`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [4881/4887] Built Family (1.6s)
+✔ [4883/4887] Built Threshold (1.6s)
+✔ [4885/4887] Built Boundary (1.2s)
+Build completed successfully (4887 jobs).

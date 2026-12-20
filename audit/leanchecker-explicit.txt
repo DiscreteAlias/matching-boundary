@@ -1,0 +1,8 @@
+Lean default kernel rejects the solution: while replaying declaration 'Boundary.Board.sharp_constant':
+(kernel) declaration type mismatch, 'Boundary.Board.sharp_constant' has type
+  Prop
+but it is expected to have type
+  ∀ {d : Nat},
+    LE.le 2 d →
+      Filter.Tendsto (fun k => HDiv.hDiv (Boundary.Board.lastFailure d k).cast (HPow.hPow k.cast 2)) Filter.atTop
+        (nhds (HDiv.hDiv (HSub.hSub d.cast 1) 4))

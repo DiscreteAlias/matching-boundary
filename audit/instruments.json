@@ -1,0 +1,17 @@
+{
+  "binaries": {
+    "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+    "leanchecker-paranoid": "806b137ac3377df48ddbe204d556fb140f7c5eb12a828422def7ea5b8b87a8e6",
+    "lean4lean": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97",
+    "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe",
+    "con-leche": "4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06",
+    "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de"
+  },
+  "upstream": {
+    "checks/replay.py": "6d2905369e1b1fa0e498fde002d21eda0cd8fed0eb5d369dd38457b373bfe982",
+    "six/export.py": "8f0969399b20697ad5e1d8f8a3ab90caa57ee422c9cc7ca3d4b5741eb0853e63",
+    "six/sixteen.py": "4d7bdbbaeb68bf77fa64e65253b96575bcc17c0dc38d29601d0596a678fe72cb",
+    "five/finite.py": "d61640b4ddbb81ee7ed7d4eb371af77e147cfa04cc3dc2000e050c0238af3ec0",
+    "six/valid.json": "1e8b7e4f17356675f2ab1e8a420761efe80f1d6055fd9bb712076c23b25060c5"
+  }
+}

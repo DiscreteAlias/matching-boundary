@@ -1,0 +1,241 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor}
+\usepackage[letterpaper,left=0.84in,right=0.84in,top=0.86in,bottom=0.86in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The matching boundary},pdfauthor={}}
+\definecolor{ink}{HTML}{181C1F}
+\definecolor{gold}{HTML}{8C6017}
+\definecolor{soft}{HTML}{F7F2E5}
+\linespread{1.13}\pagestyle{empty}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\head}[2]{\noindent{\sffamily\color{gold}\bfseries\small #1}\par\vspace{2pt}{\fontsize{23}{26}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\large\bfseries #1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\dd}{\delta}
+\newcommand{\ord}{\preccurlyeq}
+\newcommand{\e}{\varepsilon}
+\newcommand{\sm}{\scriptstyle}
+\newcommand{\link}[2]{\href{#1}{\textcolor{gold}{\underline{#2}}}}
+\newcommand{\pa}{\mathcal P}
+\begin{document}
+\color{ink}
+\newcommand{\source}[1]{\vfill{\footnotesize\sffamily\color{gold}LEAN 4 \quad\texttt{#1}}\par}
+\newcommand{\coef}[1]{[t^{#1}]}
+\head{01  /  EXTREMAL GRAPH THEORY}{The matching boundary}
+{\large When does every regular graph have fewer matchings?}
+
+Let $m_k(H)$ count unordered sets of $k$ edges with no common endpoints. All graphs are finite, simple and bipartite. Fix $d\ge2$. Compare a $d$-regular graph $R$ with any $G$ of maximum degree at most $d$ having some vertex of degree between $1$ and $d-1$. They have the same number $n$ of \textbf{edges}. Either part may vary in size. Isolates in $G$ do not affect the comparison.
+
+\boxnote{\textbf{Theorem.} Write $h=k-2$, $\delta=d-1$, and $S=\delta h(h-1)/4$. For $k\ge2$,
+\[
+             n\ge S+32dh \quad\Longrightarrow\quad m_k(R)<m_k(G).
+\]
+Let $N_d(k)$ be the largest $n$ admitting a pair with $m_k(G)\le m_k(R)$, with value zero if there is no such pair. For each fixed $d$,
+\[
+      N_d(k)=\frac{d-1}{4}k^2+O_d(k),
+      \qquad \lim_{k\to\infty}\frac{N_d(k)}{k^2}=\frac{d-1}{4}.
+\]}
+
+\sub{What determines the constant?}
+Under the degree cap, an underfilled active vertex forces at least $d-1$ additional two-matchings in the comparison. But a regular graph can contain as many as $n(d-1)^2/4$ squares. Those squares can raise its count of longer matchings. The two effects have comparable size when
+\[
+                 d-1 \ \simeq\ \frac{n(d-1)^2}{4}\,\frac{(k-2)(k-3)}{n^2}.
+\]
+The proof bounds the contribution of every later coefficient. The two graphs in the lower construction realize the relevant extremes simultaneously. It gives strict reversals close to the predicted scale.
+
+\sub{Why the error term matters}
+At $d=2$, $k=8$, take five disjoint squares and a path of 20 edges. The path has $\binom{13}{8}=1{,}287$ matchings. The squares have $5\cdot2^4+10\cdot 2^3\cdot4^2=1{,}360$. Thus $n=20$ exceeds the bare quadratic term $16$ and the regular graph still has more.
+
+This theorem leaves open the exact finite threshold and the order of graphs within the regular class. It implies that a minimizer above the sufficient bound must be regular whenever a regular competitor exists.
+\source{Boundary.Board.all\_k \quad linear\_error \quad sharp\_constant}
+\newpage
+\head{02  /  COUNTING CONVENTIONS}{The cost of a missing neighbor}
+For a graph $H$ with $n$ edges let $s_v=\deg(v)$, $\lambda_v=d-s_v$ and $V_H=\sum_v s_v\lambda_v$. We have $V_R=0$. On a side of $G$ containing a deficient active vertex there must be at least two. Otherwise the sum of degrees on that side could not be divisible by $d$, as it is in $R$. Each contributes at least $d-1$. Thus $V=V_G\ge 2\delta$. Counting pairs of edges that meet gives
+\[
+        2\big(m_2(G)-m_2(R)\big)=V.
+\]
+Work with formal power series. Let $Z_H(z)=\sum_j m_j(H)z^j$ and $P_H(t)=Z'_H(-t)/Z_H(-t)$, taking the derivative in $z$ before substitution. For a deleted set $I$ and $v\notin I$ define
+\[
+ F_{I,v}=\frac{Z_{H-I-v}(-t)}{Z_{H-I}(-t)},\qquad
+ A_{I,v}=\sum_{w\in N(v)\setminus I} F_{I\cup\{v\},w}.
+\]
+Deleting or matching $v$ gives $F=1+tFA$. With $I$ empty, write $F_v,A_v$. Marking an edge and taking its two orientations gives $2P_H=\sum_v F_vA_v$. This is where the normalization for unordered matchings enters.
+
+\sub{A common comparison series}
+Use the solutions with constant term one of
+\[
+ B=1+t\delta B^2,\quad Q=1+tdBQ,\quad U=1+tdU^2.
+\]
+Write $\ord$ for coefficientwise order. Induction on coefficient index gives $0\ord F,B,Q\ord U$, since each child sum uses at most $d$ terms. Hence $0\ord P_H\ord nU^2$ and $P_H(0)=n$.
+
+For a state preceded by a neighbor in $I$, let $b=\delta-|N(v)\setminus I|$ and $D_{I,v}=(B-F_{I,v})/t$. Direct subtraction gives
+\[
+ D_{I,v}=BF_{I,v}\left(bB+t\sum_{w\in N(v)\setminus I}D_{I\cup\{v\},w}\right). \tag{1}
+\]
+Here $b\ge0$. For the whole graph define the loss $\ell_H$ by $t\ell_H=2(nQB-P_H)$. At the root the corresponding calculation gives
+\[
+ \ell_H=\sum_v QF_v\left(\lambda_v BA_v+\sum_{w\sim v}D_{\{v\},w}\right). \tag{2}
+\]
+In particular $0\ord\ell_H$ and $\ell_H(0)=2V_H$. The second copy of $V_H$ comes from summing the neighbor deficits in reverse order.
+\source{Graph \quad Degree \quad Message \quad Tree \quad Board.loss0}
+\newpage
+\head{03  /  UNIFORM ESTIMATES}{Separating deficits from closing edges}
+Put $W=dU^2$, $J=(1-tW)^{-1}$, $H_0=U^5J$ and $Y=U^9J^2$. The key bound is
+\[
+ 0\ord \ell_H \ord 2V_H H_0 + 2n\delta^2 t^2Y. \tag{3}
+\]
+All series on the right have nonnegative coefficients. We need the leading coefficient of the second term with its exact factor.
+
+\sub{The degree contribution}
+Define the auxiliary series $K_v=\lambda_vU^3+tU^2\sum_{w\sim v}K_w$. Each coefficient only needs those of lower index. Summing over directed edges and using $s_w\le d$ gives
+\[
+ D_*=\sum_v\sum_{w\sim v}K_w\ord V_H U^3+tW D_*,
+ \qquad D_*\ord V_H U^3 J.
+\]
+If $D_{\{v\},w}\ord K_w+r$ for every directed edge, (2) yields
+$\ell_H\ord 2V_H U^5J+2nU^2r$. Indeed the explicit $\lambda_v$ term costs at most $V_H U^4$ and the neighbor sum costs at most $U^2D_*+2nU^2r$.
+
+\sub{The first possible closure}
+Along a simple path, $I$ consists of the earlier vertices. One is the predecessor. From length two on, the vertex two steps back lies on the same side as the current vertex. Thus $b=\lambda_v$ at lengths one and two, and $b\le\lambda_v+|I|-2$ thereafter. Every step after the first has at most $\delta$ choices.
+
+Let $T=t\delta U^2$, $E=U^3J$ and $L=U^3J^2$. If $b\le\lambda_v+c$ and each child costs at most $K_w+r$, (1) gives $D_{I,v}\ord K_v+cU^3+Tr$. For $a=|I|-3\ge0$ use
+\[
+    (a+1)U^3+tW\big(L+(a+1)E\big)=L+aE .
+\]
+Since $T\ord tW$, induction from the longest paths gives the bound $K_v+L+aE$. Returning through lengths two and one yields $r=T^2L$, proving (3).
+
+\sub{The two extremes}
+With no square, $c=0$ at length three as well. The extra cost there has zero constant term, giving $\coef{2}\ell_H\le 2V_H\coef{2}H_0$. For a union of $K_{d,d}$ every simple path of length three closes. Each directed first edge has $\delta^2$ such continuations and each contributes one at that order. Thus $\coef{2}\ell_H=2n\delta^2$.
+The two extreme estimates are enough. This avoids having to enumerate all possible short subgraphs separately for each $k$.
+\source{Flow \quad Path \quad Cap.envelope \quad Cap.openBound \quad Full.closedBound}
+\newpage
+\head{04  /  INTERPOLATION}{The coefficients that must stay positive}
+Let $0\le s\le1$ and $p=(1-s)P_R+sP_G$. Form the series $A_s$ with $A_s(0)=1$ and formal derivative $A'_s(t)=-p(t)A_s(t)$. Write $a_j(s)=(-1)^j\coef{j} A_s$. The coefficient recursion is
+\[
+      j a_j=\sum_{i=0}^{j-1}(-1)^i p_i\,a_{j-1-i},\qquad p_i=\coef{i}p . \tag{4}
+\]
+At $s=0,1$ this gives the matching counts for $R,G$. Every coefficient is a polynomial in $s$. Differentiating the recursion in $s$ shows that
+\[
+ \partial_s A_s(t)=A_s(t)\int_0^t (P_R-P_G)(x)\,dx .
+\]
+Indeed the right side solves the differentiated formal differential equation with zero initial value. As $P_R-P_G=t(\ell_G-\ell_R)/2$, the ordinary mean value theorem applied to $a_k$ gives some $s\in(0,1)$ with
+\[
+ 2(m_k(G)-m_k(R))=
+ \sum_{i=0}^h \frac{(-1)^i}{i+2}\,\coef{i}(\ell_G-\ell_R)\,a_{h-i}(s). \tag{5}
+\]
+Only $a_0$ through $a_h$ need positivity. Fractional powers of generating functions do not provide it automatically.
+
+\sub{Bounds from finite sums}
+Suppose $h\ge1$ and $y=dh/n\le1/32$. Put $\tau=h/[n(1-3y)]$ and $u=5y/4$. Let $\langle f\rangle_m$ denote the sum of its first $m+1$ terms evaluated at $\tau$. For nonnegative series this operation is submultiplicative. Since $d\tau(1+u)^2\le u$, the recursions yield
+\[
+ \langle U\rangle_m\le1+u,\quad \langle J\rangle_m\le(1-u)^{-1},\quad
+ \langle p\rangle_m\le n(1+3y).
+\]
+The last bound uses $p\ord nU^2$. The elementary inequalities
+$(1+u)^5\le(1+7u)(1-u)$ and $(1+u)^9\le(1+14u)(1-u)^2$ on $[0,5/128]$ give $\langle H_0\rangle_m\le1+35y/4$ and $\langle Y\rangle_m\le1+35y/2$.
+
+For $1\le j\le h$, earlier ratio bounds give $0<a_{j-1-i}\le a_{j-1}\tau^i$ in (4). Since $p_0=n$, the tail is bounded by $3ny a_{j-1}$. Starting with $a_0=1$ proves, inductively,
+\[
+       0<n(1-3y)\le j a_j/a_{j-1}\le n(1+3y). \tag{6}
+\]
+There is no analytic convergence assumption here. Each estimate uses finitely many coefficients. The only ordinary differentiation in (5) is in the interpolation parameter $s$.
+\source{Curve \quad interpolate \quad Eval \quad Ratio \quad Scale.good}
+\newpage
+\head{05  /  THE SIGN}{One copy of the square bound suffices}
+Write $\Delta=2(m_k(G)-m_k(R))$, $M=2n\delta^2$. From (3), for each index $i$,
+\[
+  \big|\coef{i}(\ell_G-\ell_R)\big|
+    \le 2V\coef{i}H_0+M\coef{i}(t^2Y).
+\]
+The loss for $R$ is nonnegative and bounded by the second summand alone. Adding the two upper bounds would charge that summand twice and lose the sharp constant.
+
+The term $i=0$ of (5) is $Va_h$. For $i\ge1$ the total absolute cost of the $H_0$ bound is at most $2Va_h(\langle H_0\rangle_h-1)/3\le 6yVa_h$ by (6). For $h=1$ this proves strict separation. For $h\ge2$ reserve the square term at $i=2$. The terms with $i\ge3$ cost at most $Ma_{h-2}(\langle Y\rangle_{h-2}-1)/5\le 14yMa_{h-2}/4$. Hence
+\[
+          \Delta\ \ge\ Va_h(1-6y)-\frac M4 a_{h-2}(1+14y). \tag{7}
+\]
+When $G$ is square-free and $R$ is a union of $K_{d,d}$, page 3 bounds the $i=2$ contribution from above by $(2V\coef{2}H_0-M)a_{h-2}/4$. This yields
+\[
+          \Delta\ \le\ Va_h(1+6y)-\frac M4 a_{h-2}(1-14y). \tag{8}
+\]
+\sub{Clearing the denominators}
+Two applications of (6) give
+\[
+ \frac{h(h-1)}{n^2(1+3y)^2}\ \le\ \frac{a_{h-2}}{a_h}\
+ \le\ \frac{h(h-1)}{n^2(1-3y)^2}.
+\]
+For example, (7) and $V\ge2\delta$ give the dimensionless comparison
+\[
+  \frac{\Delta}{Va_h}\ge 1-6y - \frac{S}{n}\frac{1+14y}{(1-3y)^2}.
+\]
+The right side is positive if $S/n\le1-32y$. For $V=2\delta$, (8) is negative if $S/n\ge1+64y$. The two strict margins are
+\begin{align*}
+ (1-6y)(1-3y)^2-(1-32y)(1+14y)&=6y+493y^2-54y^3,\\
+ (1+64y)(1-14y)-(1+6y)(1+3y)^2&=38y-941y^2-54y^3 .
+\end{align*}
+Both are positive for $0<y\le1/32$. This proves the upper theorem and gives a strict reversal for the extreme pair when $32dh\le n\le S-64dh$.
+\source{Error \quad Cost.interval \quad Compare \quad Board.separation \quad Board.reverse\_pair}
+\newpage
+\head{06  /  LOWER WITNESSES}{Making the obstruction real}
+Fix $d$ and let $A=(\mathbb Z/3\mathbb Z)^d$, with coordinate vectors $e_i$. Take two copies of $A$ and join a left vertex $x$ to the right vertices $e_i-x$ for $1\le i\le d$. These moves are involutions across the parts, and the graph is simple and $d$-regular.
+
+\sub{Why four steps cannot close a square}
+Along three steps with labels $i,j,k$ the successive coordinates are
+\[
+       x,\quad e_i-x,\quad e_j-e_i+x,\quad e_k-e_j+e_i-x .
+\]
+A simple path requires $i\ne j$ and $j\ne k$. An edge from the last point back to the first would require $e_\ell=e_k-e_j+e_i$. At coordinate $j$ the right side is $-1$ and the left side is $0$ or $1$. Working modulo three rules out equality.
+
+For any positive integer $p$, take $dp$ copies and split one vertex into two, giving one edge to the first and the other $d-1$ to the second. This preserves the edge count. Projecting back identifies only the two split vertices, which have disjoint neighborhoods, so a new square is impossible. This graph $G$ satisfies $V=2\delta$. Take $3^d p$ copies of $K_{d,d}$ for $R$.
+\[
+              n=d^2\,3^d p = B_d p,\qquad B_d=d^2\,3^d .
+\]
+Thus (8) applies on every such multiple in the reversal interval.
+
+\sub{From a sequence to the largest failure}
+If $S\ge96dh+B_d$, round $S-64dh$ down to a multiple of $B_d$. It is at least $32dh$ and exceeds $S-64dh-B_d$. Otherwise $N_d(k)\ge0$ suffices for the following bound. For all $k\ge3$,
+\[
+          S-96dh-B_d\ \le\ N_d(k)\ <\ S+32dh .
+\]
+The upper theorem makes the failure set bounded. Including zero makes its supremum a maximum. Expanding $h=k-2$ gives the convenient explicit estimate
+\[
+        \left|N_d(k)-\frac{d-1}{4}k^2\right|
+                    \le (98d+B_d)k .
+\]
+Dividing by $k^2$ proves the limit for fixed $d$. The term $B_d$ depends on $d$. This argument gives no uniform limit when $d$ grows with $k$.
+\source{Split \quad Family \quad Threshold \quad Board.construction \quad Board.sharp\_constant}
+\newpage
+\head{07  /  EVIDENCE AND SCOPE}{What was checked}
+\sub{Formal proof}
+The proof uses finite neighbor sets with symmetry and a two-coloring. Matchings are sets of unordered pairs. The first-count lemma identifies the degree sum divided by two with the number of singleton matchings. See \texttt{Boundary.Board.all\_k} and \texttt{Boundary.Board.sharp\_constant}. The construction, rounding and limit are included.
+
+Two builds with Lean 4.37.0-rc2 gave identical theorem statements, axiom reports and export bytes. All 35 named roots use only the standard classical Lean axioms. Six binaries accepted the export twice, once per build. The two standard Lean modes share a kernel family. All binaries consumed the same exported declarations.
+
+Replacing the proof of the limit by its type produced no acceptances. Four binaries diagnosed a type mismatch. The other two aborted or panicked. This tests the rejection path and gives no guarantee of checker completeness. No independent human review is claimed.
+
+\sub{Exact finite controls}
+An inclusion--exclusion count, literal edge subsets and an occupied-column program agreed on all 4,096 labelled $3\times4$ boards. The loss bounds were tested through index 12. For larger graphs we used complete bipartite components versus split square-free components from cyclic shifts. The entries below are edge counts for specified pairs at $k=2{,}048$. Each row gives two adjacent admissible block sizes for that family.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}crrr@{}}
+\hline
+$d$ & $m_k(G)<m_k(R)$ & $m_k(G)>m_k(R)$ & $(d-1)k^2/4$\\ \hline
+2 & 1,050,096 & 1,050,108 & 1,048,576\\
+3 & 2,094,057 & 2,094,120 & 2,097,152\\
+4 & 3,137,888 & 3,138,096 & 3,145,728\\ \hline
+\end{tabular*}
+\end{center}
+These tests do not locate a global last failure. Only the universal comparison and the existence construction supply the two asymptotic bounds.
+
+\sub{Prior work}
+\link{https://arxiv.org/pdf/0801.2256\#page=22}{Friedland, Krop and Markstr\"om} give the regular four-cycle correction.
+\link{https://arxiv.org/pdf/2004.06695\#page=2}{Davies, Jenssen and Perkins} maximize within a regular class.
+\link{https://arxiv.org/pdf/1507.04739\#page=4}{Lelarge} gives lower bounds for irregular bipartite graphs.
+The accompanying literature review tests that bound on two pairs and distinguishes the common methods from this threshold problem. Priority remains open.
+\vfill{\footnotesize\sffamily\color{gold}RESEARCH NOTE \quad 19 DECEMBER 2026 \hfill PREPARED WITH AI ASSISTANCE}
+\end{document}

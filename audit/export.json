@@ -1,0 +1,59 @@
+{
+  "sha256": "159c43d960c7afbf319d86f1521909e778bac826b0f3e30af6972fda1934873b",
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "97c12b4b3a30da846df0acb6ea9bedffa21428ea",
+      "version": "4.37.0-rc2"
+    }
+  },
+  "records": 2195731,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "roots": [
+    "Boundary.Board.del",
+    "Boundary.Board.center",
+    "Boundary.curve",
+    "Boundary.Board.Cap.pressBounds",
+    "Boundary.Board.derivative",
+    "Boundary.Board.pressZ",
+    "Boundary.interpolate",
+    "Boundary.Scale.tails",
+    "Boundary.sandwich",
+    "Boundary.Cost.interval",
+    "Boundary.positive",
+    "Boundary.Scale.good",
+    "Boundary.Board.Cap.envelope",
+    "Boundary.Board.loss0",
+    "Boundary.Board.half_count",
+    "Boundary.Board.gap",
+    "Boundary.Board.separation",
+    "Boundary.negative",
+    "Boundary.Board.Cap.openBound",
+    "Boundary.Board.Full.closedBound",
+    "Boundary.Board.reverse_pair",
+    "Boundary.Board.Full.splitInfo",
+    "Boundary.Board.Sparse.lift",
+    "Boundary.Board.forest",
+    "Boundary.Board.complete",
+    "Boundary.Board.construction",
+    "Boundary.Board.rounded",
+    "Boundary.Board.maximum",
+    "Boundary.Board.window",
+    "Boundary.Board.linear_error",
+    "Boundary.Board.sharp_constant",
+    "Boundary.Board.edge_count",
+    "Boundary.Board.two_exact",
+    "Boundary.Board.two_strict",
+    "Boundary.Board.all_k"
+  ]
+}
