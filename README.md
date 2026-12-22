@@ -4,6 +4,26 @@ For a simple bipartite graph $H$, let $m_k(H)$ count unordered sets of $k$ pairw
 
 Define $N_d(k)$ as the largest edge count admitting a pair with $m_k(G)\le m_k(R)$, including ties. Set it to zero when there is no such pair.
 
+## The universal period
+
+For every fixed $d\ge 2$, subtract the quadratic and linear terms from the **actual last failing edge count**.
+
+$$
+F_d(k)=N_d(k)-\frac{(d-1)k^2+(21-9d)k}{4}.
+$$
+
+For all sufficiently large $k$, this residual repeats. Its **least positive eventual period** is $d^2$ for odd $d$ and $4d^2$ for even $d$. Every eventual period is a multiple of that number.
+
+| Degree | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| Least period | 16 | 9 | 64 | 25 | 144 | 49 | 256 |
+
+The [exact integer rule](universal/README.md) uses four-cycle counts of regular graphs in each edge residue modulo $d^2$. For every sufficiently large $k$, a pair at the predicted edge count achieves **strict** inequality $m_k(G)<m_k(R)$. At every greater edge count, all eligible pairs satisfy $m_k(G)>m_k(R)$. The starting index can depend on the degree. The proof leaves open a general explicit starting index and a closed table of the cheapest residues.
+
+- [Six-page proof guide](universal/docs/Universal-Period-Audit.pdf) · [Related work](universal/docs/Related-work.md)
+- [Universal.universal_period in Lean](universal/proof/FullPeriod.lean) · [Two local estimates](universal/proof/LocalBoth.lean)
+- [77 exported declarations and axioms](universal/audit/FullPeriod-types.txt) · [Build and replay record](universal/docs/Verification.md)
+
 ## The exact degree-two boundary
 
 For $k\ge2$, round $k(k+3)/4$ to the nearest multiple of four, rounding midpoints upward. The result is the last edge count at which a 2-regular graph can tie or beat a capped graph with a leaf, with exactly seven exceptions.
@@ -69,22 +89,32 @@ The main results are in the namespace `Boundary.Board`. The theorem `all_k` in [
 
 [GitHub Actions history](https://github.com/DiscreteAlias/matching-boundary/actions/workflows/verify.yml) · [Manual workflow](.github/workflows/verify.yml)
 
-The root project contains the original proof. The [second-order project](linear/) and the [degree-two project](degree-two/) each include the same 17 baseline modules. They add 18 and 20 modules respectively. Run these commands from the repository root with Bash, GNU Make, gzip, sha256sum, cmp and Python 3.11 or later.
+Run from the repository root on Linux x86-64 with Bash, GNU Make, gzip, sha256sum, cmp, Git and Python 3.11 or later. The replay commands use the six checker binaries in the pinned Lean 4.37.0-rc2 toolchain. All four compressed exports are included.
 
 ```bash
+export PATH="$(lean --print-prefix)/bin:$PATH"
 make check
 CLEAN_SCRATCH=1 make replay
 make diagnostic
 ```
 
-The first command verifies the manifests and saved evidence and reruns the finite suites. The second replays each stored proof with six binaries from Lean 4.37.0-rc2. The third requires four checkers to identify the precise type mismatch in each of eight intentionally damaged proofs. The manual GitHub workflow performs these checks. It also verifies file coverage and the pinned checker hashes.
+- `make check` verifies files and saved evidence and reruns the finite suites. It runs no proof checker.
+- `make replay` checks the four stored exports with six binaries each. It also requires four named type errors for a damaged copy of the universal theorem.
+- `make diagnostic` checks eight earlier damaged proofs with four binaries, recovers the universal proof paths and requires con-ron to reject four further mutations. These target exclusion, attainment and both underlying estimates.
+- The manual GitHub workflow also checks manifest coverage, shared inputs and checker hashes. It replays stored proofs. Source regeneration is a separate step.
 
-To compile **all three** projects locally from source, use an existing dependency cache that matches the toolchain and nine package pins. For example, with a prepared sibling checkout, run
+For the universal project alone use `make universal-replay` and `make universal-attack`. To rebuild its 109 modules with an existing dependency cache, check the separate statement and regenerate the 77-root export, run the following with a matching checkout. If this repository already has the compiled dependencies, use `REPO=.`.
 
 ```bash
-CLEAN_SCRATCH=1 make cached REPO=../one-switch-rigidity
+make universal-compare REPO=/path/to/prepared/checkout
 ```
 
-The cached build compiles the 17-module original, the 35-module linear correction and the 37-module degree-two project in sequence. It compares each set of statements, axiom reports and proof export byte for byte, then runs the six binaries on each rebuilt export. To check a single extension, use `make -C linear` or `make -C degree-two` with the desired target and an absolute cache path.
+Use `make universal-source` with the same argument to additionally replay the rebuilt proof. See [local build instructions](universal/README.md) for cache requirements. The 109 modules include 70 upstream sources and 39 modules under `universal/proof`. The three earlier projects have 17, 35 and 37 modules respectively, with shared sources.
 
-Optional checks include `make repo REPO=../one-switch-rigidity` for the earlier counting routines and `make -C linear degree5` for a more memory-intensive finite computation. The optional `make negative` target covers the original and linear projects only. It supplies damaged proofs to all six binaries. Two may abort or panic. Use `make diagnostic` for all three projects and explicit theorem-specific type errors.
+To build and replay all four projects with one matching dependency cache, run the following.
+
+```bash
+CLEAN_SCRATCH=1 make cached REPO=/path/to/prepared/checkout
+```
+
+Optional checks include `make repo REPO=../one-switch-rigidity` for the earlier counting routines and `make -C linear degree5` for a larger finite computation. The optional `make negative` target covers the original and linear projects only. It supplies damaged proofs to all six binaries. Two may abort or panic. The diagnostic route above requires explicit theorem-specific type errors.

@@ -23,6 +23,10 @@ jobs:
           cut -c67- SHA256SUMS | LC_ALL=C sort | diff -u "$RUNNER_TEMP/tracked" -
           cmp lean-toolchain linear/lean-toolchain
           cmp lean-toolchain degree-two/lean-toolchain
+          cmp lean-toolchain universal/lean-toolchain
+          for f in linear/proof/*.lean degree-two/proof/*.lean; do
+            cmp "$f" "universal/upstream/proof/${f##*/}"
+          done
           for f in proof/*.lean; do
             cmp "$f" "linear/$f"
             cmp "$f" "degree-two/$f"
@@ -30,10 +34,10 @@ jobs:
           make check
 
   replay:
-    name: Replay three Lean exports and test eight damaged proofs
+    name: Replay four Lean exports and verify rejection controls
     needs: evidence
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     defaults:
       run:
         shell: bash
@@ -53,15 +57,16 @@ jobs:
           mkdir lean
           tar --zstd --strip-components=1 -xf lean.tar.zst -C lean
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
-      - name: Verify six checker hashes and replay three valid exports
+      - name: Check six binary hashes, four exports and the universal rejection
         run: |
           set -euo pipefail
           diff -u <(jq -S '.binaries' audit/instruments.json) <(jq -S '.binaries' linear/audit/instruments.json)
           diff -u <(jq -S '.binaries' audit/instruments.json) <(jq -S '.binaries' degree-two/audit/instruments.json)
+          diff -u <(jq -S '.binaries' audit/instruments.json) <(jq -S '.binaries' universal/tools/pins.json)
           jq -er '.binaries | to_entries[] | .value + "  " + .key' audit/instruments.json \
             | (cd "$(lean --print-prefix)/bin" && sha256sum --strict -c -)
           make replay OUT="$RUNNER_TEMP" CLEAN_SCRATCH=1
-      - name: Require four named type errors for each of eight damaged theorems
+      - name: Check eight earlier mutations and four universal proof steps
         run: make diagnostic
       - name: Summarize the proof checks
         run: |
@@ -69,10 +74,10 @@ jobs:
           {
             echo '## The matching boundary'
             printf 'Commit `%s`\n\n' "$GITHUB_SHA"
-            echo 'The finite tests passed. Six pinned binaries accepted each of the three stored Lean exports.'
-            echo 'Four binaries identified the intended type error in each of eight damaged proofs.'
+            echo 'The finite tests passed. Six pinned binaries accepted each of the four stored Lean exports.'
+            echo 'Four binaries identified the intended type error in each of nine damaged proofs. The four additional universal mutations were rejected by con-ron.'
             echo
-            for record in audit/export.json linear/audit/export.json degree-two/audit/export.json; do
+            for record in audit/export.json linear/audit/export.json degree-two/audit/export.json universal/audit/FullPeriod-export.json; do
               printf 'Record `%s` with %s roots  \n' "$record" "$(jq '.roots | length' "$record")"
               printf 'Uncompressed SHA-256 `%s`\n\n' "$(jq -r .sha256 "$record")"
             done

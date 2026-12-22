@@ -1,0 +1,10 @@
+{
+  "original": "3ec69c4741153b91720024693b6f3d1a0a57d3355f16ec638b29ab921f52e20d",
+  "target": "Universal.universal_exclusion",
+  "mutation": "replace theorem proof with its type",
+  "sha256": "3ae37d7909348d593626f3701d4a567efc51f42768b67ad8ab7543d761ac772b",
+  "name": "con-ron",
+  "binary_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+  "status": 1,
+  "diagnostic": "con-ron: rejected: type mismatch in theorem [at theorem Universal.universal_exclusion, fold position 39006] (--verified) t=25.558s"
+}

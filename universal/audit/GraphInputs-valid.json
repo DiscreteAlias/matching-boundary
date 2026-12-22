@@ -1,0 +1,90 @@
+{
+  "export": "GraphInputs.ndjson",
+  "sha256": "60a2094f2fc18c2ec63ed1430202a08f1a63aa63a63aaf36847f05979d46c9f1",
+  "runs": [
+    {
+      "command": [
+        "leanchecker",
+        "--silent",
+        "--from-export",
+        "GraphInputs.ndjson"
+      ],
+      "binary_sha256": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "seconds": 24.97,
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker-paranoid",
+        "--silent",
+        "--from-export",
+        "GraphInputs.ndjson"
+      ],
+      "binary_sha256": "806b137ac3377df48ddbe204d556fb140f7c5eb12a828422def7ea5b8b87a8e6",
+      "seconds": 28.21,
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean4lean",
+        "--import",
+        "GraphInputs.ndjson"
+      ],
+      "binary_sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97",
+      "seconds": 36.71,
+      "status": 0,
+      "stdout": "checked 21539 declarations\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "nanoda_bin",
+        "nanoda.json"
+      ],
+      "binary_sha256": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe",
+      "seconds": 8.16,
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "con-leche",
+        "GraphInputs.ndjson"
+      ],
+      "binary_sha256": "4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06",
+      "seconds": 4.2,
+      "status": 0,
+      "stdout": "con-leche: accepted 21542 declarations (--verified)\n",
+      "stderr": "con-leche: stats: phases: parse 0.6s (index 0.0s), check 3.5s\ncon-leche: stats: check pool: 3.523s wall, 9 workers, 21543 records, busy 30.945s (97.5%); tail 0.095s after the last start, 9 busy then, 0.155s worker-time in it (18.1%)\ncon-leche: stats: peak RSS 0.28 GiB\n"
+    },
+    {
+      "command": [
+        "con-ron",
+        "GraphInputs.ndjson"
+      ],
+      "binary_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "seconds": 3.57,
+      "status": 0,
+      "stdout": "con-ron: accepted 21542 declarations (--verified)\n",
+      "stderr": ""
+    }
+  ],
+  "nanoda_config": {
+    "use_stdin": false,
+    "export_file_path": "GraphInputs.ndjson",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "num_threads": 3,
+    "nat_extension": true,
+    "string_extension": true
+  }
+}

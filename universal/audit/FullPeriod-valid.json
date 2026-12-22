@@ -1,0 +1,90 @@
+{
+  "export": "FullPeriod.ndjson",
+  "sha256": "3ec69c4741153b91720024693b6f3d1a0a57d3355f16ec638b29ab921f52e20d",
+  "runs": [
+    {
+      "command": [
+        "leanchecker",
+        "--silent",
+        "--from-export",
+        "FullPeriod.ndjson"
+      ],
+      "binary_sha256": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "seconds": 121.98,
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker-paranoid",
+        "--silent",
+        "--from-export",
+        "FullPeriod.ndjson"
+      ],
+      "binary_sha256": "806b137ac3377df48ddbe204d556fb140f7c5eb12a828422def7ea5b8b87a8e6",
+      "seconds": 207.68,
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean4lean",
+        "--import",
+        "FullPeriod.ndjson"
+      ],
+      "binary_sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97",
+      "seconds": 158.43,
+      "status": 0,
+      "stdout": "[anonymous]:thmDecl _private.Nets.0.Boundary.Cubic.fillFour._proof_1_1: lean4lean took 2113\n[anonymous]:thmDecl _private.Nets.0.Boundary.Cubic.denseSix._proof_1_1: lean4lean took 2110\n[anonymous]:thmDecl _private.Nets.0.Boundary.Cubic.bulkFour._proof_1_1: lean4lean took 2235\n[anonymous]:thmDecl _private.Nets.0.Boundary.Cubic.bulkSix._proof_1_1: lean4lean took 13193\n[anonymous]:thmDecl _private.Nets.0.Boundary.Cubic.seedSix._proof_1_1: lean4lean took 9143\n[anonymous]:thmDecl _private.Nets.0.Boundary.Cubic.fillSix._proof_1_1: lean4lean took 14511\n[anonymous]:thmDecl _private.Nets.0.Boundary.Cubic.seedFour._proof_1_1: lean4lean took 2687\nchecked 39256 declarations\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "nanoda_bin",
+        "nanoda.json"
+      ],
+      "binary_sha256": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe",
+      "seconds": 39.94,
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "con-leche",
+        "FullPeriod.ndjson"
+      ],
+      "binary_sha256": "4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06",
+      "seconds": 22.72,
+      "status": 0,
+      "stdout": "con-leche: accepted 39259 declarations (--verified)\n",
+      "stderr": "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 1.6s (index 0.0s), check 20.9s\ncon-leche: stats: check pool: 20.985s wall, 9 workers, 39259 records, busy 136.836s (72.4%); tail 8.747s after the last start, 9 busy then, 26.808s worker-time in it (34.0%)\ncon-leche: stats: slowest checks: 10.776s theorem _private.Nets.0.Boundary.Cubic.bulkSix._proof_1_1 (#38869)\ncon-leche: stats: peak RSS 2.28 GiB\n"
+    },
+    {
+      "command": [
+        "con-ron",
+        "FullPeriod.ndjson"
+      ],
+      "binary_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "seconds": 17.19,
+      "status": 0,
+      "stdout": "con-ron: accepted 39259 declarations (--verified)\n",
+      "stderr": "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\n"
+    }
+  ],
+  "nanoda_config": {
+    "use_stdin": false,
+    "export_file_path": "FullPeriod.ndjson",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "num_threads": 3,
+    "nat_extension": true,
+    "string_extension": true
+  }
+}

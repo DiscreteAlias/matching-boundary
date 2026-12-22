@@ -1,0 +1,323 @@
+Universal.universal_period (d : ℕ) (hd : 2 ≤ d) :
+  (∃ K,
+      ∀ k ≥ K,
+        ↑(Boundary.Board.lastFailure d k) = Universal.prediction hd k ∧
+          Boundary.Board.StrictPair d k (Boundary.Board.lastFailure d k)) ∧
+    ∀ (p : ℕ),
+      (∃ K, ∀ k ≥ K, Universal.residual d (k + p) = Universal.residual d k) ↔
+        (if d % 2 = 1 then d ^ 2 else 4 * d ^ 2) ∣ p
+'Universal.universal_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.universal_exclusion {d : ℕ} (hd : 2 ≤ d) :
+  ∃ K, ∀ k ≥ K, ↑(Boundary.Board.lastFailure d k) ≤ Universal.prediction hd k
+'Universal.universal_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.universal_attainment {d : ℕ} (hd : 2 ≤ d) :
+  ∃ K, ∀ k ≥ K, ∃ n, ↑n = Universal.prediction hd k ∧ Boundary.Board.StrictPair d k n
+'Universal.universal_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.boundary_and_reversal {d : ℕ} (hd : 2 ≤ d) :
+  ∃ K,
+    ∀ k ≥ K,
+      ↑(Boundary.Board.lastFailure d k) = Universal.prediction hd k ∧
+        Boundary.Board.StrictPair d k (Boundary.Board.lastFailure d k)
+'Universal.boundary_and_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.least_period {d : ℕ} (hd : 2 ≤ d) :
+  0 < Universal.period d ∧
+    Universal.Periodic (Universal.residual d) (Universal.period d) ∧
+      ∀ (p : ℕ), 0 < p → Universal.Periodic (Universal.residual d) p → Universal.period d ≤ p
+'Universal.least_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.no_failure_above {d : ℕ} (hd : 2 ≤ d) :
+  ∃ K, ∀ k ≥ K, ∀ (n : ℕ), Universal.prediction hd k < ↑n → ¬Boundary.Board.Fails d k n
+'Universal.no_failure_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.unconditional {d : ℕ} (hd : 2 ≤ d) : Universal.Exact hd
+'Universal.unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.localLower {d : ℕ} (hd : 4 ≤ d) : Universal.LocalLower d
+'Universal.localLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.localWitness {d : ℕ} (hd : 4 ≤ d) : Universal.LocalWitness d
+'Universal.localWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.exactSeed {d : ℕ} {α : Type} [Fintype α] {G : Boundary.Board α} (hd : 4 ≤ d) (pins : G.Pins d)
+  (eq : (PowerSeries.coeff 2) (G.loss d) = Boundary.Board.cFour (Boundary.Board.qd d)) : G.Under d ∧ G.loops = 0
+'Universal.exactSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.faultsBound {d : ℕ} {β : Type} [Fintype β] {R : Boundary.Board β} (hd : 4 ≤ d) (r : R.Full d) {H : ℝ}
+  (c : Universal.cost d R ≤ H) : ↑R.exceptions ≤ 2 * Boundary.Board.qd d ^ 2 * H
+'Universal.faultsBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Bridge.joint {d : ℕ} (hd : 4 ≤ d) (L : ℝ) :
+  ∃ W K,
+    0 ≤ W ∧
+      ∀ k ≥ K,
+        ∀ (α β : Type) (x : Fintype α) (x_1 : Fintype β) (G : Boundary.Board α) (R : Boundary.Board β),
+          G.Cap d →
+            G.Pins d →
+              R.Full d →
+                G.size = R.size →
+                  |G.size - Universal.mainTerm d k| ≤ L →
+                    G.loops ≤ L →
+                      ↑R.exceptions ≤ L →
+                        ↑k * (Universal.slope d * Universal.margin d k R) - W ≤ Universal.scaled k G R ∧
+                          (Universal.margin d k R = 0 →
+                              ↑k *
+                                    Universal.correction (Boundary.Board.qd d)
+                                      (Universal.constant d - Universal.cost d R) 1 -
+                                  W ≤
+                                ↑k * Universal.scaled k G R) ∧
+                            ((PowerSeries.coeff 2) (G.loss d) = Boundary.Board.cFour (Boundary.Board.qd d) →
+                              (PowerSeries.coeff 4) (G.loss d) ≤ Universal.Bridge.budget d L →
+                                Universal.scaled k G R ≤ ↑k * (Universal.slope d * Universal.margin d k R) + W)
+'Universal.Bridge.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Bridge.Pair.linkRel {d : ℕ} {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β}
+  {h : ℕ} {L y t : ℝ} (w : Universal.Bridge.Pair d h L G R) (sc : Boundary.Scale h d G.size y t) {C : ℝ} (c : 0 ≤ C)
+  (cb : ∀ (z : Universal.Bridge.Test d (Universal.Bridge.budget d L)), |z.lowRate| ≤ C)
+  (late : C * (1 / (Universal.Bridge.p d * (↑h + 2))) ^ 2 ≤ 1 / 2) :
+  ∃ θ, ∃ (hs : θ ∈ Set.Icc 0 1), ∃ r, r.z = w.toTest sc θ hs ∧ r.num = Universal.scaled (h + 2) G R
+'Universal.Bridge.Pair.linkRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Bridge.Pair.relative {d : ℕ} {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α}
+  {R : Boundary.Board β} {h : ℕ} {L y t : ℝ} (w : Universal.Bridge.Pair d h L G R) (sc : Boundary.Scale h d G.size y t)
+  {C : ℝ} (c : 0 ≤ C) (cb : ∀ (z : Universal.Bridge.Test d (Universal.Bridge.budget d L)), |z.lowRate| ≤ C)
+  (late : C * (1 / (Universal.Bridge.p d * (↑h + 2))) ^ 2 ≤ 1 / 2) (θ : ℝ) (hs : θ ∈ Set.Icc 0 1) :
+  |(w.toTest sc θ hs).A 2 / ↑(R.count (h - 2)) - 1| ≤ 2 * (C * (w.toTest sc θ hs).x ^ 2)
+'Universal.Bridge.Pair.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Bridge.Pair.leading {d : ℕ} {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β}
+  {h : ℕ} {L y t : ℝ} (w : Universal.Bridge.Pair d h L G R) (sc : Boundary.Scale h d G.size y t) (θ : ℝ)
+  (hs : θ ∈ Set.Icc 0 1) : (w.toTest sc θ hs).value = Universal.slope d * Universal.margin d (h + 2) R
+'Universal.Bridge.Pair.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Bridge.Pair.tie {d : ℕ} {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β}
+  {h : ℕ} {L y t : ℝ} (w : Universal.Bridge.Pair d h L G R) (sc : Boundary.Scale h d G.size y t) (θ : ℝ)
+  (hs : θ ∈ Set.Icc 0 1) (a : Universal.margin d (h + 2) R = 0) :
+  Universal.correction (Boundary.Board.qd d) (Universal.constant d - Universal.cost d R) 1 ≤
+    (w.toTest sc θ hs).next / Universal.Bridge.p d
+'Universal.Bridge.Pair.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Bridge.Pair.pin {d : ℕ} {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β}
+  {h : ℕ} {L : ℝ} (w : Universal.Bridge.Pair d h L G R) :
+  Boundary.Board.cFour (Boundary.Board.qd d) ≤ (PowerSeries.coeff 2) (G.loss d) ∧
+    (PowerSeries.coeff 2) (G.loss d) ≤ Universal.Bridge.budget d L ∧
+      (PowerSeries.coeff 3) (G.loss d) ≤
+        Boundary.Board.cFive (Boundary.Board.qd d) +
+          Universal.Bridge.budget d L * ((PowerSeries.coeff 2) (G.loss d) - Boundary.Board.cFour (Boundary.Board.qd d))
+'Universal.Bridge.Pair.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Bridge.Pair.capHigh {d : ℕ} {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β}
+  {h : ℕ} {L : ℝ} (w : Universal.Bridge.Pair d h L G R) :
+  (PowerSeries.coeff 5) (G.loss d) ≤ Universal.Bridge.budget d L * (1 + (PowerSeries.coeff 4) (G.loss d))
+'Universal.Bridge.Pair.capHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Bridge.Pair.regHigh {d : ℕ} {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β}
+  {h : ℕ} {L : ℝ} (w : Universal.Bridge.Pair d h L G R) :
+  |(PowerSeries.coeff 4) (R.loss d) - Boundary.Board.l6 (Boundary.Board.qd d) * G.size| ≤ Universal.Bridge.budget d L ∧
+    |(PowerSeries.coeff 5) (R.loss d) - Boundary.Board.l7 (Boundary.Board.qd d) * G.size| ≤ Universal.Bridge.budget d L
+'Universal.Bridge.Pair.regHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Bridge.Test.signed {d : ℕ} {M : ℝ} (z : Universal.Bridge.Test d M) :
+  z.total = z.value + z.x * z.next + z.x ^ 2 * z.error + z.wiggle
+'Universal.Bridge.Test.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Bridge.Test.nextFormula {d : ℕ} {M : ℝ} (z : Universal.Bridge.Test d M) :
+  z.next = Universal.Bridge.p d * Universal.correction (Boundary.Board.qd d) z.s z.θ - 8 * Boundary.Board.qd d * z.value
+'Universal.Bridge.Test.nextFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Bridge.Rel.uniform {d : ℕ} (hd : 4 ≤ d) (M C : ℝ) :
+  ∃ W K,
+    0 ≤ W ∧
+      ∀ (r : Universal.Bridge.Rel d M C),
+        K ≤ r.z.h →
+          r.z.k * r.z.value - W ≤ r.num ∧
+            r.z.k * (r.z.next / Universal.Bridge.p d) - W ≤ r.z.k * (r.num - r.z.k * r.z.value) ∧
+              (r.z.excess = 0 → (PowerSeries.coeff 4) r.z.u ≤ M → r.num ≤ r.z.k * r.z.value + W)
+'Universal.Bridge.Rel.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Bridge.Test.derivativeBound {d : ℕ} {M : ℝ} : Universal.Bridge.Bd fun z => z.lowRate
+'Universal.Bridge.Test.derivativeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Bridge.interpolateControl {f g : ℝ → ℝ} (dr : ∀ (s : ℝ), HasDerivAt f (g s) s) {A : ℝ} (a : 0 ≤ A)
+  (b : A ≤ 1 / 2) (p : ∀ s ∈ Set.Icc 0 1, 0 < f s) (u : ∀ s ∈ Set.Icc 0 1, |g s| ≤ A * f s) (s : ℝ) :
+  s ∈ Set.Icc 0 1 → |f s / f 0 - 1| ≤ 2 * A
+'Universal.Bridge.interpolateControl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Bridge.deriv {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β}
+  (e : G.size = R.size) (d j : ℕ) (s : ℝ) :
+  HasDerivAt (fun s => Boundary.ac (Boundary.blend (Boundary.halfP R) (Boundary.halfP G) s) (j + 2))
+    (Boundary.delta j (Boundary.blend (Boundary.halfP R) (Boundary.halfP G) s) (G.loss d) (R.loss d) / 2) s
+'Universal.Bridge.deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.supply {d : ℕ} (hd : 2 ≤ d) : ∃ M N, ∀ n ≥ N, Boundary.Board.Spare d n M
+'Boundary.Board.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Partial.pin4 {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} {x y : α} (p : G.Partial d x y) :
+  (PowerSeries.coeff 2) (G.loss d) =
+    Boundary.Board.cFour (Boundary.Board.qd d) + G.loops + 8 * Boundary.Board.qd d * (1 - G.overlap x y)
+'Boundary.Board.Partial.pin4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Partial.pin5 {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} {x y : α} (p : G.Partial d x y)
+  (cap : G.Cap d) :
+  (PowerSeries.coeff 3) (G.loss d) ≤
+    Boundary.Board.cFive (Boundary.Board.qd d) +
+        (70 * Boundary.Board.qd d ^ 2 + 10 * Boundary.Board.qd d) * (1 - G.overlap x y) +
+      (10 * ↑d - 8) * G.loops
+'Boundary.Board.Partial.pin5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Full.high {β : Type} [Fintype β] {R : Boundary.Board β} {d : ℕ} (r : R.Full d) (hd : 2 ≤ d) :
+  |(PowerSeries.coeff 4) (R.loss d) - Boundary.Board.l6 (Boundary.Board.qd d) * R.size| ≤
+      Boundary.Board.bFee6 d * ↑R.exceptions ∧
+    |(PowerSeries.coeff 5) (R.loss d) - Boundary.Board.l7 (Boundary.Board.qd d) * R.size| ≤
+      Boundary.Board.bFee7 d * ↑R.exceptions
+'Boundary.Board.Full.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Cap.high {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} (g : G.Cap d) (hd : 2 ≤ d) :
+  (PowerSeries.coeff 5) (G.loss d) ≤
+    Boundary.Board.cp7 d * (Boundary.Board.fee d * (G.V d + G.loops) + (PowerSeries.coeff 4) (G.loss d))
+'Boundary.Board.Cap.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Cage.sparse {d p : ℕ} [Fact (Nat.Prime p)] (I : Fin d ↪ ZMod p) : (Boundary.Board.Cage.board I).Sparse
+'Boundary.Board.Cage.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Cage.noSix {d p : ℕ} [Fact (Nat.Prime p)] (I : Fin d ↪ ZMod p) : (Boundary.Board.Cage.board I).NoSix
+'Boundary.Board.Cage.noSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Shift.facts {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} {z u y v : α} (s : G.Shift z u y v)
+  (r : G.Full d) (hd : 2 ≤ d) :
+  s.graph.Cap d ∧ s.graph.Partial d none (some y) ∧ s.graph.overlap none (some y) = 1 ∧ s.graph.size = G.size
+'Boundary.Board.Shift.facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Shift.squarefree {α : Type} [Fintype α] {G : Boundary.Board α} {z u y v : α} (s : G.Shift z u y v) :
+  s.graph.Sparse
+'Boundary.Board.Shift.squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Zone.residue4 {h d : ℕ} {n x W y t : ℝ} {p : Boundary.S} (z : Boundary.Zone h d n W x)
+  (a : Boundary.Scale h d n y t) (b : Boundary.Good p n y h) (q : Boundary.Limits d n p) {j : ℕ} (ji : 3 ≤ j)
+  (jh : j ≤ h) :
+  |(↑j + 1) * Boundary.ac p (j + 1) - n * Boundary.ac p j + (PowerSeries.coeff 1) p * Boundary.ac p (j - 1) -
+          (PowerSeries.coeff 2) p * Boundary.ac p (j - 2) +
+        (PowerSeries.coeff 3) p * Boundary.ac p (j - 3)| ≤
+    (W * x) ^ 4 * (2 * n) * Boundary.ac p j
+'Boundary.Zone.residue4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Zone.rest6 {h d : ℕ} {n x W y t : ℝ} {p u v : Boundary.S} (hh : 6 ≤ h) (z : Boundary.Zone h d n W x)
+  (a : Boundary.Scale h d n y t) (b : Boundary.Good p n y h) {V M : ℝ} (c : Boundary.Cost d V M u v) :
+  |Boundary.delta h p u v - (Boundary.term h u v p 5 + Boundary.term h u v p 4 + Boundary.lead h p u v)| ≤
+    (W * x) ^ 6 * (4 * V + 4 * M) * Boundary.ac p h
+'Boundary.Zone.rest6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.witnessBlend {d : ℕ} {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β}
+  (cap : G.Cap d) (r : R.Full d) (eq : G.size = R.size) (h : ℕ) :
+  ∃ s,
+    0 ≤ s ∧
+      s ≤ 1 ∧
+        2 * (G.m ∅ (h + 2) - R.m ∅ (h + 2)) =
+          Boundary.delta h (Boundary.blend (Boundary.halfP R) (Boundary.halfP G) s) (G.loss d) (R.loss d)
+'Boundary.witnessBlend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.period_reduction {d : ℕ} (hd : 2 ≤ d)
+  (localEstimates : 4 ≤ d → Universal.LocalLower d ∧ Universal.LocalWitness d) : Universal.Exact hd
+'Universal.period_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.two : Universal.Exact Universal.two_rule._proof_1
+'Universal.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.three : Universal.Exact Universal.three_rule._proof_1
+'Universal.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.two_rule (k : ℕ) : Universal.prediction Universal.two_rule._proof_1 k = ↑(4 * ((k * (k + 3) + 8) / 16))
+'Universal.two_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.three_rule (k : ℕ) (hk : 3 ≤ k) :
+  Universal.prediction Universal.three_rule._proof_1 k = ↑(Boundary.Cubic.grid k)
+'Universal.three_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.reduction {d : ℕ} (hd : 2 ≤ d) (nc : d ≠ 3) (H : Universal.LocalLower d) (V : Universal.LocalWitness d) :
+  (∃ K,
+      ∀ k ≥ K,
+        ↑(Boundary.Board.lastFailure d k) = Universal.prediction hd k ∧
+          Boundary.Board.StrictPair d k (Boundary.Board.lastFailure d k)) ∧
+    ∀ (p : ℕ), Universal.Periodic (Universal.residual d) p ↔ Universal.period d ∣ p
+'Universal.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.lower {d : ℕ} (hd : 2 ≤ d) (H : Universal.LocalWitness d) :
+  ∃ K, ∀ k ≥ K, ∃ n, ↑n = Universal.prediction hd k ∧ Boundary.Board.StrictPair d k n
+'Universal.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.upper {d : ℕ} (hd : 2 ≤ d) (nc : d ≠ 3) (H : Universal.LocalLower d) :
+  ∃ K, ∀ k ≥ K, ↑(Boundary.Board.lastFailure d k) ≤ Universal.prediction hd k
+'Universal.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.grows {d : ℕ} (hd : 2 ≤ d) (M : ℕ) : ∃ K, ∀ k ≥ K, ↑M ≤ Universal.prediction hd k
+'Universal.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.separate {d k : ℕ} {β : Type} [Fintype β] {R : Boundary.Board β} (hd : 2 ≤ d) (r : R.Full d) {M : ℝ}
+  (_m : 0 ≤ M) (e : 48 * M < ↑k) :
+  (Universal.margin d k R > 0 → M < ↑k * (Universal.slope d * Universal.margin d k R)) ∧
+    (Universal.margin d k R < 0 → ↑k * (Universal.slope d * Universal.margin d k R) + M < 0)
+'Universal.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.actual_divisor {d : ℕ} (hd : 2 ≤ d) {p : ℕ} (e : Universal.Periodic (Universal.residual d) p) :
+  Universal.unitStep d ∣ p
+'Universal.actual_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.lattice {d : ℕ} {α : Type} [Fintype α] {R : Boundary.Board α} (hd : 2 ≤ d) (r : R.Full d) (k : ℕ) :
+  ∃ w, 48 * (Universal.slope d * Universal.margin d k R) = ↑w
+'Universal.lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.atTie {d : ℕ} (hd : 2 ≤ d) (c t : ℝ) :
+  have q := ↑d - 1;
+  Universal.correction q (Universal.constant d - c) t =
+    (28 * q ^ 3 - 85 * q ^ 2 + 77 * q - 8) / 3 + 4 * (1 - t) * q ^ 2 + c * q * (q - 3)
+'Universal.atTie' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.tie_positive {d : ℕ} (hd : 2 ≤ d) {c t : ℝ} (u : 0 ≤ c) (s : 4 ≤ d ∨ c = 0) (e : t ≤ 1) :
+  4 ≤ Universal.correction (↑d - 1) (Universal.constant d - c) t
+'Universal.tie_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.gapAtTwo {α : Type} [Fintype α] {R : Boundary.Board α} {k : ℕ} (r : R.Full 2)
+  (large : Universal.prediction Universal.gapAtTwo._proof_1 k < ↑(R.count 1)) (tie : Universal.margin 2 k R = 0) :
+  Universal.cost 2 R = 0
+'Universal.gapAtTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.loops_integer {α : Type} [Fintype α] (R : Boundary.Board α) : ∃ v, R.loops = ↑v
+'Universal.loops_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.cost_discrete {d : ℕ} {α : Type} [Fintype α] (hd : 2 ≤ d) (R : Boundary.Board α) (r : R.Full d) :
+  ∃ v, 2 * (↑d - 1) ^ 2 * Universal.cost d R = ↑v
+'Universal.cost_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.pad {d : ℕ} {α : Type} [Fintype α] (hd : 2 ≤ d) (R : Boundary.Board α) (r : R.Full d) (m : ℕ) :
+  ∃ β x S, S.Full d ∧ S.count 1 = R.count 1 + d ^ 2 * m ∧ Universal.cost d S = Universal.cost d R
+'Universal.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.cheap {d : ℕ} (hd : 2 ≤ d) (b : ℕ) :
+  ∃ M, ∀ n ≥ M, n % d ^ 2 = b → ∀ (c : ℝ), Universal.realized d (↑n) c → ∃ u, Universal.Achieved d n u ∧ u ≤ c
+'Universal.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.eventual_attainment {d : ℕ} (hd : 2 ≤ d) :
+  ∃ M, ∀ n ≥ M, ∀ (c : ℝ), Universal.realized d (↑n) c → ∃ u, Universal.Achieved d n u ∧ u ≤ c
+'Universal.eventual_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.linear_correction {d : ℕ} (hd : 2 ≤ d) :
+  ∃ C,
+    0 < C ∧
+      ∀ (k : ℕ), 2 ≤ k → |↑(Boundary.Board.lastFailure d k) - ((↑d - 1) / 4 * ↑k ^ 2 + (21 - 9 * ↑d) / 4 * ↑k)| ≤ C
+'Boundary.Board.linear_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.boundary_rigidity {d : ℕ} (hd : 2 ≤ d) (A : ℝ) (hA : 0 ≤ A) :
+  ∃ C,
+    0 < C ∧
+      ∃ k₀,
+        ∀ k ≥ k₀,
+          Boundary.Board.Fails d k (Boundary.Board.lastFailure d k) ∧
+            ∀ (α β : Type) (x : Fintype α) (x_1 : Fintype β) (G : Boundary.Board α) (R : Boundary.Board β),
+              G.Cap d →
+                G.Under d →
+                  R.Full d →
+                    G.count 1 = R.count 1 →
+                      G.count k ≤ R.count k →
+                        ↑(Boundary.Board.lastFailure d k) ≤ ↑(G.count 1) + A → G.Pins d ∧ G.loops + ↑R.exceptions ≤ C
+'Boundary.Board.boundary_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Cubic.eventual :
+  ∃ k₀,
+    ∀ k ≥ k₀,
+      Boundary.Board.lastFailure 3 k = 9 * ((k * (k - 3) + 24) / 18) ∧
+        Boundary.Board.StrictPair 3 k (Boundary.Board.lastFailure 3 k) ∧
+          ↑(Boundary.Board.lastFailure 3 k) - Boundary.Cubic.F k = ↑(Boundary.Cubic.tick k)
+'Boundary.Cubic.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Two.graph_formula {k : ℕ} (hk : 2 ≤ k) : Boundary.Board.lastFailure 2 k = Two.boundary k
+'Two.graph_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Two.strictHit {k : ℕ} (h : 6 ≤ k) : Boundary.Board.StrictPair 2 k (Boundary.Board.lastFailure 2 k)
+'Two.strictHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.predicted_periods {d : ℕ} (hd : 2 ≤ d) (p : ℕ) :
+  Universal.Periodic (fun k => ↑(Universal.prediction hd k) - Universal.mainTerm d k) p ↔ Universal.period d ∣ p
+'Universal.predicted_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Prices.allPeriods {d : ℕ} (P : Universal.Prices d) (hd : 2 ≤ d) (C : ℝ) (h : ℕ) :
+  Universal.Periodic (P.rem hd C) h ↔ Universal.period d ∣ h
+'Universal.Prices.allPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.Prices.small {d : ℕ} (P : Universal.Prices d) (hd : 2 ≤ d) (C : ℝ) (K : ℕ) :
+  ∃ t, K ≤ 10 + 4 * d * t ∧ C - P.rem hd C (10 + 4 * d * t) ≤ ↑d
+'Universal.Prices.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.lock_divisor {d h : ℕ} (hd : 2 ≤ d) (dh : d ∣ h) (t : ℕ)
+  (r : 4 * ↑d ^ 2 ∣ Universal.jump d (10 + 4 * d * t) h) : Universal.period d ∣ h
+'Universal.lock_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.compress {ι : Type} {B : ℝ} (b : 0 ≤ B) (f : ι → ℝ) (hf : ∀ (i : ι), 0 ≤ f i ∧ f i ≤ B) (S : Finset ι) :
+  ∃ z u, 0 ≤ u ∧ u ≤ B ∧ ∑ i ∈ S, f i = B * ↑z + u ∧ u * (B - u) ≤ ∑ i ∈ S, f i * (B - f i)
+'Universal.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.traceSquare {ι : Type} [Fintype ι] {M : Matrix ι ι ℝ} (h : M.IsHermitian) :
+  (M * M).trace = ∑ i, h.eigenvalues i ^ 2
+'Universal.traceSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.eigBound {ι : Type} [Fintype ι] {M : Matrix ι ι ℝ} {B : ℝ} (p : M.PosSemidef) (a : ∀ (i j : ι), 0 ≤ M i j)
+  (r : ∀ (i : ι), ∑ j, M i j ≤ B) (i : ι) : 0 ≤ ⋯.eigenvalues i ∧ ⋯.eigenvalues i ≤ B
+'Universal.eigBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.matrixGap {ι : Type} [Fintype ι] {d n : ℕ} (hd : 2 ≤ d) (div : d ∣ n) (M : Matrix ι ι ℝ) (p : M.PosSemidef)
+  (a : ∀ (i j : ι), 0 ≤ M i j) (r : ∀ (i : ι), ∑ j, M i j ≤ ↑d ^ 2) (e : M.trace = ↑n) :
+  0 ≤ ↑d ^ 2 * ↑n - (M * M).trace ∧ (¬d ^ 2 ∣ n → ↑d * (↑d ^ 2 - ↑d) ≤ ↑d ^ 2 * ↑n - (M * M).trace)
+'Universal.matrixGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Full.multiple {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} (r : G.Full d) : d ∣ G.count 1
+'Boundary.Board.Full.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Full.traceIdentity {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} (r : G.Full d) :
+  (G.gram true * G.gram true).trace + (G.gram false * G.gram false).trace = 2 * ↑(G.count 1) * (2 * ↑d - 1) + G.loops
+'Boundary.Board.Full.traceIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Full.graphGap {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} (r : G.Full d) (hd : 2 ≤ d) :
+  0 ≤ (↑d - 1) ^ 2 * ↑(G.count 1) - G.loops / 2 ∧
+    (¬d ^ 2 ∣ G.count 1 → ↑d * (↑d ^ 2 - ↑d) ≤ (↑d - 1) ^ 2 * ↑(G.count 1) - G.loops / 2)
+'Boundary.Board.Full.graphGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.cost_bound {d : ℕ} {α : Type} [Fintype α] {R : Boundary.Board α} (hd : 2 ≤ d) (r : R.Full d) :
+  0 ≤ Universal.cost d R ∧ (Universal.cost d R < ↑d → d ^ 2 ∣ R.count 1)
+'Universal.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.graph_multiple {d : ℕ} (hd : 2 ≤ d) {k : ℕ} (hk : 3 ≤ k) : d ∣ Boundary.Board.lastFailure d k
+'Universal.graph_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.actual_obstruction {d : ℕ} (hd : 2 ≤ d) {p : ℕ} (e : Universal.Periodic (Universal.residual d) p) : d ∣ p
+'Universal.actual_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal.actual_periods_of_formula {d : ℕ} (hd : 2 ≤ d)
+  (h : ∃ K, ∀ k ≥ K, ↑(Boundary.Board.lastFailure d k) = Universal.prediction hd k) (p : ℕ) :
+  Universal.Periodic (Universal.residual d) p ↔ Universal.period d ∣ p
+'Universal.actual_periods_of_formula' depends on axioms: [propext, Classical.choice, Quot.sound]

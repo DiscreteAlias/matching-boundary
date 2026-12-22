@@ -1,0 +1,26 @@
+{
+  "target": "Universal.universal_period",
+  "sha256": "a2c34b877d3a08e8c5ed9f7db3c8e589cce8c8aea2886b0869c94e45acd4f46c",
+  "runs": [
+    {
+      "name": "leanchecker",
+      "status": 1,
+      "diagnostic": "(kernel) declaration type mismatch, 'Universal.universal_period' has type"
+    },
+    {
+      "name": "leanchecker-paranoid",
+      "status": 1,
+      "diagnostic": "(kernel) declaration type mismatch, 'Universal.universal_period' has type"
+    },
+    {
+      "name": "con-leche",
+      "status": 1,
+      "diagnostic": "con-leche: invalid: type mismatch in theorem Universal.universal_period [at theorem Universal.universal_period, fold position 39236] (--verified) t=25.4s"
+    },
+    {
+      "name": "con-ron",
+      "status": 1,
+      "diagnostic": "con-ron: rejected: type mismatch in theorem [at theorem Universal.universal_period, fold position 39236] (--verified) t=15.961s"
+    }
+  ]
+}

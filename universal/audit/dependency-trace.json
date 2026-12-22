@@ -1,0 +1,847 @@
+{
+  "expressions": 6208102,
+  "note": "Positive paths via expression edges and earlier declaration bodies. Not a general axiom auditor.",
+  "paths": {
+    "Boundary.Board.Cage.noSix": {
+      "type": [],
+      "value": []
+    },
+    "Boundary.Board.Cap": {
+      "type": [],
+      "value": []
+    },
+    "Boundary.Board.Cap.high": {
+      "type": [
+        "Boundary.Board.Valid",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Boundary.Board.Valid",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Boundary.Board.Fails": {
+      "type": [],
+      "value": [
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Boundary.Board.Full": {
+      "type": [],
+      "value": []
+    },
+    "Boundary.Board.Full.graphGap": {
+      "type": [
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full"
+      ],
+      "value": [
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full"
+      ]
+    },
+    "Boundary.Board.Full.high": {
+      "type": [
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full"
+      ],
+      "value": [
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Boundary.Board.Partial.pin4": {
+      "type": [
+        "Boundary.Board.Valid"
+      ],
+      "value": [
+        "Boundary.Board.Valid"
+      ]
+    },
+    "Boundary.Board.Partial.pin5": {
+      "type": [
+        "Boundary.Board.Valid",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Boundary.Board.Valid",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Boundary.Board.Shift.squarefree": {
+      "type": [],
+      "value": []
+    },
+    "Boundary.Board.StrictPair": {
+      "type": [],
+      "value": [
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Boundary.Board.Under": {
+      "type": [],
+      "value": []
+    },
+    "Boundary.Board.Valid": {
+      "type": [],
+      "value": []
+    },
+    "Boundary.Board.count": {
+      "type": [],
+      "value": [
+        "Boundary.Board.Valid"
+      ]
+    },
+    "Boundary.Board.lastFailure": {
+      "type": [],
+      "value": [
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Boundary.Board.supply": {
+      "type": [
+        "Boundary.Board.Valid",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Boundary.Board.Partial.pin4",
+        "Boundary.Board.Shift.squarefree",
+        "Boundary.Board.Cage.noSix",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.Bridge.Pair.linkRel": {
+      "type": [
+        "Universal.mainTerm",
+        "Boundary.Board.Partial.pin4",
+        "Boundary.Board.Partial.pin5",
+        "Boundary.Board.Full.high",
+        "Boundary.Board.Cap.high",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Universal.mainTerm",
+        "Boundary.Board.Partial.pin4",
+        "Boundary.Board.Partial.pin5",
+        "Boundary.Board.Full.high",
+        "Boundary.Board.Cap.high",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.Bridge.Rel.uniform": {
+      "type": [],
+      "value": [
+        "Universal.Bridge.Test.signed",
+        "Universal.mainTerm"
+      ]
+    },
+    "Universal.Bridge.Test.signed": {
+      "type": [],
+      "value": [
+        "Universal.mainTerm"
+      ]
+    },
+    "Universal.Bridge.joint": {
+      "type": [
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Universal.Bridge.Pair.linkRel",
+        "Universal.Bridge.Test.signed",
+        "Universal.Bridge.Rel.uniform",
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Boundary.Board.Partial.pin4",
+        "Boundary.Board.Partial.pin5",
+        "Boundary.Board.Full.high",
+        "Boundary.Board.Cap.high",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.LocalLower": {
+      "type": [],
+      "value": [
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.LocalWitness": {
+      "type": [],
+      "value": [
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.Prices.allPeriods": {
+      "type": [
+        "Universal.mainTerm",
+        "Universal.period",
+        "Universal.Prices.ok"
+      ],
+      "value": [
+        "Universal.lock_divisor",
+        "Universal.mainTerm",
+        "Universal.period",
+        "Universal.Prices.ok"
+      ]
+    },
+    "Universal.Prices.ok": {
+      "type": [],
+      "value": []
+    },
+    "Universal.actual_periods_of_formula": {
+      "type": [
+        "Universal.prediction",
+        "Universal.residual",
+        "Universal.mainTerm",
+        "Universal.period",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Universal.Prices.allPeriods",
+        "Universal.lock_divisor",
+        "Universal.prediction",
+        "Universal.residual",
+        "Universal.mainTerm",
+        "Universal.period",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.boundary_and_reversal": {
+      "type": [
+        "Universal.prediction",
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.StrictPair",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Universal.universal_exclusion",
+        "Universal.universal_attainment",
+        "Universal.localLower",
+        "Universal.localWitness",
+        "Universal.upper",
+        "Universal.lower",
+        "Universal.Bridge.joint",
+        "Universal.Bridge.Pair.linkRel",
+        "Universal.Bridge.Test.signed",
+        "Universal.Bridge.Rel.uniform",
+        "Universal.actual_periods_of_formula",
+        "Universal.Prices.allPeriods",
+        "Universal.two",
+        "Universal.three",
+        "Universal.tie_positive",
+        "Universal.eventual_attainment",
+        "Universal.lock_divisor",
+        "Universal.LocalLower",
+        "Universal.LocalWitness",
+        "Universal.prediction",
+        "Universal.residual",
+        "Universal.mainTerm",
+        "Universal.period",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.supply",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.Partial.pin4",
+        "Boundary.Board.Partial.pin5",
+        "Boundary.Board.Shift.squarefree",
+        "Boundary.Board.Cage.noSix",
+        "Boundary.Board.Full.high",
+        "Boundary.Board.Cap.high",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.StrictPair",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.cost": {
+      "type": [],
+      "value": [
+        "Boundary.Board.count",
+        "Boundary.Board.Valid"
+      ]
+    },
+    "Universal.eventual_attainment": {
+      "type": [
+        "Universal.cost",
+        "Universal.realized",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full"
+      ],
+      "value": [
+        "Universal.cost",
+        "Universal.realized",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.localLower": {
+      "type": [
+        "Universal.LocalLower",
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Universal.Bridge.joint",
+        "Universal.Bridge.Pair.linkRel",
+        "Universal.Bridge.Test.signed",
+        "Universal.Bridge.Rel.uniform",
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Boundary.Board.Partial.pin4",
+        "Boundary.Board.Partial.pin5",
+        "Boundary.Board.Full.high",
+        "Boundary.Board.Cap.high",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.localWitness": {
+      "type": [
+        "Universal.LocalWitness",
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Universal.Bridge.joint",
+        "Universal.Bridge.Pair.linkRel",
+        "Universal.Bridge.Test.signed",
+        "Universal.Bridge.Rel.uniform",
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Boundary.Board.supply",
+        "Boundary.Board.Partial.pin4",
+        "Boundary.Board.Partial.pin5",
+        "Boundary.Board.Shift.squarefree",
+        "Boundary.Board.Cage.noSix",
+        "Boundary.Board.Full.high",
+        "Boundary.Board.Cap.high",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.lock_divisor": {
+      "type": [
+        "Universal.period"
+      ],
+      "value": [
+        "Universal.period"
+      ]
+    },
+    "Universal.lower": {
+      "type": [
+        "Universal.LocalWitness",
+        "Universal.prediction",
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.StrictPair",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Universal.eventual_attainment",
+        "Universal.LocalWitness",
+        "Universal.prediction",
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.StrictPair",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.mainTerm": {
+      "type": [],
+      "value": []
+    },
+    "Universal.period": {
+      "type": [],
+      "value": []
+    },
+    "Universal.prediction": {
+      "type": [],
+      "value": [
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full"
+      ]
+    },
+    "Universal.realized": {
+      "type": [],
+      "value": [
+        "Universal.cost",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Full"
+      ]
+    },
+    "Universal.residual": {
+      "type": [],
+      "value": [
+        "Universal.mainTerm",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.three": {
+      "type": [
+        "Universal.prediction",
+        "Universal.residual",
+        "Universal.mainTerm",
+        "Universal.period",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.StrictPair",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Universal.actual_periods_of_formula",
+        "Universal.Prices.allPeriods",
+        "Universal.lock_divisor",
+        "Universal.prediction",
+        "Universal.residual",
+        "Universal.mainTerm",
+        "Universal.period",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.StrictPair",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.tie_positive": {
+      "type": [],
+      "value": []
+    },
+    "Universal.two": {
+      "type": [
+        "Universal.prediction",
+        "Universal.residual",
+        "Universal.mainTerm",
+        "Universal.period",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.StrictPair",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Universal.actual_periods_of_formula",
+        "Universal.Prices.allPeriods",
+        "Universal.lock_divisor",
+        "Universal.prediction",
+        "Universal.residual",
+        "Universal.mainTerm",
+        "Universal.period",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.StrictPair",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.universal_attainment": {
+      "type": [
+        "Universal.prediction",
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.StrictPair",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Universal.localWitness",
+        "Universal.upper",
+        "Universal.lower",
+        "Universal.Bridge.joint",
+        "Universal.Bridge.Pair.linkRel",
+        "Universal.Bridge.Test.signed",
+        "Universal.Bridge.Rel.uniform",
+        "Universal.actual_periods_of_formula",
+        "Universal.Prices.allPeriods",
+        "Universal.two",
+        "Universal.three",
+        "Universal.tie_positive",
+        "Universal.eventual_attainment",
+        "Universal.lock_divisor",
+        "Universal.LocalLower",
+        "Universal.LocalWitness",
+        "Universal.prediction",
+        "Universal.residual",
+        "Universal.mainTerm",
+        "Universal.period",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.supply",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.Partial.pin4",
+        "Boundary.Board.Partial.pin5",
+        "Boundary.Board.Shift.squarefree",
+        "Boundary.Board.Cage.noSix",
+        "Boundary.Board.Full.high",
+        "Boundary.Board.Cap.high",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.StrictPair",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.universal_exclusion": {
+      "type": [
+        "Universal.prediction",
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Universal.localLower",
+        "Universal.upper",
+        "Universal.lower",
+        "Universal.Bridge.joint",
+        "Universal.Bridge.Pair.linkRel",
+        "Universal.Bridge.Test.signed",
+        "Universal.Bridge.Rel.uniform",
+        "Universal.actual_periods_of_formula",
+        "Universal.Prices.allPeriods",
+        "Universal.two",
+        "Universal.three",
+        "Universal.tie_positive",
+        "Universal.eventual_attainment",
+        "Universal.lock_divisor",
+        "Universal.LocalLower",
+        "Universal.LocalWitness",
+        "Universal.prediction",
+        "Universal.residual",
+        "Universal.mainTerm",
+        "Universal.period",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.Partial.pin4",
+        "Boundary.Board.Partial.pin5",
+        "Boundary.Board.Full.high",
+        "Boundary.Board.Cap.high",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.StrictPair",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.universal_period": {
+      "type": [
+        "Universal.prediction",
+        "Universal.residual",
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.StrictPair",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Universal.boundary_and_reversal",
+        "Universal.universal_exclusion",
+        "Universal.universal_attainment",
+        "Universal.localLower",
+        "Universal.localWitness",
+        "Universal.upper",
+        "Universal.lower",
+        "Universal.Bridge.joint",
+        "Universal.Bridge.Pair.linkRel",
+        "Universal.Bridge.Test.signed",
+        "Universal.Bridge.Rel.uniform",
+        "Universal.actual_periods_of_formula",
+        "Universal.Prices.allPeriods",
+        "Universal.two",
+        "Universal.three",
+        "Universal.tie_positive",
+        "Universal.eventual_attainment",
+        "Universal.lock_divisor",
+        "Universal.LocalLower",
+        "Universal.LocalWitness",
+        "Universal.prediction",
+        "Universal.residual",
+        "Universal.mainTerm",
+        "Universal.period",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.supply",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.Partial.pin4",
+        "Boundary.Board.Partial.pin5",
+        "Boundary.Board.Shift.squarefree",
+        "Boundary.Board.Cage.noSix",
+        "Boundary.Board.Full.high",
+        "Boundary.Board.Cap.high",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.StrictPair",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    },
+    "Universal.upper": {
+      "type": [
+        "Universal.LocalLower",
+        "Universal.prediction",
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ],
+      "value": [
+        "Universal.tie_positive",
+        "Universal.LocalLower",
+        "Universal.prediction",
+        "Universal.mainTerm",
+        "Universal.cost",
+        "Universal.realized",
+        "Universal.Prices.ok",
+        "Boundary.Board.Full.graphGap",
+        "Boundary.Board.lastFailure",
+        "Boundary.Board.StrictPair",
+        "Boundary.Board.Fails",
+        "Boundary.Board.count",
+        "Boundary.Board.Valid",
+        "Boundary.Board.Under",
+        "Boundary.Board.Full",
+        "Boundary.Board.Cap"
+      ]
+    }
+  },
+  "sha256": "3ec69c4741153b91720024693b6f3d1a0a57d3355f16ec638b29ab921f52e20d",
+  "watched": [
+    "Universal.universal_period",
+    "Universal.boundary_and_reversal",
+    "Universal.universal_exclusion",
+    "Universal.universal_attainment",
+    "Universal.localLower",
+    "Universal.localWitness",
+    "Universal.upper",
+    "Universal.lower",
+    "Universal.Bridge.joint",
+    "Universal.Bridge.Pair.linkRel",
+    "Universal.Bridge.Test.signed",
+    "Universal.Bridge.Rel.uniform",
+    "Universal.actual_periods_of_formula",
+    "Universal.Prices.allPeriods",
+    "Universal.two",
+    "Universal.three",
+    "Universal.tie_positive",
+    "Universal.eventual_attainment",
+    "Universal.lock_divisor",
+    "Universal.LocalLower",
+    "Universal.LocalWitness",
+    "Universal.prediction",
+    "Universal.residual",
+    "Universal.mainTerm",
+    "Universal.period",
+    "Universal.cost",
+    "Universal.realized",
+    "Universal.Prices.ok",
+    "Boundary.Board.supply",
+    "Boundary.Board.Full.graphGap",
+    "Boundary.Board.Partial.pin4",
+    "Boundary.Board.Partial.pin5",
+    "Boundary.Board.Shift.squarefree",
+    "Boundary.Board.Cage.noSix",
+    "Boundary.Board.Full.high",
+    "Boundary.Board.Cap.high",
+    "Boundary.Board.lastFailure",
+    "Boundary.Board.StrictPair",
+    "Boundary.Board.Fails",
+    "Boundary.Board.count",
+    "Boundary.Board.Valid",
+    "Boundary.Board.Under",
+    "Boundary.Board.Full",
+    "Boundary.Board.Cap"
+  ]
+}

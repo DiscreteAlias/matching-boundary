@@ -1,0 +1,8 @@
+PASS all shorter shifts excluded in 88 exact model tables, including negative constants
+PASS deleting the gap admits shorter periods for d=2 through 7
+PASS a weak cutoff changes 101 degree-five grid ties. First k=10, X=75.
+PASS strict convention returns 12 in degree two at k=6. Weak cutoff returns 16.
+PASS 480 regular boards. Three exact defect calculations agree and satisfy the residue bound.
+PASS actual degree-five pair, k=10, edges=75. Row DP, column DP, inclusion-exclusion and block formula.
+m10(G) 1009796132 m10(R) 961243200 difference 48552932
+This checks one pair only. It does not exclude any other competitor at 75.

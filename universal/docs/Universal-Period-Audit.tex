@@ -1,0 +1,213 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.92in,right=0.92in,top=1.03in,bottom=0.96in,headheight=0pt,headsep=0pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={The universal period of the matching boundary},pdfauthor={},pdfsubject={Proof guide and verification record}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{16pt}
+\setlength{\headsep}{18pt}
+\addtolength{\topmargin}{-34pt}
+\fancyhead[L]{\sffamily\small\bfseries THE MATCHING BOUNDARY}
+\fancyhead[R]{\sffamily\small\color{gold}PROOF GUIDE \quad / \quad LEAN 4}
+\fancyfoot[L]{\sffamily\small The universal period of the matching boundary}
+\fancyfoot[R]{\sffamily\small\bfseries\thepage\ / 6}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\footrulewidth}{.35pt}
+\definecolor{gold}{HTML}{815B16}
+\definecolor{ink}{HTML}{1D2022}
+\definecolor{tint}{HTML}{F5F1E8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\linespread{1.025}
+\raggedbottom
+\newcommand{\hd}[2]{\pdfbookmark[0]{#2}{pg.\thepage}\noindent{\color{gold}\sffamily\bfseries\small #1\par}{\fontsize{23}{26}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\color{gold}\sffamily\large\bfseries #1\par}\nobreak}
+\newcommand{\call}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\endgroup\par}
+\newcommand{\key}[1]{\textcolor{gold}{\texttt{\small #1}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Lk}{L_d(k)}
+\newcommand{\Nk}{N_d(k)}
+\newcommand{\gap}{\mu}
+\begin{document}
+\color{ink}
+\hd{01\quad THE RESULT}{The universal period}
+How far can a bipartite graph with an underfilled vertex compete with a regular graph in the number of matchings? The last possible edge count follows a quadratic trend. After removing that trend, the fluctuation repeats with a period determined by the parity of the degree.
+
+\subh{The comparison}
+Fix an integer $d\ge2$. All graphs are finite, simple and bipartite. Write $m_k(H)$ for the number of unordered sets of $k$ disjoint edges in $H$. Compare graphs $G,R$ with $n$ edges each. Require $R$ to be $d$-regular and $\Delta(G)\le d$, with at least one vertex of $G$ having degree in $\{1,\ldots,d-1\}$. The part sizes may vary. Isolates in $G$ do not affect the count.
+
+Let $\Nk$ be the greatest $n$ for which some such pair has $m_k(G)\le m_k(R)$, taking zero if there is no pair. We study $k\ge3$. Put $q=d-1$ and
+\[
+ \Lk=\frac{qk^2+(12-9q)k}{4},\qquad F_d(k)=\Nk-\Lk .
+\]
+\call{\textbf{Theorem.} For every fixed $d\ge2$ and every integer $p\ge0$,
+\[
+  F_d(k+p)=F_d(k)\ \text{for all sufficiently large }k
+  \quad\Longleftrightarrow\quad T_d\mid p,
+  \qquad
+  T_d=\begin{cases}d^2 & d\ \text{odd},\\4d^2&d\ \text{even}.\end{cases}
+\]
+The boundary itself eventually has a strict witness $m_k(G)<m_k(R)$. Above it, every eligible pair satisfies $m_k(G)>m_k(R)$.}
+
+\subh{What the period tells us}
+\begin{center}
+\begin{tabular*}{0.98\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Degree $d$ & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+Least positive shift $T_d$ & 16 & 9 & 64 & 25 & 144 & 49 & 256\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For instance, a shift of 16 in degree four cannot work, however far along the sequence one starts. A shift of 64 eventually works everywhere. This is a statement about the \emph{actual} extremal counts. The proof also identifies the maximizing integer by a strict price test.
+
+\smallskip
+\key{Universal.universal\_period}\quad \key{Universal.least\_period}\par
+\key{Universal.no\_failure\_above}\quad \key{Universal.boundary\_and\_reversal}
+\newpage
+\hd{02\quad THE INTEGER RULE}{Which edge count wins?}
+Write $e(H)$ for the number of edges and $b(H)$ for the number of unoriented four-cycles. Give each $d$-regular bipartite graph $H$ the price
+\[
+ c(H)=e(H)-\frac{4b(H)}{q^2},\qquad
+ X=\Lk+C_q,\qquad C_q=\frac{73q^2-90q+32}{6q}.
+\]
+Lean counts eight directed traversals per square, so its expression subtracts $\mathrm{loops}(H)/(2q^2)$ from $e(H)$. Every price is nonnegative, and a copy of $K_{d,d}$ has price zero.
+
+\call{\textbf{Exact eventual rule.} For all sufficiently large $k$,
+\[
+ \Nk=\max\{n\in\Z:\ \exists H,\ d^2\mid n-e(H),\quad n+c(H)<X\},
+\]
+where $H$ ranges over the regular graphs above. The graph that sets the price need only have the right edge count modulo $d^2$.}
+\subh{Why a residue price is enough}
+Adding a complete block changes the edge count by $d^2$ and leaves the price unchanged. Every attainable price belongs to $(2q^2)^{-1}\N$. In each populated residue class one can choose a cheapest representative, then pad it to every sufficiently large size in that class. The prediction grows at least as fast as $X-d^2$, so eventually there is a regular graph of exactly the size it calls for.
+
+\subh{Why the period cannot shrink}
+The key gap is $c(H)<d\Rightarrow d^2\mid e(H)$. The formal proof obtains it from the Gram matrix of the bipartite incidence matrix. Any winning integer within $d$ of $X$ therefore lies on the $d^2$ grid.
+
+For the shift $p$, four times the change in $\Lk$ is
+\[
+ J=p\,\big[q(2k+p-9)+12\big].
+\]
+A shift of $T_d$ keeps $J$ divisible by $4d^2$ for every $k$, so the price test translates unchanged. Conversely, the winner is a multiple of $d$, and consecutive shifts force $d\mid p$ for any eventual period. There are arbitrarily late $k=10+4dt$ with the winner within $d$ of $X$. A repeating residual puts both winners on the $d^2$ grid there. Thus $4d^2\mid J$ at those $k$. Together with $d\mid p$, the parity calculation forces $T_d\mid p$.
+
+\key{Full.graphGap}\quad \key{Prices.small}\quad \key{lock\_divisor}\quad \key{Prices.allPeriods}
+\newpage
+\hd{03\quad EXCLUSION}{What happens at equality?}
+Degrees two and three use the previously established formulae. Now fix $d\ge4$. Earlier rigidity results restrict a failure at the boundary to a bounded window around $\Lk$. Exactly two vertices have degrees strictly between zero and $d$. Their degrees are $1,q$ and they lie on the same side. The number of squares in $G$ and the number of directed edges of $R$ outside complete blocks are bounded in terms of $d$.
+
+Set $c=c(R)$, $\gap=n+c-X$ and
+\[
+ S=k\,\frac{m_k(G)-m_k(R)}{m_{k-4}(R)},\qquad
+ \beta=\frac{q^2}{4}.
+\]
+The denominator is positive throughout the large-size comparison. For each fixed degree and window, the proof gives a constant $W$ uniform over all eligible pairs in this restricted class. For sufficiently large $k$,
+\[
+ S\ge k\beta\gap-W,\qquad
+ \gap=0\ \Longrightarrow\ kS\ge k\left(\frac{28q^3-85q^2+77q-8}{3}
+                   +cq(q-3)\right)-W .
+\]
+The expression in parentheses is at least four. Since $48\beta\gap$ is an integer, a positive margin forces $S>0$ eventually. At zero margin, the second inequality forces the same sign. Any failure above the predicted integer would have nonnegative margin, giving a contradiction.
+
+\subh{Where the comparison comes from}
+Let $Z_H(z)=\sum_j(-1)^jm_j(H)z^j$. Interpolate the formal logarithmic derivatives $-Z'_H/Z_H$ linearly from $R$ to $G$. Call the interpolant $P_\theta$. Let $A'=-P_\theta A$ with $A(0)=1$ and write $a_j(\theta)=(-1)^j[z^j]A$. Its endpoints are $m_j(R)$ and $m_j(G)$. The mean value theorem expresses the count difference as a finite convolution at one $\theta\in[0,1]$.
+
+To measure deficits, put $B=1+qzB^2$ with $B(0)=1$, and $Q=(1-dzB)^{-1}$. The order-$j$ deficit of an $n$-edge graph $H$ is
+\[
+ D_j(H)=2n[z^{j-1}]QB+2j[z^j]\log Z_H .
+\]
+The proof expands consecutive coefficient ratios through the terms that survive cancellation. It bounds the remaining sums uniformly and shows
+\[
+ a_{k-4}(\theta)/m_{k-4}(R)=1+O_{d,W'}(k^{-2})
+\]
+for the fixed window $W'$. This step transfers the sign estimate to the stated denominator. An exact identity leaves a nonnegative contribution from the fourth moment excess. Its possible fifth-order cost is absorbed by that excess once $k$ is large.
+
+\key{Test.signed}\quad \key{Pair.relative}\quad \key{Bridge.joint}\quad \key{Universal.localLower}
+\newpage
+\hd{04\quad ATTAINMENT}{A witness at every large size}
+A negative margin gives an opportunity. Attainment requires an actual underfilled graph at the exact edge count chosen by the rule. A sparse family on a subsequence of sizes would leave this part open.
+
+\subh{Make the two defects share a neighbor}
+Take a $d$-regular bipartite graph with neither four- nor six-cycles. Select a simple three-edge path $z,u,y,v$. Remove $zu$ and $yv$. Add $zv$ and a new leaf $x$ adjacent to $u$. The edge $uy$ stays. Then $x$ has degree one, $y$ has degree $q$, and they share $u$. Every other vertex has degree $d$. The absence of squares makes $zv$ a new edge. Any new square through that edge would give a six-cycle in the original graph.
+
+Let $\chi$ record whether the two deficient vertices have a common neighbor. The fourth-order excess in the formal comparison is exactly
+\[
+ E=D_4(G)-(72q^3+36q^2)=8b(G)+8q(1-\chi).
+\]
+The modification sets $E=0$. The sixth-order deficit $D_6$ can be nonzero in this one modified component. It stays bounded because we keep this component fixed.
+
+\subh{Fill the remaining edge count}
+Choose two distinct primes $p,r\ge d$. Over the field with $p$ elements take two copies of the triples, joined by the rule
+\[
+ (x,y,z)\sim(a,b,c)\quad\Longleftrightarrow\quad
+ y+b=xa,\quad z+c=x^2a,\quad x+a\in I,
+\]
+where $I$ has $d$ elements. This selects $d$ matchings of the Wenger graph $W_2(p)$ after a change of coordinates. See \href{https://doi.org/10.1016/j.jctb.2014.02.008}{\textcolor{gold}{Cioab\u a, Lazebnik and Li (2014)}}. The resulting graphs are $d$-regular and have no four- or six-cycles. Lean verifies these properties directly. An unmodified component contributes $dp^3$ edges and zero sixth-order deficit. Use the same construction at $r$.
+
+Keep one modified component at $p$. Coprimality gives $m=p^3+ip^3+jr^3$ for all sufficiently large $m$, with $i,j\ge0$. Thus every sufficiently large edge count $dm$ admits a suitable $G$. For the regular graph at the predicted integer the upper estimate now gives
+\[
+ S\le k\beta\gap+W .
+\]
+The strict price test gives $\gap<0$. Discreteness forces $S<0$ eventually, proving strict reversal at the boundary. Combining this with exclusion makes the period calculation apply to the graph problem.
+
+\key{Cage.noSix}\quad \key{Shift.squarefree}\quad \key{Board.supply}\quad \key{Universal.localWitness}
+\newpage
+\hd{05\quad ADVERSARIAL CHECKS}{Where weaker arguments fail}
+\subh{The strict cutoff matters infinitely often}
+For $d=5$ and $k=10+25t$, direct substitution gives
+\[
+ X=k^2-6k+35=25(3+14t+25t^2).
+\]
+A weak price test $n+c\le X$ admits $n=X$ at zero cost. The true answer is eventually at most $X-10$. Indeed, strictness excludes $X$. A winning integer larger than $X-10$ would therefore be $X-5$, since the edge count is a multiple of five. Its price must be less than five. The gap would then force $25\mid X-5$, which is impossible.
+
+\call{\textbf{Two distinct conventions.} The original graph problem counts a tie as a failure. Its eventual price test has a strict inequality. Replacing that inequality by a weak one changes the answer on an infinite progression.}
+
+\key{Audit.weak\_fails} checks this consequence in Lean, separately from the exported proof. The same test file spells out matchings as sets of disjoint edges and derives the boundary and period statements using that second definition.
+
+\subh{Break the witness and the padding}
+\textbf{Separate the neighbors.} In the degree-four example over the field of five elements, the modified component has 500 edges and fourth deficit 2,268. Splitting off a single edge instead leaves the same positive degree pattern with no square, but increases the fourth deficit by 24. This is precisely $8q$.
+
+\textbf{Allow six-cycles.} Take rows indexed by $\mathbb Z/13\mathbb Z$ with neighbors $i+\{0,1,3,9\}$. The board has 52 edges and no squares. The sixth deficit is 2,808. Repeating it would make the deficit grow, destroying the bounded-error construction.
+
+\textbf{Drop the price gap.} Assigning zero price to every multiple of $d$ gives shorter periods in the tested degrees $2$ through $7$. This deliberately invalid model shows why the arithmetic proof needs more than translation by $d^2$.
+
+\subh{Scope of the finite evidence}
+The Python checks use matching counts, Newton recurrences and rooted excursions. They include 1,152 seeded trials of the two-defect pattern, six finite-field graphs, and 85,750 consecutive padding sizes. These checks test sensitive identities and conventions. The quantifiers over all sufficiently large sizes come from Lean.
+\newpage
+\hd{06\quad VERIFICATION}{Replay record}
+The final declaration is \key{Universal.universal\_period}. Its inputs are a natural number $d$ and a proof that $2\le d$. The proof supplies both estimates in the earlier reduction. A separate walk of the exported proof terms reached the lower estimate, the witness estimate and the construction from the final declaration.
+
+\subh{Reproducibility}
+The proof uses Lean 4.37.0-rc2 and a pinned Mathlib cache. A fresh build of all 109 project modules reproduced the incremental build's 109 main object files and the complete export byte for byte. The stream contains 77 selected roots. Its only reported axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{center}
+\begin{tabular*}{0.99\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Checker binary & Valid full stream & Seconds\\ \midrule
+\texttt{leanchecker} & Accepted & 121.98\\
+\texttt{leanchecker-paranoid} & Accepted & 207.68\\
+\texttt{lean4lean} & Accepted & 158.43\\
+\texttt{nanoda\_bin} & Accepted & 39.94\\
+\texttt{con-leche} & Accepted & 22.72\\
+\texttt{con-ron} & Accepted & 17.19\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{Negative controls.} A mutation replaces one theorem's proof by its type. Four tools rejected the altered final proof with a type mismatch naming that theorem. In four further streams, \texttt{con-ron} detected separate changes to exclusion, attainment and each underlying estimate. A crash or timeout would fail this test.
+
+\call{\textbf{Full export}\quad 340,510,337 bytes before compression\par
+\smallskip\texttt{\small 3ec69c4741153b91720024693b6f3d1a0a57d3355f16ec638b29ab921f52e20d}}
+\subh{Limits}
+The six binaries check a common export and share some trust assumptions. There has been no external human review. The proof gives no numerical onset for general $d$ and no closed list of the cheapest residue prices. No claim of priority is made.
+
+\textbf{Reading order.} Start with \key{FullPeriod.lean}, then \key{LocalBoth.lean} and \key{PairBounds.lean}. The package includes the export, declarations, independent checks and commands. This guide summarizes the proof and records its scope.
+\end{document}

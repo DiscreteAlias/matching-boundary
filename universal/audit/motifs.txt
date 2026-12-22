@@ -1,0 +1,11 @@
+4 defect path 1
+4 square 1
+6 K23 2
+6 defect path 6
+6 six-cycle 6
+6 touching square 6
+7 K33 minus two independent edges 18
+7 touching square 18
+PASS 58 labelled supports on their active row and column sets through weighted order seven.
+A seventh selected edge on a square-free six-cycle cannot survive. All 18 seven-edge cores contain two squares.
+PASS complete-block frequencies for d=2..49. Halving the seventh coefficient fails at d=3.

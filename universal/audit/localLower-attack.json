@@ -1,0 +1,10 @@
+{
+  "original": "3ec69c4741153b91720024693b6f3d1a0a57d3355f16ec638b29ab921f52e20d",
+  "target": "Universal.localLower",
+  "mutation": "replace theorem proof with its type",
+  "sha256": "2cf35921fb9c8206b80e2a8e5c782b88716b33aa262a4925f8f2cf8fa3e3d2da",
+  "name": "con-ron",
+  "binary_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+  "status": 1,
+  "diagnostic": "con-ron: rejected: type mismatch in theorem [at theorem Universal.localLower, fold position 37807] (--verified) t=16.677s"
+}

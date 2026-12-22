@@ -1,0 +1,36 @@
+{
+  "sha256": "60a2094f2fc18c2ec63ed1430202a08f1a63aa63a63aaf36847f05979d46c9f1",
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "97c12b4b3a30da846df0acb6ea9bedffa21428ea",
+      "version": "4.37.0-rc2"
+    }
+  },
+  "records": 2435704,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "roots": [
+    "Boundary.Board.Cage.sparse",
+    "Boundary.Board.Cage.noSix",
+    "Boundary.Board.Shift.facts",
+    "Boundary.Board.Partial.pin4",
+    "Boundary.Board.Shift.squarefree",
+    "Boundary.Board.supply",
+    "Boundary.Board.Partial.pin5",
+    "Boundary.Board.Full.high",
+    "Boundary.Board.Cap.high",
+    "Boundary.Zone.residue4",
+    "Boundary.Zone.rest6",
+    "Boundary.witnessBlend"
+  ]
+}

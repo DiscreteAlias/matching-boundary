@@ -1,0 +1,10 @@
+{
+  "original": "3ec69c4741153b91720024693b6f3d1a0a57d3355f16ec638b29ab921f52e20d",
+  "target": "Universal.universal_attainment",
+  "mutation": "replace theorem proof with its type",
+  "sha256": "2614fdb9b4d5007428b83b15b1682c83d6b5f4b12b526db76525ff11ed722677",
+  "name": "con-ron",
+  "binary_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+  "status": 1,
+  "diagnostic": "con-ron: rejected: type mismatch in theorem [at theorem Universal.universal_attainment, fold position 39228] (--verified) t=22.747s"
+}

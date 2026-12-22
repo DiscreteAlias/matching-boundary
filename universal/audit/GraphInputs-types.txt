@@ -1,0 +1,55 @@
+Boundary.Board.supply {d : ℕ} (hd : 2 ≤ d) : ∃ M N, ∀ n ≥ N, Boundary.Board.Spare d n M
+'Boundary.Board.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Partial.pin4 {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} {x y : α} (p : G.Partial d x y) :
+  (PowerSeries.coeff 2) (G.loss d) =
+    Boundary.Board.cFour (Boundary.Board.qd d) + G.loops + 8 * Boundary.Board.qd d * (1 - G.overlap x y)
+'Boundary.Board.Partial.pin4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Partial.pin5 {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} {x y : α} (p : G.Partial d x y)
+  (cap : G.Cap d) :
+  (PowerSeries.coeff 3) (G.loss d) ≤
+    Boundary.Board.cFive (Boundary.Board.qd d) +
+        (70 * Boundary.Board.qd d ^ 2 + 10 * Boundary.Board.qd d) * (1 - G.overlap x y) +
+      (10 * ↑d - 8) * G.loops
+'Boundary.Board.Partial.pin5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Full.high {β : Type} [Fintype β] {R : Boundary.Board β} {d : ℕ} (r : R.Full d) (hd : 2 ≤ d) :
+  |(PowerSeries.coeff 4) (R.loss d) - Boundary.Board.l6 (Boundary.Board.qd d) * R.size| ≤
+      Boundary.Board.bFee6 d * ↑R.exceptions ∧
+    |(PowerSeries.coeff 5) (R.loss d) - Boundary.Board.l7 (Boundary.Board.qd d) * R.size| ≤
+      Boundary.Board.bFee7 d * ↑R.exceptions
+'Boundary.Board.Full.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Cap.high {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} (g : G.Cap d) (hd : 2 ≤ d) :
+  (PowerSeries.coeff 5) (G.loss d) ≤
+    Boundary.Board.cp7 d * (Boundary.Board.fee d * (G.V d + G.loops) + (PowerSeries.coeff 4) (G.loss d))
+'Boundary.Board.Cap.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Cage.sparse {d p : ℕ} [Fact (Nat.Prime p)] (I : Fin d ↪ ZMod p) : (Boundary.Board.Cage.board I).Sparse
+'Boundary.Board.Cage.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Cage.noSix {d p : ℕ} [Fact (Nat.Prime p)] (I : Fin d ↪ ZMod p) : (Boundary.Board.Cage.board I).NoSix
+'Boundary.Board.Cage.noSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Shift.facts {α : Type} [Fintype α] {G : Boundary.Board α} {d : ℕ} {z u y v : α} (s : G.Shift z u y v)
+  (r : G.Full d) (hd : 2 ≤ d) :
+  s.graph.Cap d ∧ s.graph.Partial d none (some y) ∧ s.graph.overlap none (some y) = 1 ∧ s.graph.size = G.size
+'Boundary.Board.Shift.facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Board.Shift.squarefree {α : Type} [Fintype α] {G : Boundary.Board α} {z u y v : α} (s : G.Shift z u y v) :
+  s.graph.Sparse
+'Boundary.Board.Shift.squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Zone.residue4 {h d : ℕ} {n x W y t : ℝ} {p : Boundary.S} (z : Boundary.Zone h d n W x)
+  (a : Boundary.Scale h d n y t) (b : Boundary.Good p n y h) (q : Boundary.Limits d n p) {j : ℕ} (ji : 3 ≤ j)
+  (jh : j ≤ h) :
+  |(↑j + 1) * Boundary.ac p (j + 1) - n * Boundary.ac p j + (PowerSeries.coeff 1) p * Boundary.ac p (j - 1) -
+          (PowerSeries.coeff 2) p * Boundary.ac p (j - 2) +
+        (PowerSeries.coeff 3) p * Boundary.ac p (j - 3)| ≤
+    (W * x) ^ 4 * (2 * n) * Boundary.ac p j
+'Boundary.Zone.residue4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Zone.rest6 {h d : ℕ} {n x W y t : ℝ} {p u v : Boundary.S} (hh : 6 ≤ h) (z : Boundary.Zone h d n W x)
+  (a : Boundary.Scale h d n y t) (b : Boundary.Good p n y h) {V M : ℝ} (c : Boundary.Cost d V M u v) :
+  |Boundary.delta h p u v - (Boundary.term h u v p 5 + Boundary.term h u v p 4 + Boundary.lead h p u v)| ≤
+    (W * x) ^ 6 * (4 * V + 4 * M) * Boundary.ac p h
+'Boundary.Zone.rest6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.witnessBlend {d : ℕ} {α β : Type} [Fintype α] [Fintype β] {G : Boundary.Board α} {R : Boundary.Board β}
+  (cap : G.Cap d) (r : R.Full d) (eq : G.size = R.size) (h : ℕ) :
+  ∃ s,
+    0 ≤ s ∧
+      s ≤ 1 ∧
+        2 * (G.m ∅ (h + 2) - R.m ∅ (h + 2)) =
+          Boundary.delta h (Boundary.blend (Boundary.halfP R) (Boundary.halfP G) s) (G.loss d) (R.loss d)
+'Boundary.witnessBlend' depends on axioms: [propext, Classical.choice, Quot.sound]

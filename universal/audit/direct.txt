@@ -1,0 +1,3 @@
+PASS exact transfer, log, exponential, difference and weighted remainder on 71 pairs.
+Shared 35 disjoint 36 Omitting the quadratic term changes every fourth coefficient.
+PASS direct tie correction on 234 exact inputs. Dropping the quadratic contribution changes every coefficient.

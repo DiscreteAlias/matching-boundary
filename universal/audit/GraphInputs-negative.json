@@ -1,0 +1,26 @@
+{
+  "target": "Boundary.Board.supply",
+  "sha256": "650622debc02fb133798921c480fcbcabcfb2bd326b151eee361617bc37c62ab",
+  "runs": [
+    {
+      "name": "leanchecker",
+      "status": 1,
+      "diagnostic": "(kernel) declaration type mismatch, 'Boundary.Board.supply' has type"
+    },
+    {
+      "name": "leanchecker-paranoid",
+      "status": 1,
+      "diagnostic": "(kernel) declaration type mismatch, 'Boundary.Board.supply' has type"
+    },
+    {
+      "name": "con-leche",
+      "status": 1,
+      "diagnostic": "con-leche: invalid: type mismatch in theorem Boundary.Board.supply [at theorem Boundary.Board.supply, fold position 12380] (--verified) t=2.4s"
+    },
+    {
+      "name": "con-ron",
+      "status": 1,
+      "diagnostic": "con-ron: rejected: type mismatch in theorem [at theorem Boundary.Board.supply, fold position 12380] (--verified) t=2.165s"
+    }
+  ]
+}

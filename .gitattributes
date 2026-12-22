@@ -4,3 +4,7 @@
 third_party/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
 # Retain the exact output from the Lean replay driver.
 linear/audit/build.txt whitespace=-blank-at-eol
+*.xz binary
+universal/docs/*.pdf binary
+# Preserve terminal blank lines in the exact Lean inputs to the published export.
+universal/proof/*.lean whitespace=-blank-at-eof

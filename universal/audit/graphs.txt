@@ -1,0 +1,7 @@
+PASS 1152 pins at d=4..9. Overlap 205 disjoint 947 omitting the disjoint term fails on all disjoint cases.
+PASS matching DP and rooted excursions through order five agree on 18 of these boards.
+PASS complete bipartite block moments 4..7 at all d=2..80 by Newton recurrence.
+PASS d=4 p=5. Regular losses through order 6 [0, 0, 0, 0, 0] seed [12, 180, 2268, 27180, 319740]
+PASS six regular padding graphs and modified seeds. A disjoint split loses exactly 24 at d=4.
+PASS deleting the no-six-cycle condition fails at d=4. Sixth deficit 2808
+PASS 85750 consecutive padding sizes. Equal blocks miss residue 1.
